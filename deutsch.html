@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernseite Sprachgeschichte</title>
+<meta name="claude:search" content="Lernseite für eine Prüfung über Sprachgeschichte und Sprachwandel: Lernplan zum Abhaken, Lernstoff zu Sprachursprung, Indogermanisch, Lautverschiebungen, Hochdeutsch, Wortschatz und Keller, Karteikarten zum Durchklicken und eine Probeprüfung mit Timer und Lösungen. Gestaltet wie eine illuminierte Handschrift in Lapisblau und Zinnoberrot mit einer Zeitleiste der deutschen Sprachgeschichte. Auch Lernkarten, Spickzettel, Prüfungsvorbereitung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study tool, calm and clear
+   IDEA a medieval manuscript page: lapis field, vermilion rubrics marking what matters
+   PICTURE the timeline of German from Indo-European to today, bars for periods and sound shifts
+   COLOUR white page, lapis #2340a8 band, vermilion #d9381e accent, gold #c99a2e for done
+   TYPE Alegreya (book hand) + Alegreya Sans
+   LAYOUT lapis header with title + countdown + timeline; sticky tab row; one view at a time, cards centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#151a2e,#e9ecf6);--mut:light-dark(#4c5470,#a9b0c8);--lap:#2340a8;--lapd:light-dark(#1b3388,#16245e);--red:light-dark(#c8321a,#ff6b4f);--gold:#c99a2e;--pan:light-dark(#f2f4fb,#181d2b);--line:light-dark(#d9ddeb,#2b3247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+b.r,.r{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--lapd);color:#fff;padding:28px 0 18px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.hd h1{font-size:clamp(34px,6vw,52px)}
+.hd p{margin:6px 0 0;color:#d6ddf7}
+.stat{display:flex;gap:22px}
+.stat div{line-height:1.1}
+.stat strong{display:block;font:800 clamp(30px,5vw,42px)/1 Alegreya,serif;color:#fff}
+.stat span{font-size:14px;color:#d6ddf7}
+.bar{height:8px;background:#ffffff2e;border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.tl{margin-top:20px;overflow-x:auto}
+.tl svg{display:block;width:100%;min-width:660px;height:190px}
+.tl text{font:500 13px "Alegreya Sans",sans-serif;fill:#fff}
+.tl .k{font-size:14px;font-weight:700}
+.tlnote{font-size:13px;color:#c3cbef;margin:6px 0 0}
+</style>
+<header class="hd">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Sprachgeschichte</h1>
+    <p>Prüfung Mittwoch, 9. Dezember · Zimmer BO · 60 Minuten · keine Hilfsmittel</p>
+   </div>
+   <div>
+    <div class="stat">
+     <div><strong id="days">2</strong><span id="daysl">Tage bis zur Prüfung</span></div>
+     <div><strong id="done">0/0</strong><span>Lernschritte erledigt</span></div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+   </div>
+  </div>
+  <div class="tl" id="tl"><svg id="tls" role="img" aria-label="Zeitleiste der deutschen Sprachgeschichte"></svg></div>
+  <p class="tlnote">Links gestaucht (vor Christus), rechts im genauen Massstab. Auf dem Handy seitwärts wischen.</p>
+ </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:14px 14px 12px;min-height:48px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.view{display:none;padding:28px 0 56px}
+.view.on{display:block}
+.view h2{font-size:clamp(28px,4.4vw,38px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:62ch}
+</style>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap" role="tablist">
+ <button role="tab" data-v="plan" aria-selected="true">Lernplan</button>
+ <button role="tab" data-v="stoff" aria-selected="false">Lernstoff</button>
+ <button role="tab" data-v="karten" aria-selected="false">Karteikarten</button>
+ <button role="tab" data-v="pruefung" aria-selected="false">Probeprüfung</button>
+</div></nav>
+
+<style>
+.ses{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.ses:first-of-type{border-top:0}
+.when{font:800 22px/1.1 Alegreya,serif;color:var(--lap)}
+:root[data-theme=dark] .when{color:#9fb2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .when{color:#9fb2ff}}
+.when small{display:block;font:500 14px "Alegreya Sans",sans-serif;color:var(--mut);margin-top:4px}
+.ses h3{font-size:21px;margin-bottom:8px}
+.todo{list-style:none;margin:0;padding:0}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.todo input{appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--mut);border-radius:6px;display:grid;place-content:center;cursor:pointer}
+.todo input:checked{background:var(--gold);border-color:var(--gold)}
+.todo input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.todo input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--gold)}
+.star{color:var(--red);font-weight:700}
+.go{border:0;background:none;padding:0;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.reset{margin-top:18px;border:1px solid var(--line);background:var(--pan);border-radius:8px;padding:10px 16px;min-height:44px}
+@media(max-width:600px){.ses{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="view on wrap" id="v-plan">
+ <h2>Lernplan bis Mittwoch</h2>
+ <p class="lead">Heute die drei schweren Themen verstehen, morgen Mittag die drei anderen, dazwischen am Handy abfragen, morgen Abend die Probeprüfung. <span class="star">★</span> = zuerst, wenn die Zeit knapp wird. Häkchen bleiben in diesem Browser gespeichert.</p>
+
+ <div class="ses"><div class="when">Mo Abend<small>ca. 2 Stunden</small></div><div>
+  <h3>Verstehen: Lautverschiebungen, Indogermanisch, Ursprung</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="mo1"><span><span class="star">★</span> Lernstoff 3 Lautverschiebungen lesen, Arbeitsblatt dazu anschauen (40 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mo2"><span><span class="star">★</span> Aufgabe 1 und 2 vom Arbeitsblatt selbst lösen, mit den Lösungen vergleichen (15 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mo3"><span><span class="star">★</span> Lernstoff 2 Indogermanisch lesen, Kultur-Rückschlüsse in eigenen Worten aufschreiben (25 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mo4"><span>Lernstoff 1 Sprachursprung lesen, Mini-Aufsatz zur Wauwau-Theorie üben (25 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mo5"><span>Blatt umdrehen: 10 min aus dem Kopf aufschreiben, was du noch weisst</span></label></li>
+  </ul>
+ </div></div>
+
+ <div class="ses"><div class="when">Di Bus<small>15–30 min, Handy</small></div><div>
+  <h3>Abfragen mit Karteikarten</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="bu1"><span><span class="star">★</span> Karteikarten Lautverschiebung durchgehen <button class="go" data-deck="L">öffnen</button></span></label></li>
+   <li><label><input type="checkbox" data-id="bu2"><span>Karteikarten Indogermanisch und Ursprung <button class="go" data-deck="I">öffnen</button></span></label></li>
+   <li><label><input type="checkbox" data-id="bu3"><span>Jahreszahlen in der Zeitleiste oben anschauen: 750, dann immer +300</span></label></li>
+  </ul>
+ </div></div>
+
+ <div class="ses"><div class="when">Di Mittag<small>45–60 min</small></div><div>
+  <h3>Verstehen: Hochdeutsch, Wortschatz, Sprachwandel</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="mi1"><span><span class="star">★</span> Lernstoff 4 Hochdeutsch: Perioden, Texte, Mono-/Diphthongierung, Bedeutungswandel (25 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mi2"><span><span class="star">★</span> Lernstoff 6 Ursachen und Keller; den Trampelpfad in 3 Sätzen erklären (15 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mi3"><span>Lernstoff 5 Wortschatz; zu jeder Kategorie ein eigenes Beispiel (10 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="mi4"><span>Aus dem Kopf: die 5 Typen des Bedeutungswandels mit je einem Beispiel</span></label></li>
+  </ul>
+ </div></div>
+
+ <div class="ses"><div class="when">Di Laser<small>Wartezeit, Handy</small></div><div>
+  <h3>Abfragen mit Karteikarten</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="la1"><span><span class="star">★</span> Karteikarten Hochdeutsch <button class="go" data-deck="H">öffnen</button></span></label></li>
+   <li><label><input type="checkbox" data-id="la2"><span>Karteikarten Sprachwandel und Keller <button class="go" data-deck="S">öffnen</button></span></label></li>
+   <li><label><input type="checkbox" data-id="la3"><span>Karteikarten Wortschatz <button class="go" data-deck="W">öffnen</button></span></label></li>
+  </ul>
+ </div></div>
+
+ <div class="ses"><div class="when">Di Abend<small>ca. 2 Stunden</small></div><div>
+  <h3>Prüfung simulieren, Lücken schliessen</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="ab1"><span><span class="star">★</span> Probeprüfung schreiben: 60 min, Handy weg, auf Papier <button class="go" data-view="pruefung">öffnen</button></span></label></li>
+   <li><label><input type="checkbox" data-id="ab2"><span><span class="star">★</span> Mit den Lösungsskizzen korrigieren, Lücken markieren (30 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="ab3"><span>Nur die Lücken nochmals lernen; Karten mit «Nochmal» wiederholen (20 min)</span></label></li>
+   <li><label><input type="checkbox" data-id="ab4"><span>Früh schlafen: Schlaf festigt das Gelernte</span></label></li>
+  </ul>
+ </div></div>
+
+ <div class="ses"><div class="when">Mi Morgen<small>15 min</small></div><div>
+  <h3>Nur noch auffrischen</h3>
+  <ul class="todo">
+   <li><label><input type="checkbox" data-id="mw1"><span>Zeitleiste und die fett-roten Merksätze im Lernstoff überfliegen, nichts Neues anfangen</span></label></li>
+  </ul>
+ </div></div>
+ <button class="reset" id="reset">Alle Häkchen zurücksetzen</button>
+</section>
+
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.jump a{padding:8px 14px;border-radius:20px;background:var(--pan);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.jump a:hover{background:var(--line)}
+.top3{border-top:3px solid var(--lap);padding-top:18px;margin-top:36px}
+.top3 h3{font-size:clamp(24px,3.6vw,30px);margin-bottom:10px}
+.top3 h3 span{color:var(--red)}
+.top3 h4{font:700 18px/1.3 "Alegreya Sans",sans-serif;margin:20px 0 6px}
+.top3 p,.top3 li{max-width:70ch}
+.top3 ul,.top3 ol{padding-left:1.2em}
+.top3 li{margin:4px 0}
+.merk{background:var(--pan);border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;max-width:70ch}
+.merk b{color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:var(--pan)}
+td:first-child{font-weight:700}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}.stack td:first-child::before{display:none}.stack td:first-child{font-size:17px;color:var(--lap)}}
+</style>
+<section class="view wrap" id="v-stoff">
+ <h2>Lernstoff</h2>
+ <p class="lead">Alles, was die Lernziele verlangen, aus deinen Unterlagen zusammengefasst. Rot umrandet: Merksätze für den Mittwochmorgen.</p>
+ <div class="jump"><a href="#t1">1 Ursprung</a><a href="#t2">2 Indogermanisch</a><a href="#t3">3 Lautverschiebungen</a><a href="#t4">4 Hochdeutsch</a><a href="#t5">5 Wortschatz</a><a href="#t6">6 Sprachwandel</a></div>
+
+ <div class="top3" id="t1">
+  <h3><span>1</span> Sprachursprungstheorien</h3>
+  <div class="merk"><b>Merksatz:</b> Gesprochene Sprache hinterlässt keine Spuren. Darum lässt sich ihr Ursprung nicht empirisch prüfen, und alle Theorien bleiben zum Teil Spekulation.</div>
+  <h4>Warum der Ursprung umstritten bleibt</h4>
+  <ul>
+   <li>Keine Belege: Sprache ist viel älter als die Schrift.</li>
+   <li>«Experimente» sind unglaubwürdig: Pharao Psammetich liess Kinder ohne Sprache aufwachsen, angeblich sagten sie «bekos» (phrygisch: Brot); bei Friedrich II. starben die Kinder; bei James IV. sprachen sie angeblich Hebräisch. Echte «wilde» Kinder waren immer sprachlos.</li>
+   <li>Monogenese (einmal entstanden) oder Polygenese (mehrmals, an verschiedenen Orten)? Nicht beweisbar. Die meisten Theorien nehmen Monogenese an; die Bibel auch (Turmbau zu Babel).</li>
+   <li>Vom Primaten zum Menschen führt eine kontinuierliche Entwicklung, die Zwischenstufen sind ausgestorben. Es gab keinen Moment der «Erfindung»: Der Ursprung ist von der <b>Evolution</b> der Sprache nicht zu trennen.</li>
+  </ul>
+  <h4>Frühe Theorien (18. und frühes 19. Jh.)</h4>
+  <div class="scroll"><table class="stack"><thead><tr><th>Theorie</th><th>Annahme</th><th>Argument dafür</th><th>Grenze</th></tr></thead><tbody>
+   <tr><td>Wauwau-Theorie (Onomatopoesie)</td><td>Menschen ahmten Geräusche nach, vor allem Tierlaute</td><td>Lautmalereien gibt es heute noch: Miau, Kuckuck, Knall</td><td>Erklärt nur wenige Wörter; Abstraktes wie «Freiheit» macht kein Geräusch</td></tr>
+   <tr><td>Aua-Theorie (Interjektionen)</td><td>Sprache entstand aus Gefühlslauten: Autsch, Juchhu, Oh</td><td>Interjektionen gibt es in allen Sprachen</td><td>Wieder nur wenige Wörter, keine Grammatik erklärt</td></tr>
+   <tr><td>Hauruck-Theorie (Arbeit)</td><td>Rhythmische Laute bei gemeinsamer Arbeit, dann Gesang, dann Sprache</td><td>Alle Sprachen haben Melodie und Rhythmus (Prosodie)</td><td>Erklärt den Rhythmus, aber nicht, wie Wörter ihre Bedeutung bekommen</td></tr>
+  </tbody></table></div>
+  <h4>Moderne Zugänge (keiner gibt eine definitive Antwort)</h4>
+  <ul>
+   <li><b>Konstruktiv:</b> von der Kommunikation der Primaten aus Entwicklungsschritte konstruieren. Schwäche: Heutige Affen sind nicht unsere Vorfahren.</li>
+   <li><b>Rekonstruktiv:</b> verwandte Sprachen vergleichen und Vorstufen erschliessen. Schwäche: reicht nur einige Tausend Jahre zurück.</li>
+   <li><b>Analogisch:</b> heutige Prozesse beobachten, z. B. wie Kinder sprechen lernen. Schwäche: Kinder übernehmen eine fertige Sprache, sie erfinden keine.</li>
+  </ul>
+  <div class="merk"><b>Aufbau einer Prüfungsantwort:</b> Theorie benennen → zentrale Annahme → Argument dafür → Grenze → Fazit, warum der Ursprung offen bleibt.</div>
+ </div>
+
+ <div class="top3" id="t2">
+  <h3><span>2</span> Historische Sprachwissenschaft und Indogermanisch</h3>
+  <div class="merk"><b>Merksatz:</b> Man vergleicht verwandte Sprachen und erschliesst daraus ihre gemeinsame, nie aufgeschriebene Ursprache. Gemeinsame Wörter verraten, wie die Sprecher:innen lebten.</div>
+  <h4>Rekonstruktiver Ansatz (historisch-vergleichende Methode)</h4>
+  <ol>
+   <li>Ähnlichkeiten auf Laut-, Wort- und Satzebene suchen: Kuh – armenisch kov; Auge – niederländisch oog.</li>
+   <li>Daraus eine gemeinsame Vorstufe erschliessen. Rekonstruierte Formen tragen ein Sternchen: *bhrég- (brechen).</li>
+   <li>Mit diesen Vorstufen wieder vergleichen und so immer weiter zurückgehen.</li>
+  </ol>
+  <p>So lassen sich die rund 7000 Sprachen der Welt zu Sprachfamilien zusammenfassen (laut Unterlagen etwa 100 weltweit).</p>
+  <h4>Begriffe</h4>
+  <ul>
+   <li><b>Sprachfamilie:</b> Sprachen, die von einer gemeinsamen Ursprache abstammen, also «genetisch» (= historisch) verwandt sind. Isolierte Sprachen ohne Familie gibt es auch, z. B. Baskisch.</li>
+   <li><b>Ursprache:</b> die gemeinsame Vorgängersprache. Vom Indogermanischen gibt es keine einzige direkte Quelle; es ist nur rekonstruiert.</li>
+  </ul>
+  <h4>Indogermanisch: die Fakten</h4>
+  <ul>
+   <li>1816 nachgewiesen: Die meisten europäischen Sprachen und die grossen Sprachen Indiens und Persiens gehören zusammen.</li>
+   <li>Der Name beschreibt die Ausdehnung: von Indien (Singhalesisch, Sri Lanka) bis zum Germanischen (Island). Auch: Indoeuropäisch.</li>
+   <li>Gesprochen bis etwa ins 3. Jahrtausend v. Chr.; Urheimat unklar (Unterlagen: vermutlich um den Fruchtbaren Halbmond).</li>
+   <li>Früh belegt: Griechisch ab ca. 1500 v. Chr., Hethitisch 1400 v. Chr., Latein ab 600 v. Chr.; Germanisch nur in Wörtern bei Caesar und Tacitus.</li>
+   <li>Nicht indogermanisch in Europa: Finnisch, Estnisch, Ungarisch, Baskisch, Türkisch, Maltesisch.</li>
+  </ul>
+  <h4>Rückschlüsse auf Kultur und Lebensweise</h4>
+  <div class="scroll"><table class="stack"><thead><tr><th>Bereich</th><th>Belegte Wörter</th><th>Rückschluss</th></tr></thead><tbody>
+   <tr><td>Lebensraum</td><td>Schnee, Kälte, Eiche, Buche, Birke, Wolf, Bär; nicht: Löwe, Kamel, Palme, Meer</td><td>Gemässigtes, eher kühles Klima im Binnenland</td></tr>
+   <tr><td>Familie</td><td>Vater, Mutter, Bruder …, Verwandte des Mannes, Schwiegertochter, aber kein Schwiegersohn</td><td>Familie um den Mann organisiert: Die Frau zieht in seine Familie (patriarchal)</td></tr>
+   <tr><td>Tätigkeiten</td><td>Rind, Schaf, Pferd; Wolle, spinnen, weben; Joch, Wagen, Achse; Haus, Herd, Dach</td><td>Sesshaft, Viehzucht und Ackerbau, Handwerk, Wagen</td></tr>
+   <tr><td>Technik</td><td>Gold, Silber, Bronze, Kupfer; Axt, Schwert</td><td>Metallverarbeitung</td></tr>
+   <tr><td>Kultur</td><td>Himmelsvater, Gott, heilig, beten; Gast = Fremder</td><td>Religion mit Himmelsgott; Gastfreundschaft</td></tr>
+  </tbody></table></div>
+  <div class="merk"><b>Für Bonuspunkte:</b> Fehlt ein gemeinsames Wort, beweist das nicht, dass die Sache unbekannt war. Das Wort kann auch verloren gegangen sein.</div>
+ </div>
+
+ <div class="top3" id="t3">
+  <h3><span>3</span> Erste und zweite Lautverschiebung</h3>
+  <div class="merk"><b>Merksatz:</b> Eine Lautverschiebung ist ein regelmässiger Wandel bestimmter Konsonanten, der alle Wörter mit diesem Laut erfasst. Die 1. macht aus dem Indogermanischen das <b>Germanische</b>, die 2. trennt das <b>Hochdeutsche</b> vom Niederdeutschen.</div>
+  <h4>Mini-Phonetik</h4>
+  <ul>
+   <li><b>Verschlusslaut (Plosiv):</b> Luft wird blockiert und «explodiert»: p, t, k (stimmlos), b, d, g (stimmhaft).</li>
+   <li><b>Reibelaut (Frikativ):</b> Luft reibt durch eine Enge: f, s, ch, þ (= englisches th).</li>
+   <li><b>Stimmhaft:</b> Stimmbänder schwingen mit (b); <b>stimmlos:</b> nicht (p).</li>
+  </ul>
+  <h4>1. (germanische) Lautverschiebung, ca. 2000–500 v. Chr.</h4>
+  <p>Prinzip: Die Verschlusslaute ändern sich <b class="r">unabhängig von ihrer Position</b> im Wort. Entdeckt von Jacob Grimm. Nur die germanischen Sprachen machen mit: Das Germanische wird ein eigener Ast.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Regel</th><th>Beispiel</th></tr></thead><tbody>
+   <tr><td>Stimmlos → Reibelaut (p→f, t→þ, k→h)</td><td>lat. pater → engl. father; lat. piscis → Fisch; lat. tres → engl. three</td></tr>
+   <tr><td>Stimmhaft → stimmlos (b→p, d→t, g→k)</td><td>lat. decem → engl. ten</td></tr>
+   <tr><td>Behaucht verliert den Hauch (bh→b)</td><td>*bhrég- → *brek- → brechen</td></tr>
+  </tbody></table></div>
+  <p>Lösungen Aufgabe 1: *bhéid- → *beit-a (beissen) · *bhrég- → *brek-a (brechen) · *slāb- → *slæp-a (schlafen) · *pént- → *fenþ-a (finden).</p>
+  <h4>2. (hochdeutsche) Lautverschiebung, ca. 500/600–900 n. Chr.</h4>
+  <p>Prinzip: Nur <b class="r">p, t, k</b> verschieben sich, und das Ergebnis <b class="r">hängt von der Position in der Silbe ab</b>. Sie beginnt im Süden (Alpen) und wird nach Norden schwächer: je südlicher, desto vollständiger.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Position</th><th>p</th><th>t</th><th>k</th></tr></thead><tbody>
+   <tr><td>Nach Vokal</td><td>→ ff/f: open → offen</td><td>→ ss/s: water → Wasser</td><td>→ ch: maken → machen</td></tr>
+   <tr><td>Am Wortanfang, nach Konsonant, bei Doppelkonsonant</td><td>→ pf: apple → Apfel, pound → Pfund</td><td>→ z (ts): heart → Herz, ten → zehn</td><td>→ ch nur ganz im Süden: Schweizerdeutsch Chind, Chuchi</td></tr>
+  </tbody></table></div>
+  <p>Englisch und Niederdeutsch haben nicht mitgemacht, darum zeigen englische Wörter den alten Lautstand. Schweizerdeutsch hat am vollständigsten mitgemacht.</p>
+  <p>Lösungen Aufgabe 2: tiof (tief) · fuoz (Fuss) · scarf (scharf) · zeihhan (Zeichen) · ezzan (essen) · denken · pflegan · bitten.</p>
+  <h4>Bedeutung für das Deutsche</h4>
+  <ul>
+   <li><b>Benrather Linie</b> (maken-machen-Linie): Grenze zwischen Hochdeutsch (Süden, gebirgig) und Niederdeutsch/Plattdeutsch (flacher Norden). Eine solche Dialektgrenze heisst <b>Isoglosse</b>.</li>
+   <li>Am Ende steht das Althochdeutsche: Die 2. Lautverschiebung ist der Beginn der hochdeutschen Sprache. Das Niederdeutsche hat den älteren Lautstand.</li>
+   <li>Luther schrieb seine Bibel (1534) auf Hochdeutsch, das so zur Norm im ganzen Sprachraum wurde.</li>
+  </ul>
+ </div>
+
+ <div class="top3" id="t4">
+  <h3><span>4</span> Entwicklung des Hochdeutschen</h3>
+  <div class="merk"><b>Merksatz Jahreszahlen:</b> 750 – 1050 – 1350 – 1650. Jede Periode dauert rund 300 Jahre. Grenzen sind immer ungefähr, weil Sprache sich fliessend verändert.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Periode</th><th>Zeit</th><th>Wo geschrieben</th><th>Wichtige Texte und Merkmale</th></tr></thead><tbody>
+   <tr><td>Althochdeutsch</td><td>ca. 750–1050</td><td>Klöster und Schreibstuben; Latein dominiert</td><td>Abrogans (ca. 765, Freising): lateinisch-althochdeutsches Wörterbuch, erstes deutsches Buch. Christliches wird fürs Volk übersetzt, das nicht lesen kann. Weltlich: Hildebrandslied (Fragment), Ludwigslied, Zaubersprüche. Um 900 verdrängt Latein das Deutsche wieder.</td></tr>
+   <tr><td>Mittelhochdeutsch</td><td>ca. 1050–1350</td><td>Königs- und Fürstenhöfe statt Klöster</td><td>Früh (1050–1170): geistliche Texte. Klassik (1170–1230/50): höfische Dichtung nach französischen Vorlagen: Erec und Iwein (Hartmann von Aue), Parzival (Wolfram von Eschenbach), Tristan (Gottfried von Strassburg), Minnelieder (Walther von der Vogelweide); Gönner wie Heinrich VI.; höfische «Einheitssprache». Spät (1250–1350): Predigten, Geschichtsschreibung, regionale Schreibsprachen.</td></tr>
+   <tr><td>Frühneuhochdeutsch</td><td>ca. 1350–1650</td><td>Städte, Kanzleien, Buchdruck</td><td>Luthers Bibelübersetzung (1534); Schreibung uneinheitlich; Mono- und Diphthongierung; Humanismus bringt lateinische Lehnwörter.</td></tr>
+   <tr><td>Neuhochdeutsch</td><td>ab ca. 1650</td><td>–</td><td>Einheitliche Schriftsprache, Ausgleich aus mittel- und oberdeutschen Dialekten.</td></tr>
+  </tbody></table></div>
+  <p>Französische Wörter im 12./13. Jh. (Palast, Abenteuer, Preis): Die höfische Kultur orientierte sich an Frankreich, die Dichter übertrugen französische Romane.</p>
+  <h4>Diphthongierung und Monophthongierung (Frühneuhochdeutsch)</h4>
+  <ul>
+   <li>Monophthong = einfacher Vokal (a in Nacht); Diphthong = zwei Vokale, die ineinander übergehen (ai in Leim).</li>
+   <li><b>Diphthongierung:</b> lange Einzelvokale î, û, iu werden zu ei, au, eu. Mhd. <i>mîn niuwez hûs</i> → <i>mein neues Haus</i>.</li>
+   <li><b>Monophthongierung:</b> Doppellaute ie, uo, üe werden zu langen Einzelvokalen. Mhd. <i>li-ebe gu-ote brü-eder</i> → <i>liebe gute Brüder</i>.</li>
+  </ul>
+  <div class="merk"><b>Eselsbrücke:</b> Schweizerdeutsch hat beides nicht mitgemacht: «mis nöie Huus», «liebi gueti Brüeder» klingt noch wie Mittelhochdeutsch.</div>
+  <h4>Bedeutungswandel: 5 Typen</h4>
+  <div class="scroll"><table class="stack"><thead><tr><th>Typ</th><th>Was passiert</th><th>Beispiel</th></tr></thead><tbody>
+   <tr><td>Verengung</td><td>Bedeutung wird spezieller</td><td>Hochzeit: jedes hohe Fest → nur Eheschliessung</td></tr>
+   <tr><td>Erweiterung</td><td>Bedeutung wird allgemeiner</td><td>Herberge: fürs Heer → für alle Fremden; Sache: Rechtsstreit → irgendein Ding; vrouwe: adlige Herrin → jede Frau</td></tr>
+   <tr><td>Verschiebung</td><td>Ein Bild verblasst, konkret wird abstrakt</td><td>begreifen (mit der Hand → verstehen), ausdrücken</td></tr>
+   <tr><td>Verschlechterung</td><td>Bedeutung wird negativer</td><td>albern (freundlich → töricht), Dirne (Mädchen → Hure), Spiessbürger, Frauenzimmer, wîp → Weib</td></tr>
+   <tr><td>Verbesserung (selten)</td><td>Bedeutung wird positiver</td><td>Minister: «geringerer Diener» → oberster Beamter</td></tr>
+  </tbody></table></div>
+  <p><b>wîp und vrouwe:</b> Als vrouwe (Herrin) zur höflichen Bezeichnung für alle Frauen wird, bleibt für wîp, bisher neutral, nur die abwertende Nische: heute «Weib». Fräulein: unverheiratete Adlige → jede unverheiratete Frau → seit den 1990ern fast verschwunden.</p>
+ </div>
+
+ <div class="top3" id="t5">
+  <h3><span>5</span> Wortschatz</h3>
+  <div class="merk"><b>Merksatz:</b> Erbwort = geerbt, Lehnwort = entlehnt und angepasst, Fremdwort = entlehnt und erkennbar fremd, Neuschöpfung = aus Vorhandenem gebildet. Lehn- und Fremdwort gehen fliessend ineinander über.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Kategorie</th><th>Was ist das?</th><th>Beispiele</th></tr></thead><tbody>
+   <tr><td>Erbwort</td><td>Von älteren Sprachstufen weitergegeben, oft bis ins Indogermanische</td><td>Sonne, Vater, Kuh, Apfel</td></tr>
+   <tr><td>Lehnwort</td><td>Übernommen, aber in Aussprache, Schreibung und Beugung ganz angepasst</td><td>Mauer (lat. murus), Wein (vinum), Pfeffer (piper), Fenster (fenestra); Palast, Abenteuer, Preis</td></tr>
+   <tr><td>Fremdwort</td><td>Weitgehend unverändert übernommen, Herkunft erkennbar</td><td>Computer, Smartphone, Jetlag, Star, Hotel</td></tr>
+   <tr><td>Wortneuschöpfung</td><td>Zusammensetzung (Komposition) oder Ableitung mit Vor-/Nachsilben (Derivation)</td><td>Hausschuh, Wochenende; fabelhaft, vertauschen</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li>Römer brachten mit Handel und Besetzung neue Dinge und die Wörter dafür (Mauer, Wein).</li>
+   <li>Heute viel Englisch: Globalisierung, Internet und Technik, Popkultur, Prestige.</li>
+   <li>chatten = englisch chat + deutsche Verbendung -en: ein Fremdwort, das sich anpasst. Gruppenchat = Komposition aus Gruppe + Chat.</li>
+  </ul>
+ </div>
+
+ <div class="top3" id="t6">
+  <h3><span>6</span> Ursachen des Sprachwandels und Keller</h3>
+  <div class="merk"><b>Merksatz Keller:</b> Sprache ist ein Phänomen der dritten Art: von Menschen gemacht, aber <b>weder willentlich noch wissentlich</b>, wie ein Trampelpfad.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Ursache</th><th>Erklärung</th><th>Beispiel</th></tr></thead><tbody>
+   <tr><td>Kultur- und Sprachkontakt</td><td>Gesellschaftlich: Sprachen beeinflussen sich bei Kontakt</td><td>Team im Deutschen, Kindergarten im Englischen; «sus»</td></tr>
+   <tr><td>Kulturelle Entwicklung</td><td>Gesellschaftlich: Wortschatz spiegelt Werte</td><td>Fräulein verschwindet; «Studierende»</td></tr>
+   <tr><td>Neue Ideen und Dinge</td><td>Gesellschaftlich: Neues braucht Namen, Altes verschwindet</td><td>Smartphone kommt, Telefonkabine geht</td></tr>
+   <tr><td>Sozialprestige</td><td>Gesellschaftlich: sprechen wie die, die man bewundert; verdecktes Prestige = nur in der Gruppe angesehen</td><td>Jugendwörter im Freundeskreis</td></tr>
+   <tr><td>Beschönigende Umschreibung</td><td>Gesellschaftlich: Hartes wird weicher gesagt (Euphemismus)</td><td>«friedlich eingeschlafen»; «Freisetzung von Personal»</td></tr>
+   <tr><td>Erleichterung der Aussprache</td><td>Sprachlich: Laute fallen weg (Ökonomie)</td><td>habe → hab; haben → [ham]; «UB»</td></tr>
+   <tr><td>Analogie</td><td>Sprachlich: Ausnahmen werden der Regel angeglichen</td><td>buk → backte; Kind sagt «geschwimmt»</td></tr>
+   <tr><td>Bedarf an stärkeren Ausdrücken</td><td>Sprachlich: häufige Wörter nutzen sich ab</td><td>mega guat → brutal guat → peak</td></tr>
+  </tbody></table></div>
+  <h4>Keller: drei Arten von Phänomenen</h4>
+  <ul>
+   <li><b>Naturphänomen:</b> entsteht ohne Menschen. Sprache wandelt sich aber nur durch Gebrauch.</li>
+   <li><b>Artefakt:</b> geplant und gezielt hergestellt: Esperanto, Computersprachen, gepflasterte Wege.</li>
+   <li><b>Phänomen der dritten Art:</b> unbeabsichtigte Folge vieler Einzelhandlungen, wie ein Trampelpfad oder die Inflation.</li>
+  </ul>
+  <h4>Trampelpfad</h4>
+  <p>Jede Person will nur bequem von A nach B (Mikroebene, lokales Ziel). Weil viele es gleich machen, entsteht ein Pfad (Makroebene, Struktur), den niemand geplant hat. Genauso wollte niemand aus Mittelhochdeutsch Neuhochdeutsch machen, und trotzdem ist es passiert.</p>
+  <h4>Zwei Arten von Regelverletzungen</h4>
+  <ul>
+   <li><b>Zufällige</b> (Versprecher): wie kreuz und quer über den Rasen laufen. Sie hinterlassen keine Spuren.</li>
+   <li><b>Systematische:</b> Viele weichen gleich ab, weil sie denselben Maximen folgen. Sie sind «die neuen Regeln von morgen» und setzen sich durch.</li>
+  </ul>
+  <h4>Maximen (unbewusste Ziele beim Sprechen)</h4>
+  <ul>
+   <li><b>Energie sparen:</b> haben → [ham]; lat. habent → span. han.</li>
+   <li><b>Verstanden werden:</b> sorgt für Stabilität. Wer ertrinkt, ruft «Hilfe», nicht «Support».</li>
+   <li><b>Auffallen, imponieren:</b> Tabuwort «geil»; je häufiger, desto schwächer. Darum haben Jugendwörter eine kurze Halbwertszeit.</li>
+  </ul>
+  <p>Kellers Argument gegen «Die Welt ändert sich, also die Sprache»: Änderungen der Welt sind weder notwendig noch hinreichend. Gauch wurde zu Kuckuck, ohne dass sich der Vogel änderte; wir sagen noch «drehen», obwohl Kameras keine Rollen mehr haben.</p>
+ </div>
+</section>
+
+<style>
+.deck{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.deck button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:8px 14px;min-height:44px;font-weight:500;font-size:15px}
+.deck button[aria-pressed=true]{background:var(--lap);border-color:var(--lap);color:#fff}
+.card{display:grid;place-items:center;min-height:300px;width:100%;max-width:720px;margin:0 auto;padding:36px 28px;border:0;border-radius:16px;background:var(--lap);color:#fff;text-align:center;box-shadow:0 2px 0 var(--lapd);position:relative}
+.card.back{background:var(--bg);color:var(--ink);border:2px solid var(--lap);text-align:left;place-items:center start}
+.card .q{font:700 clamp(22px,3.6vw,30px)/1.2 Alegreya,serif;text-wrap:balance}
+.card .a{font-size:18px;line-height:1.5;white-space:pre-line}
+.card .tag{position:absolute;top:12px;left:16px;font-size:13px;opacity:.8}
+.card .hint{position:absolute;bottom:12px;right:16px;font-size:13px;opacity:.75}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px;margin:16px auto 0;align-items:center}
+.ctl button{min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-weight:700}
+.ctl .ok{background:#2c7a3f;border-color:#2c7a3f;color:#fff}
+.ctl .no{background:var(--red);border-color:var(--red);color:#fff}
+.count{max-width:720px;margin:12px auto 0;text-align:center;color:var(--mut);font-size:15px}
+</style>
+<section class="view wrap" id="v-karten">
+ <h2>Karteikarten</h2>
+ <p class="lead">Karte antippen zum Umdrehen. «Gewusst» nimmt sie aus dem Stapel, «Nochmal» schiebt sie nach hinten. Tastatur: Leertaste dreht, Pfeile blättern.</p>
+ <div class="deck" id="decks"></div>
+ <button class="card" id="card" aria-live="polite"></button>
+ <div class="ctl">
+  <button id="prev" aria-label="Vorherige Karte">←</button>
+  <button class="no" id="again">Nochmal</button>
+  <button class="ok" id="know">Gewusst</button>
+  <button id="next" aria-label="Nächste Karte">→</button>
+  <button id="shuf">Mischen</button>
+ </div>
+ <p class="count" id="count"></p>
+</section>
+
+<style>
+.timer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--pan);border-radius:12px;padding:16px 18px;margin-bottom:24px;position:sticky;top:52px;z-index:3}
+.timer strong{font:800 clamp(32px,5vw,44px)/1 Alegreya,serif;font-variant-numeric:tabular-nums;color:var(--lap);min-width:4.2ch}
+.timer button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.timer .start{background:var(--lap);color:#fff;border-color:var(--lap)}
+.qs{list-style:none;padding:0;margin:0;counter-reset:q}
+.qs>li{counter-increment:q;border-top:1px solid var(--line);padding:18px 0 14px 52px;position:relative;max-width:820px}
+.qs>li::before{content:counter(q);position:absolute;left:0;top:14px;font:800 30px/1 Alegreya,serif;color:var(--red)}
+.qs .min{color:var(--mut);font-size:15px;white-space:nowrap}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--lap);font-weight:700;min-height:32px}
+details div{background:var(--pan);border-radius:8px;padding:12px 16px;margin-top:6px;white-space:pre-line}
+</style>
+<section class="view wrap" id="v-pruefung">
+ <h2>Probeprüfung</h2>
+ <p class="lead">60 Minuten, ohne Unterlagen, auf Papier. Danach die Lösungsskizzen aufklappen und korrigieren.</p>
+ <div class="timer"><strong id="clock">60:00</strong><button class="start" id="tgo">Start</button><button id="treset">Zurücksetzen</button><span id="tmsg" class="min"></span></div>
+ <ol class="qs" id="qs"></ol>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+$$('table.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+/* views */
+const views=['plan','stoff','karten','pruefung'];
+function show(v){if(!views.includes(v))v='plan';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v);window.scrollTo({top:$('.tabs').offsetTop})}));
+function route(){const h=location.hash.slice(1);if(/^t[1-6]$/.test(h)){show('stoff');document.getElementById(h).scrollIntoView()}else show(h)}
+window.addEventListener('hashchange',route);
+
+/* countdown */
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),exam=new Date(2026,11,9),d=Math.max(0,Math.round((exam-today)/864e5));
+$('#days').textContent=d>0?d:'Heute';$('#daysl').textContent=d===1?'Tag bis zur Prüfung':d>1?'Tage bis zur Prüfung':'ist Prüfung. Viel Erfolg!';
+
+/* checklist */
+const checks=store.get('sg-checks',{});const boxes=$$('.todo input');
+function prog(){const n=boxes.filter(b=>b.checked).length;$('#done').textContent=n+'/'+boxes.length;$('#prog').style.width=(100*n/boxes.length)+'%'}
+boxes.forEach(b=>{b.checked=!!checks[b.dataset.id];b.addEventListener('change',()=>{checks[b.dataset.id]=b.checked;store.set('sg-checks',checks);prog()})});
+$('#reset').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false;checks[b.dataset.id]=false});store.set('sg-checks',checks);prog()});
+prog();
+
+/* timeline */
+const s=$('#tls');
+const X=(y,W)=>{const L=24,R=W-24,brk=L+(R-L)*.34;return y<0?L+(y+3200)/3200*(brk-L):brk+y/2026*(R-brk)};
+function draw(){const W=s.clientWidth,H=190;let o='';
+ const band=(a,b,yy,h,fill,lab,cls)=>{const x1=X(a,W),x2=X(b,W);o+=`<rect x="${x1}" y="${yy}" width="${Math.max(2,x2-x1)}" height="${h}" rx="4" fill="${fill}"/>`;if(lab)o+=`<text class="${cls||''}" x="${(x1+x2)/2}" y="${yy+h/2+5}" text-anchor="middle">${lab}</text>`};
+ o+=`<text x="24" y="16" class="k">Sprachstufen</text>`;
+ band(-3200,-2000,24,30,'#3d5bd0','Indogermanisch');band(-500,750,24,30,'#5470dc','Germanisch');
+ band(750,1050,24,30,'#d9381e','Ahd');band(1050,1350,24,30,'#e3653e','Mhd');band(1350,1650,24,30,'#c99a2e','Fnhd');band(1650,2026,24,30,'#8a9de8','Nhd');
+ o+=`<text x="24" y="80" class="k">Lautverschiebungen</text>`;
+ band(-2000,-500,88,26,'#ffffff','',);o+=`<text x="${(X(-2000,W)+X(-500,W))/2}" y="106" text-anchor="middle" style="fill:#16245e;font-weight:700">1. LV</text>`;
+ band(500,900,88,26,'#ffffff','');o+=`<text x="${(X(500,W)+X(900,W))/2}" y="106" text-anchor="middle" style="fill:#16245e;font-weight:700">2. LV</text>`;
+ const ax=150;o+=`<line x1="24" x2="${W-24}" y1="${ax}" y2="${ax}" stroke="#ffffff80"/>`;
+ const brk=X(0,W);o+=`<text x="${brk}" y="${ax+5}" text-anchor="middle" style="font-weight:700">//</text>`;
+ [[-3000,'3000 v.'],[-2000,'2000 v.'],[-500,'500 v.'],[750,'750'],[1050,'1050'],[1350,'1350'],[1650,'1650'],[2026,'heute']].forEach(([y,l],i)=>{const x=X(y,W);o+=`<line x1="${x}" x2="${x}" y1="${ax-4}" y2="${ax+4}" stroke="#fff"/><text x="${x}" y="${ax+22}" text-anchor="${y===2026?'end':y===-3000?'start':'middle'}">${l}</text>`});
+ [[765,'Abrogans'],[1200,'Parzival'],[1534,'Luther']].forEach(([y,l])=>{const x=X(y,W);o+=`<circle cx="${x}" cy="125" r="4" fill="#c99a2e"/><text x="${x}" y="${ax-12}" text-anchor="middle" style="font-size:13px;fill:#f3dc9b">${l}</text>`});
+ s.innerHTML=o}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* flashcards */
+const C=[
+['U','Monogenese vs. Polygenese?','Monogenese: Sprache ist einmal, an einem Ort entstanden.\nPolygenese: mehrmals, an verschiedenen Orten oder Zeiten.\nNicht empirisch entscheidbar.'],
+['U','Warum ist der Ursprung der Sprache umstritten?','Gesprochene Sprache hinterlässt keine Spuren, keine Belege.\nAlte «Experimente» sind unglaubwürdig.\nUrsprung ist von der Evolution nicht zu trennen, Zwischenstufen ausgestorben.\n→ Alle Theorien sind teils Spekulation.'],
+['U','Wauwau-Theorie: Annahme, Argument, Grenze?','Annahme: Menschen ahmten Geräusche/Tierlaute nach (Onomatopoesie).\nArgument: Lautmalereien wie Miau, Kuckuck gibt es noch.\nGrenze: erklärt nur wenige Wörter, nichts Abstraktes.'],
+['U','Aua-Theorie?','Sprache aus Gefühlslauten (Autsch, Juchhu).\nArgument: Interjektionen in allen Sprachen.\nGrenze: nur wenige Wörter.'],
+['U','Hauruck-Theorie?','Sprache aus rhythmischen Lauten bei gemeinsamer Arbeit → Gesang → Sprache.\nArgument: Prosodie (Melodie, Rhythmus) in allen Sprachen.\nGrenze: erklärt keine Wortbedeutungen.'],
+['U','Was zeigt das Psammetich-Experiment?','Kinder ohne Sprache aufgezogen, sagten angeblich «bekos» (phrygisch Brot).\nUnglaubwürdig: Echte wilde Kinder waren immer sprachlos.'],
+['U','Die drei modernen Zugänge?','Konstruktiv (von Primaten aus)\nRekonstruktiv (Sprachen vergleichen)\nAnalogisch (z. B. Spracherwerb von Kindern)\nKeiner gibt eine definitive Antwort.'],
+['I','Was ist eine Sprachfamilie?','Sprachen mit gemeinsamer Ursprache, «genetisch» = historisch verwandt.\nZ. B. Indogermanisch. Baskisch ist isoliert.'],
+['I','Wie funktioniert der rekonstruktive Ansatz?','Verwandte Sprachen auf Laut-, Wort- und Satzebene vergleichen → gemeinsame Vorstufe erschliessen (mit *) → wiederholen, immer weiter zurück.'],
+['I','Was ist am Indogermanischen besonders bezüglich Belegen?','Keine einzige direkte Quelle. Nur rekonstruiert.\nGesprochen bis ca. 3. Jt. v. Chr.'],
+['I','1816 – was geschah?','Nachweis: Die meisten europäischen Sprachen und die grossen Sprachen Indiens und Persiens bilden eine Familie, das Indogermanische.'],
+['I','Warum heisst es «Indo-germanisch»?','Geografische Ausdehnung: von Indien (Sri Lanka) bis zum germanischen Island.'],
+['I','Nicht-indogermanische Sprachen in Europa?','Finnisch, Estnisch, Ungarisch, Baskisch, Türkisch, Maltesisch.'],
+['I','Schwiegertochter ja, Schwiegersohn nein: Rückschluss?','Familie um den Mann organisiert: Die Frau zieht in die Familie des Mannes (patriarchal).'],
+['I','Schnee, Buche, Wolf ja; Löwe, Palme, Meer nein: Rückschluss?','Gemässigtes, kühles Klima, eher im Binnenland.'],
+['I','Grenze solcher Rückschlüsse?','Ein fehlendes Wort beweist nicht, dass die Sache unbekannt war. Es kann verloren gegangen sein.'],
+['L','Was ist eine Lautverschiebung?','Ein regelmässiger Wandel bestimmter Konsonanten über längere Zeit, der alle Wörter mit diesem Laut (an dieser Stelle) erfasst.'],
+['L','1. Lautverschiebung: wann, wer entdeckt, Folge?','Ca. 2000–500 v. Chr., entdeckt von Jacob Grimm.\nGermanisch trennt sich vom Indogermanischen.'],
+['L','Prinzip der 1. Lautverschiebung?','Verschlusslaute ändern sich unabhängig von der Position:\nstimmlos → Reibelaut (p→f)\nstimmhaft → stimmlos (d→t)\nbehaucht → unbehaucht (bh→b)'],
+['L','Beispiel p → f (1. LV)?','lat. pater → engl. father\nlat. piscis → Fisch'],
+['L','*pént- wird germanisch zu …?','*fenþ-a → finden\n(p→f, t→þ)'],
+['L','2. Lautverschiebung: wann, wo, Folge?','Ca. 500/600–900 n. Chr., beginnt im Süden (Alpen).\nHochdeutsch trennt sich vom Niederdeutschen → Althochdeutsch.'],
+['L','Prinzip der 2. Lautverschiebung?','Nur p, t, k verschieben sich, und zwar je nach Position in der Silbe.\nJe südlicher, desto vollständiger.'],
+['L','p, t, k nach Vokal (2. LV)?','p → ff/f: open → offen\nt → ss/s: water → Wasser\nk → ch: maken → machen'],
+['L','p, t, k am Wortanfang/nach Konsonant (2. LV)?','p → pf: apple → Apfel\nt → z: heart → Herz, ten → zehn\nk → ch nur ganz im Süden: Chind'],
+['L','Benrather Linie?','Grenze Hochdeutsch/Niederdeutsch, auch maken-machen-Linie.\nSolch eine Dialektgrenze heisst Isoglosse.'],
+['L','Warum sagt Englisch «water», Deutsch «Wasser»?','Englisch hat die 2. Lautverschiebung nicht mitgemacht, hat also den älteren Lautstand.'],
+['H','Die vier Perioden mit Jahreszahlen?','Althochdeutsch 750–1050\nMittelhochdeutsch 1050–1350\nFrühneuhochdeutsch 1350–1650\nNeuhochdeutsch ab 1650'],
+['H','Althochdeutsch: wo geschrieben, was?','In Klöstern; Latein dominiert. Christliches fürs Volk übersetzt.\nAbrogans, Hildebrandslied, Ludwigslied, Zaubersprüche.'],
+['H','Was ist der Abrogans?','Ca. 765, Freising: lateinisch-althochdeutsches Synonymwörterbuch, gilt als erstes deutsches Buch.'],
+['H','Mittelhochdeutsche Klassik?','1170–1230/50, an Königs- und Fürstenhöfen.\nHöfische Romane nach frz. Vorlagen: Parzival, Tristan, Erec, Iwein; Minnelieder.\nHöfische Einheitssprache.'],
+['H','Frühneuhochdeutsch?','1350–1650: Luthers Bibel (1534), uneinheitliche Schreibung, Mono-/Diphthongierung, Humanismus (lat. Lehnwörter).'],
+['H','Diphthongierung mit Beispiel?','î, û, iu → ei, au, eu\nmîn niuwez hûs → mein neues Haus'],
+['H','Monophthongierung mit Beispiel?','ie, uo, üe → langes i, u, ü\nliebe guote brüeder → liebe gute Brüder'],
+['H','Die 5 Typen des Bedeutungswandels?','Verengung, Erweiterung, Verschiebung, Verschlechterung, Verbesserung'],
+['H','Hochzeit: welcher Typ?','Verengung: jedes hohe Fest → nur Eheschliessung'],
+['H','Herberge: welcher Typ?','Erweiterung: Unterkunft fürs Heer → für alle Fremden'],
+['H','albern: welcher Typ?','Verschlechterung: freundlich → töricht'],
+['H','begreifen: welcher Typ?','Verschiebung: mit der Hand greifen → verstehen'],
+['H','Minister: welcher Typ?','Verbesserung: «geringerer Diener» → oberster Beamter'],
+['H','Wie hängen wîp und vrouwe zusammen?','vrouwe (Herrin) wird höfliches Wort für alle Frauen (Erweiterung); wîp wird abgedrängt und abwertend: Weib (Verschlechterung).'],
+['W','Erbwort?','Von älterer Sprachstufe weitergegeben, nicht entlehnt.\nSonne, Vater, Kuh'],
+['W','Lehnwort vs. Fremdwort?','Lehnwort: entlehnt, ganz angepasst (Mauer, Fenster, Wein).\nFremdwort: kaum angepasst, erkennbar fremd (Computer, Smartphone).\nGrenze fliessend.'],
+['W','Wortneuschöpfung: zwei Verfahren?','Komposition: Haus + Tür = Haustür\nDerivation: fabel + -haft = fabelhaft'],
+['W','Warum viele franz. Wörter im 12./13. Jh.?','Höfische Kultur nach französischem Vorbild (Palast, Abenteuer, Preis).'],
+['S','Gesellschaftliche Ursachen (5)?','Kultur-/Sprachkontakt, kulturelle Entwicklung, neue Ideen/Dinge, Sozialprestige, beschönigende Umschreibung'],
+['S','Sprachliche Ursachen (3)?','Erleichterung der Aussprache, Analogie, Bedarf an stärkeren Ausdrücken'],
+['S','Was ist verdecktes Prestige?','Ein Ausdruck ist nur innerhalb einer Gruppe angesehen, ausserhalb gilt er als unpassend.'],
+['S','Analogie: Beispiel?','buk → backte (wie packte)\nKind: «geschwimmt» wie «geturnt»'],
+['S','Phänomen der dritten Art?','Weder Naturphänomen noch Artefakt: von Menschen gemacht, aber weder willentlich noch wissentlich. Unbeabsichtigte Folge vieler Einzelhandlungen.'],
+['S','Was zeigt der Trampelpfad?','Jede:r will nur bequem von A nach B (Mikroebene). Weil viele gleich handeln, entsteht ungeplant ein Pfad (Makroebene) – wie Sprachwandel.'],
+['S','Welche Regelverletzungen setzen sich durch?','Nur systematische (viele weichen gleich ab, nach Maximen).\nZufällige (Versprecher) hinterlassen keine Spuren.'],
+['S','Drei Maximen nach Keller?','Energie sparen (haben → [ham])\nVerstanden werden (Stabilität)\nAuffallen/imponieren (geil)'],
+['S','Warum veralten Jugendwörter so schnell?','Imponieren lebt von Ausgefallenheit. Wird ein Wort häufig, verliert es seine Wirkung → kurze Halbwertszeit.'],
+['S','Kellers Argument gegen «Die Welt ändert sich»?','Weltänderung ist weder notwendig noch hinreichend: Gauch → Kuckuck, ohne dass der Vogel sich änderte; «drehen» blieb trotz Digitalkamera.']
+];
+const DN={A:'Alle',U:'Ursprung',I:'Indogermanisch',L:'Lautverschiebung',H:'Hochdeutsch',W:'Wortschatz',S:'Sprachwandel'};
+let deck='A',pile=[],pos=0,flip=false;const known=new Set(store.get('sg-known',[]));
+$('#decks').innerHTML=Object.keys(DN).map(k=>`<button data-k="${k}" aria-pressed="${k==='A'}">${DN[k]} <span>(${k==='A'?C.length:C.filter(c=>c[0]===k).length})</span></button>`).join('');
+function build(k){deck=k;pile=C.map((c,i)=>i).filter(i=>(k==='A'||C[i][0]===k)&&!known.has(i));pos=0;flip=false;$$('#decks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render()}
+function render(){const el=$('#card');const tot=C.filter(c=>deck==='A'||c[0]===deck).length;
+ if(!pile.length){el.className='card';el.innerHTML=`<span class="q">Alle ${tot} Karten gewusst!</span><span class="hint">Tippen zum Neustart</span>`;$('#count').textContent='Stapel leer';return}
+ const c=C[pile[pos]];el.className='card'+(flip?' back':'');
+ el.innerHTML=`<span class="tag">${DN[c[0]]}</span>`+(flip?`<span class="a"></span>`:`<span class="q"></span><span class="hint">Tippen zum Umdrehen</span>`);
+ el.querySelector(flip?'.a':'.q').textContent=flip?c[2]:c[1];
+ $('#count').textContent=`Karte ${pos+1} von ${pile.length} · ${tot-pile.length} gewusst`}
+$('#decks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)build(b.dataset.k)});
+$('#card').addEventListener('click',()=>{if(!pile.length){C.forEach((c,i)=>{if(deck==='A'||c[0]===deck)known.delete(i)});store.set('sg-known',[...known]);build(deck);return}flip=!flip;render()});
+const step=n=>{if(!pile.length)return;pos=(pos+n+pile.length)%pile.length;flip=false;render()};
+$('#next').addEventListener('click',()=>step(1));$('#prev').addEventListener('click',()=>step(-1));
+$('#know').addEventListener('click',()=>{if(!pile.length)return;known.add(pile[pos]);store.set('sg-known',[...known]);pile.splice(pos,1);if(pos>=pile.length)pos=0;flip=false;render()});
+$('#again').addEventListener('click',()=>{if(!pile.length)return;pile.push(pile.splice(pos,1)[0]);if(pos>=pile.length)pos=0;flip=false;render()});
+$('#shuf').addEventListener('click',()=>{for(let i=pile.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pile[i],pile[j]]=[pile[j],pile[i]]}pos=0;flip=false;render()});
+document.addEventListener('keydown',e=>{if(!$('#v-karten').classList.contains('on')||e.target.closest('input'))return;if(e.key===' '){e.preventDefault();flip=!flip;render()}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+$$('.go').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const v=b.dataset.view||'karten';location.hash=v;show(v);if(b.dataset.deck)build(b.dataset.deck);window.scrollTo({top:$('.tabs').offsetTop})}));
+build('A');
+
+/* exam */
+const Q=[
+['Erläutere eine Sprachursprungstheorie deiner Wahl: zentrale Annahme, ein Argument dafür, eine Grenze. Begründe, weshalb der Ursprung der Sprache wissenschaftlich umstritten bleibt.',10,'Z. B. Wauwau-Theorie: Menschen ahmten Geräusche und Tierlaute nach. Argument: Lautmalereien (Miau, Kuckuck) gibt es bis heute. Grenze: erklärt nur wenige Wörter, nichts Abstraktes.\nUmstritten: keine Belege, weil gesprochene Sprache keine Spuren hinterlässt; Experimente (Psammetich) unglaubwürdig; Mono- oder Polygenese nicht prüfbar; Ursprung ist Teil einer kontinuierlichen Evolution mit ausgestorbenen Zwischenstufen → Theorien bleiben Spekulation.'],
+['Erkläre den rekonstruktiven Ansatz und die Begriffe Sprachfamilie und Ursprache am Beispiel des Indogermanischen.',6,'Verwandte Sprachen auf Laut-, Wort-, Satzebene vergleichen → gemeinsame Vorstufen erschliessen (mit *), wiederholen.\nSprachfamilie: Sprachen mit gemeinsamer Ursprache, «genetisch» verwandt; Indogermanisch von Indien bis Island, 1816 nachgewiesen.\nUrsprache: nur rekonstruiert, keine direkten Zeugnisse, gesprochen bis ca. 3. Jt. v. Chr.'],
+['Indogermanisch hat Wörter für Schnee, Buche, Schwiegertochter, Wagen und Wolle, aber keine für Löwe, Meer und Schwiegersohn. Welche Rückschlüsse lässt das zu – und wo liegt die Grenze?',7,'Lebensraum: kühles, gemässigtes Klima, Binnenland.\nFamilie: patriarchal, Frau zieht in Familie des Mannes.\nTätigkeiten: sesshaft, Viehzucht, Textilhandwerk, Wagen/Transport.\nGrenze: Ein fehlendes Wort beweist nicht, dass die Sache unbekannt war; Wörter können verloren gehen.'],
+['Erkläre den Begriff Lautverschiebung. Beschreibe das Prinzip der 1. und 2. Lautverschiebung mit je einem Beispiel und ordne ihre Bedeutung für das Deutsche ein.',10,'Lautverschiebung: regelmässiger Wandel bestimmter Konsonanten, der alle Wörter mit dem Laut erfasst.\n1. LV (ca. 2000–500 v. Chr., Grimm): Verschlusslaute ändern sich unabhängig von der Position, z. B. p→f: pater → father. Folge: Germanisch löst sich vom Indogermanischen.\n2. LV (ca. 500–900 n. Chr., vom Süden aus): nur p, t, k, abhängig von der Position: nach Vokal t→ss (water → Wasser), am Anfang t→z (ten → zehn). Folge: Hochdeutsch trennt sich vom Niederdeutschen (Benrather Linie) → Beginn des Althochdeutschen.'],
+['Nenne die vier Sprachperioden des Hochdeutschen mit Jahreszahlen und je einen wichtigen schriftlichen Beleg mit Entstehungskontext.',7,'Ahd 750–1050: Abrogans (ca. 765, Kloster Freising, lat.-ahd. Wörterbuch) oder Hildebrandslied; Klöster, Latein dominiert.\nMhd 1050–1350: Parzival/Tristan, höfische Dichtung an Fürstenhöfen nach frz. Vorlagen.\nFnhd 1350–1650: Luthers Bibelübersetzung 1534.\nNhd ab 1650: einheitliche Schriftsprache.'],
+['Erkläre Diphthongierung und Monophthongierung je an einem Beispiel.',4,'Diphthongierung: lange Einzelvokale î, û, iu → ei, au, eu: mîn niuwez hûs → mein neues Haus.\nMonophthongierung: Doppellaute ie, uo, üe → lange Einzelvokale: liebe guote brüeder → liebe gute Brüder.'],
+['Ordne zu und erkläre: Hochzeit, albern, Herberge, begreifen. Gib zusätzlich ein eigenes Beispiel für Bedeutungsverschlechterung.',5,'Hochzeit: Verengung (hohes Fest → Eheschliessung).\nalbern: Verschlechterung (freundlich → töricht).\nHerberge: Erweiterung (fürs Heer → für alle).\nbegreifen: Verschiebung (greifen → verstehen).\nEigenes Beispiel: z. B. Weib, Dirne, Frauenzimmer, Spiessbürger.'],
+['Ordne zu und begründe: Fenster, Wochenende, Sonne, Smartphone.',4,'Fenster: Lehnwort (lat. fenestra, ganz angepasst).\nWochenende: Wortneuschöpfung (Komposition).\nSonne: Erbwort.\nSmartphone: Fremdwort (Englisch, erkennbar fremd).'],
+['Ein Kind sagt «geschwimmt», eine Firma spricht von «Freisetzung», Jugendliche sagen «peak». Welche Ursachen des Sprachwandels stecken jeweils dahinter?',4,'geschwimmt: Analogie (sprachlich).\nFreisetzung: beschönigende Umschreibung (gesellschaftlich).\npeak: Bedarf an stärkeren Ausdrücken, dazu Sprachkontakt (Englisch) und Sozialprestige.'],
+['Weshalb bezeichnet Keller Sprache als «Phänomen der dritten Art»? Erkläre dabei die Trampelpfad-Analogie und die Rolle zufälliger und systematischer Regelverletzungen.',8,'Sprache ist weder Naturphänomen noch Artefakt (geplant wie Esperanto): von Menschen gemacht, aber weder willentlich noch wissentlich.\nTrampelpfad: Jede:r will bequem von A nach B; weil viele gleich gehen, entsteht ungeplant ein Pfad. Mikroebene (Einzelhandlung) → Makroebene (Struktur).\nZufällige Regelverletzungen (Versprecher) = kreuz und quer → keine Spur. Systematische (nach Maximen wie Energiesparen: haben → [ham]) = neue Regeln von morgen.']
+];
+$('#qs').innerHTML=Q.map(q=>`<li><p style="margin:0">${q[0]} <span class="min">(${q[1]} min)</span></p><details><summary>Lösungsskizze zeigen</summary><div>${q[2]}</div></details></li>`).join('');
+let left=60*60,tick=null;const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+$('#tgo').addEventListener('click',()=>{if(tick){clearInterval(tick);tick=null;$('#tgo').textContent='Weiter';return}$('#tgo').textContent='Pause';$('#tmsg').textContent='';tick=setInterval(()=>{left--;$('#clock').textContent=fmt(Math.max(left,0));if(left===10*60)$('#tmsg').textContent='Noch 10 Minuten';if(left<=0){clearInterval(tick);tick=null;$('#tgo').textContent='Start';$('#tmsg').textContent='Zeit ist um. Jetzt korrigieren.'}},1000)});
+$('#treset').addEventListener('click',()=>{clearInterval(tick);tick=null;left=3600;$('#clock').textContent='60:00';$('#tgo').textContent='Start';$('#tmsg').textContent=''});
+
+route();
+}
+</script>
+
+<a href="index.html" aria-label="Zurück zu allen Fächern" style="position:fixed;left:16px;bottom:16px;z-index:99;background:#0e3a5b;color:#fff;text-decoration:none;font:700 16px/1 system-ui,sans-serif;padding:13px 18px;border-radius:99px;box-shadow:0 6px 18px #0004;border:2px solid #ffffff55">← Alle Fächer</a>
+</body>
+</html>

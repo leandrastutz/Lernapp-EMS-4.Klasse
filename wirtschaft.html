@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marktversagen verstehen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, wie ein gutes Lernheft – erklärt, ohne zu schulmeistern
+   IDEA: ein Vorbereitungsheft fürs Gruppengespräch, zwei Kapitel nebeneinander
+   PICTURE: geteilte Szene – übernutzte Weide (Allmende) | einziger Laden mit Preisschild (Monopol)
+   COLOUR and TYPE: Weidegrün dominant, Korallrot für Monopol, Gelb als Akzent; Rubik + Source Sans 3
+   LAYOUT: Titel + Bild oben, Kapitel-Navigation, Fragen als Karten, Vergleich, Karteikarten, Quiz, Gesprächsprobe */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14211b,#e8f0eb);--mute:light-dark(#4d5d55,#a9bab1);
+--green:light-dark(#1d6b45,#5cc58d);--greenbg:light-dark(#e7f4ec,#16291f);--deep:light-dark(#174d34,#123324);
+--red:light-dark(#c63b22,#ff7b61);--redbg:light-dark(#fbeae6,#2d1a16);--yel:#f2b632;--yelbg:light-dark(#fff6dc,#2a2410);
+--line:light-dark(#d8e2dc,#2a3a31);--card:light-dark(#fff,#15231c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:21px;font-weight:600}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:var(--green)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--greenbg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:15px;font-weight:700}
+.caps span:last-child{text-align:right;color:var(--red)}.caps span:first-child{color:var(--green)}
+.lead{font-size:19px}
+.big{background:var(--card);border-left:6px solid var(--yel);padding:14px 18px;border-radius:10px;margin-top:16px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--greenbg)}
+.scroll{overflow-x:auto}
+.mono{background:var(--redbg)}.mono h2{color:var(--red)}
+.allm h2{color:var(--green)}
+.qs{display:grid;gap:18px;margin-top:18px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+details.q>summary{cursor:pointer;list-style:none;padding:18px 0;font-family:Rubik,sans-serif;font-weight:600;font-size:20px;display:flex;gap:12px;align-items:baseline}
+details.q>summary::-webkit-details-marker{display:none}
+.num{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px}
+.mono .num{background:var(--red);color:#fff}.allm .num{background:var(--green);color:#fff}
+.kurz{font-size:18px;font-weight:600;border-left:4px solid var(--yel);padding-left:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.sol{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sol b{display:block;margin-bottom:4px}
+.pm{font-size:15.5px;margin:4px 0}.pm i{font-style:normal;font-weight:700}
+.plus i{color:var(--green)}.minus i{color:var(--red)}
+.ex{background:var(--yelbg);border-radius:10px;padding:10px 14px;margin:10px 0}
+.tip{border:2px dashed var(--line);border-radius:10px;padding:10px 14px;margin:12px 0 20px;font-size:16px}
+.tip strong{color:var(--ink)}
+ul{padding-left:1.2em;margin:.3em 0 .8em}li{margin:.25em 0;max-width:68ch}
+.fb{font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--yel) 55%,transparent) 62%)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
+th{font-family:Rubik,sans-serif;font-weight:600}
+thead th:nth-child(2){color:var(--red)}thead th:nth-child(3){color:var(--green)}
+tbody th{width:18%;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+.card{min-height:150px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+.card .t{font-family:Rubik,sans-serif;font-weight:600;font-size:19px}
+.card .d{display:none;font-size:15.5px}
+.card.open{background:var(--greenbg)}.card.open .t{font-size:14px;color:var(--mute);margin-bottom:6px}.card.open .d{display:block}
+.card .h{font-size:13px;color:var(--mute);margin-top:8px}.card.open .h{display:none}
+.card:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.quiz{display:grid;gap:16px;margin-top:16px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.qq p{font-weight:700;margin-top:0}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--green);background:var(--greenbg);font-weight:700}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.why{display:none;margin-top:8px;font-size:15.5px}.qq.done .why{display:block}
+.score{font-family:Rubik,sans-serif;font-size:22px;font-weight:600}
+.talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.talk details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.talk summary{cursor:pointer;font-weight:700;min-height:28px}
+ol.plan{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
+ol.plan li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 64px;position:relative;max-width:none}
+ol.plan li::before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#14211b;display:grid;place-items:center;font-weight:800;font-family:Rubik,sans-serif}
+.min{white-space:nowrap;color:var(--mute);font-weight:700}
+.check{display:grid;gap:8px;margin-top:12px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.src li{font-size:15px}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack th,.stack td{display:flow-root;border:0;padding:3px 10px;width:auto}.stack td{padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+@media(prefers-reduced-motion:no-preference){.cow{animation:graze 4s ease-in-out infinite alternate}@keyframes graze{to{transform:translateX(4px)}}}
+.easy{background:var(--card);border:2px solid var(--yel);border-radius:14px;padding:18px 20px;margin:18px 0 6px}.easy h3{margin-bottom:8px}.easy p{margin:.3em 0 .7em}.easy .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0 12px}.easy .mini div{background:var(--yelbg);border-radius:10px;padding:10px 12px;font-size:16px}.merk{font-weight:700;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.ext{background:light-dark(#e9f1f8,#121d27)}.ext h2{color:light-dark(#22577f,#7fb6e6)}.ext .num{background:light-dark(#22577f,#7fb6e6);color:#fff}
+.og{background:light-dark(#fbf3e2,#231c0e)}.og h2{color:light-dark(#8a5a00,#f2c35b)}.og .num{background:light-dark(#8a5a00,#f2c35b);color:#fff}.ai{background:light-dark(#f8ecf3,#22141f)}.ai h2{color:light-dark(#7a2e5c,#e59ac6)}.ai .num{background:light-dark(#7a2e5c,#e59ac6);color:#fff}
+.srcl{font-size:14px;color:var(--mute);margin:8px 0 16px;max-width:none}.srcl a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Marktversagen verstehen</h1>
+   <p class="lead">Lernhilfe Teil 1: alle 5 Themen: <b>Monopole &amp; Kartelle</b>, <b>Allmendegüter</b>, <b>externe Effekte</b>, <b>öffentliche Güter</b> und <b>asymmetrische Information</b>. Die mündliche Prüfung ist am 14./15.1.</p>
+   <div class="big"><b>Die Grundidee:</b> Von <span class="fb">Marktversagen</span> spricht man, wenn Angebot und Nachfrage allein nicht zum besten Ergebnis für die ganze Gesellschaft führen.<div class="srcl">Quelle: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20088/marktversagen/">bpb, Lexikon der Wirtschaft: Marktversagen</a></div></div>
+  </div>
+  <div>
+   <svg viewBox="0 0 640 340" role="img" aria-label="Links eine übernutzte Weide mit zu vielen Kühen, rechts ein einziger Laden mit stark erhöhtem Preis">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="1" stop-color="#eaf6fb"/></linearGradient>
+     <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb36f"/><stop offset="1" stop-color="#2f7d47"/></linearGradient>
+     <g id="cow"><ellipse cx="0" cy="0" rx="22" ry="12" fill="#fff" stroke="#24312a" stroke-width="2"/><circle cx="-6" cy="-3" r="5" fill="#24312a"/><circle cx="9" cy="3" r="4" fill="#24312a"/><ellipse cx="25" cy="-6" rx="8" ry="6" fill="#fff" stroke="#24312a" stroke-width="2"/><path d="M-14 10v12M-5 11v12M8 11v12M16 10v12" stroke="#24312a" stroke-width="3" stroke-linecap="round"/></g>
+    </defs>
+    <rect width="640" height="340" fill="url(#sky)"/>
+    <circle cx="80" cy="60" r="28" fill="#ffd45c"/>
+    <path d="M0 170 Q120 120 320 175 L320 340 L0 340Z" fill="url(#hill)"/>
+    <path d="M0 175 Q120 128 320 180" stroke="#8fd29a" stroke-width="4" fill="none"/>
+    <ellipse cx="90" cy="250" rx="52" ry="16" fill="#a77b4a"/><ellipse cx="215" cy="290" rx="62" ry="18" fill="#a77b4a"/><ellipse cx="240" cy="210" rx="36" ry="11" fill="#a77b4a"/>
+    <g class="cow"><use href="#cow" x="60" y="205"/><use href="#cow" x="150" y="230"/><use href="#cow" x="250" y="250"/><use href="#cow" x="100" y="290"/><use href="#cow" x="200" y="190"/><use href="#cow" x="275" y="305"/></g>
+    <rect x="320" y="0" width="320" height="340" fill="#f7ded8"/>
+    <rect x="320" y="270" width="320" height="70" fill="#e2b9ae"/>
+    <rect x="380" y="120" width="200" height="160" rx="6" fill="#ffffff" stroke="#24312a" stroke-width="3"/>
+    <g><path d="M370 120h220l-12-44H382z" fill="#c63b22" stroke="#24312a" stroke-width="3"/><path d="M412 76l-6 44M444 76l-2 44M476 76v44M508 76l2 44M540 76l6 44" stroke="#fff" stroke-width="9"/></g>
+    <rect x="400" y="150" width="70" height="110" rx="4" fill="#3d5a4b"/>
+    <rect x="490" y="150" width="70" height="60" rx="4" fill="#bfe3f2" stroke="#24312a" stroke-width="2"/>
+    <g transform="rotate(-8 560 230)"><rect x="505" y="215" width="110" height="56" rx="8" fill="#f2b632" stroke="#24312a" stroke-width="3"/><text x="560" y="237" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14" fill="#24312a" text-decoration="line-through">CHF 9.–</text><text x="560" y="262" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" fill="#24312a">CHF 19.–</text></g>
+    <text x="480" y="50" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="20" fill="#24312a">nur 1 Anbieter</text>
+    <line x1="320" y1="0" x2="320" y2="340" stroke="#24312a" stroke-width="3"/>
+   </svg>
+   <div class="caps"><span>Allmende: zu viel genutzt</span><span>Monopol: zu wenig Wettbewerb</span></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Kapitel"><div class="scroll">
+ <a href="#monopol">Monopole &amp; Kartelle</a><a href="#allmende">Allmendegüter</a><a href="#extern">Externe Effekte</a><a href="#oeffentlich">Öffentliche Güter</a><a href="#information">Asymm. Information</a><a href="#vergleich">Vergleich</a><a href="#begriffe">Karteikarten</a><a href="#quiz">Quiz</a><a href="#morgen">Besprechung</a><a href="#gespraech">Gesprächsprobe</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<section class="band mono" id="monopol"><div class="wrap">
+ <h2>Monopole &amp; Kartelle</h2>
+ <p><b>Monopol:</b> nur ein Anbieter, viele Nachfrager. <b>Kartell:</b> Firmen derselben Branche, rechtlich selbstständig, die Preise, Mengen oder Gebiete absprechen.</p>
+ <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20137/monopol">bpb Monopol</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19946/kartell/">bpb Kartell</a></p>
+
+ <div class="easy">
+  <h3>Einfach erklärt</h3>
+  <p><b>Monopol:</b> Stell dir vor, im ganzen Dorf gibt es nur eine Bäckerei. Sie kann für ein Brot viel mehr verlangen, denn wohin solltest du sonst gehen?</p>
+  <p><b>Kartell:</b> Am Strand stehen drei Glacestände. Normalerweise unterbieten sie sich: Einer verlangt 2 Franken pro Kugel, der nächste 1.80, damit die Leute zu ihm kommen. Jetzt treffen sich die drei Besitzer heimlich und sagen: «Ab morgen verlangen wir alle 4 Franken.» Egal wo du hingehst, die Glace kostet 4 Franken. Die drei verdienen mehr, du zahlst drauf. Das ist ein Kartell: <b>Konkurrenten sprechen sich ab, statt gegeneinander anzutreten.</b></p>
+  <p>Abgesprochen werden meistens drei Dinge:</p>
+  <div class="mini"><div><b>Preise</b><br>Alle verlangen gleich viel.</div><div><b>Mengen</b><br>Alle produzieren weniger, damit es knapp und teuer wird.</div><div><b>Gebiete</b><br>«Du bekommst den Norden, ich den Süden.»</div></div>
+  <p><b>Echtes Beispiel:</b> Im Unterengadin haben Baufirmen jahrelang heimlich abgemacht, wer welchen öffentlichen Auftrag bekommt, zum Beispiel für eine Strasse. Die anderen gaben absichtlich zu teure Angebote ab. Bezahlt haben das die Gemeinden, also die Steuerzahler. Die WEKO hat das Kartell aufgedeckt und gebüsst, das Bundesgericht hat die Bussen bestätigt.</p>
+  <p><b>Warum ist das schlecht?</b> Der Markt funktioniert nur, wenn Firmen sich Konkurrenz machen. Fehlt der Wettbewerb, steigen die Preise, die Auswahl wird kleiner und niemand muss sich mehr anstrengen.</p>
+  <p class="merk">Merksatz: Ein Kartell ist eine geheime Absprache unter Konkurrenten über Preise, Mengen oder Gebiete. Es schaltet den Wettbewerb aus und schadet den Kunden.</p>
+  <p class="srcl" style="margin-bottom:0">Quellen: <a href="https://www.newsd.admin.ch/newsd/message/attachments/52176.pdf">WEKO Medienmitteilung 26.4.2018</a> · <a href="https://www.srf.ch/news/schweiz/baukartell-im-unterengadin-bundesgericht-staerkt-wettbewerbshueter">SRF: Baukartell im Unterengadin</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19946/kartell/">bpb Kartell</a></p>
+ </div>
+ <p style="margin-top:22px"><b>Jetzt mit Fachbegriffen:</b> Tippt auf eine Frage, um sie aufzuklappen.</p>
+ <div class="qs">
+  <details class="q" open><summary><span class="num">1</span>Worin besteht das Marktversagen?</summary>
+   <p class="kurz">Ohne Konkurrenz bestimmt der Anbieter den Preis selbst. Der Preis ist zu hoch, die Menge zu klein.</p>
+   <ul>
+    <li>Der Monopolist ist <span class="fb">Preissetzer</span>: Er kann den Preis selbst bestimmen, weil es keine Konkurrenz gibt.</li>
+    <li>Er wählt Preis und Menge so, dass sein Gewinn am grössten ist (<span class="fb">Cournot-Punkt</span>). Er verkauft dann weniger und teurer als bei Wettbewerb. Der Preis liegt über den <span class="fb">Grenzkosten</span>, also über den Kosten für ein zusätzliches Stück.</li>
+    <li>Folge: Manche Leute würden gern kaufen, aber der Preis ist ihnen zu hoch. Diesen Verlust für die Gesellschaft nennt man <span class="fb">Wohlfahrtsverlust</span>. Ausserdem fehlt der Druck, besser zu werden, und neue Firmen kommen schwer in den Markt (<span class="fb">Markteintrittsbarrieren</span>).</li>
+    <li>Ein Kartell verhält sich gemeinsam wie ein Monopolist.</li>
+    <li>Manchmal ist ein einziger Anbieter sogar sinnvoll: Niemand würde ein zweites Stromnetz bauen, weil das viel zu teuer wäre. Das nennt man <span class="fb">natürliches Monopol</span>.</li>
+   </ul>
+   <div class="ex"><b>Beispiele:</b> Im Unterengadin sprachen Baufirmen bei rund 400 Ausschreibungen ab, wer den Auftrag bekommt. Die WEKO büsste sie 2018. Die Post hat seit 2009 nur noch ein Restmonopol für Inlandbriefe unter 50&nbsp;g.</div>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19016/cournotscher-punkt">bpb Cournotscher Punkt</a> · <a href="https://www.newsd.admin.ch/newsd/message/attachments/52176.pdf">WEKO Medienmitteilung 26.4.2018</a> · <a href="https://www.weko.admin.ch/dam/de/sd-web/x5XiL1hAdCT5/Jahresbericht%202018.pdf">WEKO Jahresbericht 2018</a> · <a href="https://post.ch/en/about-us/profile/swiss-post-and-politics/public-service-for-switzerland/residual-monopoly">Die Post: Restmonopol</a> · Mankiw: Grundzüge der VWL, Kap. Monopol</p>
+  </details>
+
+  <details class="q"><summary><span class="num">2</span>Welche Lösungsansätze gibt es?</summary>
+   <p class="kurz">Den Wettbewerb schützen, wo er möglich ist, und regulieren, wo er nicht möglich ist.</p>
+   <div class="cols">
+    <div class="sol"><b>Kartellverbot und Bussen</b>Bussen bis 10&nbsp;% des Schweizer Umsatzes der letzten 3 Jahre. Mit der <span class="fb">Bonusregelung</span> bekommt die Firma, die ein Kartell als erste meldet, die Busse erlassen.<p class="pm plus"><i>+</i> schreckt ab</p><p class="pm minus"><i>−</i> Kartelle sind geheim und schwer nachzuweisen</p></div>
+    <div class="sol"><b>Missbrauchsaufsicht und Fusionskontrolle</b>Grosse Firmen dürfen ihre Macht nicht missbrauchen. Zusammenschlüsse werden geprüft.<p class="pm plus"><i>+</i> verhindert, dass Marktmacht entsteht</p><p class="pm minus"><i>−</i> Grösse kann effizient sein (<span class="fb">Skaleneffekte</span>)</p></div>
+    <div class="sol"><b>Preisüberwachung</b>Wo kein Wettbewerb möglich ist, verhindert der Preisüberwacher missbräuchliche Preise.<p class="pm plus"><i>+</i> schützt die Konsumenten</p><p class="pm minus"><i>−</i> der Staat kennt die echten Kosten nicht genau</p></div>
+    <div class="sol"><b>Staatliches Unternehmen</b>Der Staat betreibt ein natürliches Monopol selbst (Service public).<p class="pm plus"><i>+</i> sichert die Grundversorgung</p><p class="pm minus"><i>−</i> wenig Druck, effizient zu sein</p></div>
+   </div>
+   <div class="ex"><b>Beurteilung:</b> Gegen Kartelle wirkt das Wettbewerbsrecht am besten. Bei natürlichen Monopolen braucht es Regulierung oder einen staatlichen Betrieb.</div>
+   <p class="srcl">Quellen: <a href="https://www.weko.admin.ch/dam/weko/de/dokumente/2019/Merkblatt%20und%20Formular%20Bonusregelung%20(Selbstanzeige).pdf.download.pdf/Merkblatt%20und%20Formular%20Bonusregelung%20(Selbstanzeige).pdf">WEKO: Merkblatt Bonusregelung</a> · <a href="https://www.seco.admin.ch/de/wettbewerbsrecht">SECO: Wettbewerbsrecht</a> · <a href="https://www.preisueberwacher.admin.ch/dam/pue/de/dokumente/studien/organisation_derpreisueberwachung.pdf.download.pdf/organisation_derpreisueberwachung.pdf">Preisüberwachung</a> · <a href="https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/555779/fusionen-ubernahmen-monopole/">bpb: Fusionen, Übernahmen, Monopole</a></p>
+  </details>
+
+  <details class="q"><summary><span class="num">3</span>Welche Rolle soll der Staat spielen?</summary>
+   <p class="kurz">Der Staat ist der <b>Schiedsrichter</b>: Er schützt den Wettbewerb, bestimmt aber keine Preise.</p>
+   <ul>
+    <li>Er bestimmt nicht selbst die Preise, sondern sorgt nur dafür, dass Wettbewerb möglich ist. Das nennt man <span class="fb">Ordnungspolitik</span>.</li>
+    <li><b>Begründung:</b> Der Markt korrigiert Marktmacht nicht von selbst.</li>
+    <li>In der Schweiz setzt die <span class="fb">WEKO</span>, eine unabhängige Bundesbehörde, das <span class="fb">Kartellgesetz</span> durch.</li>
+    <li><b>Doppelrolle:</b> Der Staat bekämpft private Monopole und ist selbst Anbieter (Post). Bei der Grundversorgung ist das begründet.</li>
+    <li><b>Grenze:</b> Er soll nur eingreifen, wenn es nötig ist, denn auch der Staat macht Fehler (<span class="fb">Staatsversagen</span>).</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.diw.de/de/diw_01.c.932483.de/100_jahre_diw/wettbewerb_und_monopole_____der_staat_muss_marktmacht_begrenzen.html">DIW Berlin: «Der Staat muss Marktmacht begrenzen»</a> · <a href="https://www.weko.admin.ch/dam/de/sd-web/4IQnF2rGdOMD/informationsbroschuere_weko.pdf">WEKO: Informationsbroschüre</a> · <a href="https://www.bpb.de/izpb/8487/staatliche-handlungsfelder-in-einer-marktwirtschaft?p=1">bpb: Staatliche Handlungsfelder</a></p>
+  </details>
+ </div>
+</div></section>
+
+<section class="band allm" id="allmende"><div class="wrap">
+ <h2>Allmendegüter</h2>
+ <p>Zwei Merkmale: <span class="fb">Rivalität im Konsum</span> (was ich nutze, fehlt den anderen) und <span class="fb">Nicht-Ausschliessbarkeit</span> (niemand kann ferngehalten werden). Beispiele: Fischbestände, Wälder, Stadtparks, Strassen im Stau.</p>
+ <p class="srcl">Quellen: Mankiw: Grundzüge der VWL, Kap. Öffentliche Güter und Allmendegüter · Economix (Angaben ergänzen)</p>
+
+ <div class="easy">
+  <h3>Einfach erklärt</h3>
+  <p><b>Die Dorfweide:</b> Früher hatten viele Dörfer eine Weide, die allen gehörte, die «Allmende». Jeder Bauer denkt: «Wenn ich eine Kuh mehr auf die Weide stelle, habe ich mehr Milch.» Das denken aber alle. Bald stehen viel zu viele Kühe darauf, das Gras ist kaputt, und am Schluss hat niemand mehr etwas davon.</p>
+  <p><b>Heute:</b> Gleich ist es mit den Fischen im Meer. Jeder Fischer fängt so viel er kann, denn sonst fangen die anderen die Fische. Zusammen fischen alle das Meer leer.</p>
+  <p>Ein Allmendegut erkennt man an zwei Dingen:</p>
+  <div class="mini"><div><b>Alle dürfen ran</b><br>Niemand kann ausgeschlossen werden.</div><div><b>Was einer nimmt, fehlt den anderen</b><br>Jeder Fisch kann nur einmal gefangen werden.</div></div>
+  <p><b>Warum ist das ein Marktversagen?</b> Die Weide oder das Meer gehört niemandem und kostet nichts. Darum schont sie niemand. Was für jeden Einzelnen vernünftig ist, ist für alle zusammen schlecht.</p>
+  <p><b>Die Lösung:</b> Es braucht Regeln, zum Beispiel «jeder Bauer darf höchstens drei Kühe auf die Weide». Im Walliser Dorf Törbel machen die Bauern das seit über 500 Jahren selbst.</p>
+  <p class="merk">Merksatz: Ein Allmendegut gehört allen und niemandem. Weil jeder so viel nimmt wie er kann, wird es übernutzt. Das nennt man die Tragik der Allmende.</p>
+  <p class="srcl" style="margin-bottom:0">Quellen: <a href="https://www.bpb.de/shop/zeitschriften/apuz/33204/elinor-ostrom-und-die-wiederentdeckung-der-allmende/">bpb: Elinor Ostrom und die Wiederentdeckung der Allmende</a> · <a href="https://www.swissinfo.ch/ger/schweizer-demokratie/t%c3%b6rbel-und-elinor-ostrom-wie-die-allmendwirtschaft-in-den-schweizer-alpen-weltweites-nobelpreiswissen-wurde/89498863">Swissinfo: Törbel</a></p>
+ </div>
+ <p style="margin-top:22px"><b>Jetzt mit Fachbegriffen:</b> Tippt auf eine Frage, um sie aufzuklappen.</p>
+ <div class="qs">
+  <details class="q" open><summary><span class="num">1</span>Worin besteht das Marktversagen?</summary>
+   <p class="kurz">Das Gut hat keinen Preis und gehört niemandem. Darum nimmt jede Person so viel sie kann, und das Gut wird übernutzt.</p>
+   <ul>
+    <li><span class="fb">Tragik der Allmende</span> (Hardin, 1968): Jeder denkt nur an sich (<span class="fb">Homo oeconomicus</span>). Für jeden Einzelnen ist das vernünftig, aber zusammen machen alle die Ressource kaputt.</li>
+    <li><span class="fb">Negative externe Effekte</span>: Wer nimmt, hat den Vorteil allein. Den Schaden (weniger Fische) tragen alle anderen.</li>
+    <li>Das Gut gehört niemandem (fehlende <span class="fb">Verfügungsrechte</span>). Darum hat es keinen Preis, und niemand merkt, wie knapp es wird.</li>
+    <li><span class="fb">Trittbrettfahrer</span>: «Warum soll ich verzichten, wenn die anderen trotzdem weiter nehmen?»</li>
+   </ul>
+   <div class="ex"><b>Abgrenzung:</b> Beim <i>öffentlichen Gut</i> gibt es keine Rivalität, das Problem ist die Bereitstellung. Beim <i>Allmendegut</i> ist das Problem die Übernutzung.</div>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/apuz/33214/die-allmendeklemme-und-die-rolle-der-institutionen-oder-wozu-maerkte-auch-bei-tragoedien-taugen">bpb: Die Allmendeklemme</a> · <a href="https://budrich-journals.de/index.php/gwp/article/viewFile/16253/14197">Petersen: Externe Effekte, GWP 2/2014</a> · <a href="https://www.bpb.de/shop/zeitschriften/apuz/33204/elinor-ostrom-und-die-wiederentdeckung-der-allmende/">bpb: Elinor Ostrom</a></p>
+  </details>
+
+  <details class="q"><summary><span class="num">2</span>Welche Lösungsansätze gibt es?</summary>
+   <p class="kurz">Der Staat setzt Regeln, man verteilt Eigentumsrechte, oder die Nutzer organisieren sich selbst.</p>
+   <div class="cols">
+    <div class="sol"><b>1. Staatliche Regulierung</b>Fangquoten, Schutzgebiete, Gesetze, Abgaben.<p class="pm plus"><i>+</i> durchsetzbar, nötig für globale Güter (Meere, Klima)</p><p class="pm minus"><i>−</i> wenig lokales Wissen, Bürokratie</p></div>
+    <div class="sol"><b>2. Privatisierung</b>Nutzungs- oder <span class="fb">Eigentumsrechte</span> werden vergeben. Aus dem Allmendegut wird ein privates Gut.<p class="pm plus"><i>+</i> der Eigentümer schont die Ressource</p><p class="pm minus"><i>−</i> bei Meer und Luft kaum möglich; wer bekommt die Rechte?</p></div>
+    <div class="sol"><b>3. Selbstverwaltung</b>Die Nutzer machen eigene Regeln und kontrollieren sich gegenseitig. Elinor Ostrom erhielt dafür 2009 als erste Frau den Wirtschaftsnobelpreis.<p class="pm plus"><i>+</i> lokales Wissen, akzeptierte Regeln</p><p class="pm minus"><i>−</i> funktioniert vor allem in kleinen Gruppen</p></div>
+   </div>
+   <div class="ex"><b>Schweizer Beispiel:</b> Im Walliser Dorf Törbel regeln die Bauern seit einem Vertrag von 1483 gemeinsam die Nutzung von Weiden und Wasser.<br><b>Beurteilung:</b> Lokal passt Selbstverwaltung, bei klar abgrenzbaren Ressourcen Eigentumsrechte, global der Staat mit Abkommen.</div>
+   <p class="srcl">Quellen: <a href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/">NobelPrize.org: Elinor Ostrom</a> · <a href="https://www.swissinfo.ch/ger/schweizer-demokratie/t%c3%b6rbel-und-elinor-ostrom-wie-die-allmendwirtschaft-in-den-schweizer-alpen-weltweites-nobelpreiswissen-wurde/89498863">Swissinfo: Törbel und Elinor Ostrom</a> · <a href="https://www.goethe.de/prj/geg/de/thm/2xx/26509782.html">Goethe-Institut: Selbstverwaltung als Ausweg</a> · <a href="https://www.bpb.de/apuz/33214/die-allmendeklemme-und-die-rolle-der-institutionen-oder-wozu-maerkte-auch-bei-tragoedien-taugen">bpb: Die Allmendeklemme</a></p>
+  </details>
+
+  <details class="q"><summary><span class="num">3</span>Welche Rolle soll der Staat spielen?</summary>
+   <p class="kurz">Der Staat ist der <b>Regelsetzer</b>: Er legt fest, wie stark eine Ressource genutzt werden darf.</p>
+   <ul>
+    <li><b>Begründung:</b> Ohne Regeln führt der Eigennutz zur Übernutzung.</li>
+    <li>Er legt fest, wer etwas nutzen darf (<b>Nutzungsrechte</b>). Dann kann man andere ausschliessen.</li>
+    <li>Er begrenzt die Menge, z.&nbsp;B. mit Fangquoten. Oder er verlangt eine Gebühr: Dann zahlt der Nutzer für den Schaden, den er sonst den anderen macht (<span class="fb">internalisieren</span>).</li>
+    <li>Er kontrolliert, sanktioniert und schliesst internationale Abkommen.</li>
+    <li>Er kann <b>Selbstverwaltung zulassen</b>: Die Nutzer machen die Regeln, der Staat schafft den Rahmen und garantiert die Sanktionen.</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/apuz/33212/die-welt-als-allmende-marktwirtschaftlicher-wettbewerb-und-gemeingueterschutz?p=2">bpb: Die Welt als Allmende</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20088/marktversagen/">bpb: Marktversagen</a></p>
+  </details>
+ </div>
+</div></section>
+
+<section class="band ext" id="extern"><div class="wrap">
+ <h2>(Negative) externe Effekte</h2>
+ <p>Ein <span class="fb">externer Effekt</span> entsteht, wenn jemand anderen Kosten verursacht, ohne dafür zu bezahlen. Beispiele: Lärm, Abgase, Abwasser, CO₂.</p>
+ <div class="easy">
+  <h3>Einfach erklärt</h3>
+  <p><b>Die Fabrik am Fluss:</b> Eine Fabrik leitet ihr Abwasser einfach in den Fluss. Für die Fabrik ist das super billig, denn eine Kläranlage würde viel Geld kosten. Den Schaden haben aber andere: Die Fischer fangen weniger Fische, und die Gemeinde muss das Wasser teuer reinigen. Die Fabrik bezahlt davon nichts.</p>
+  <p><b>Im Alltag:</b> Dein Nachbar macht nachts laute Musik. Er hat den Spass, du kannst nicht schlafen. Den «Preis» bezahlst du, nicht er.</p>
+  <div class="mini"><div><b>Der Verursacher</b><br>hat den Vorteil und spart Geld.</div><div><b>Die anderen</b><br>tragen den Schaden, ohne gefragt zu werden.</div><div><b>Das Ergebnis</b><br>Es wird zu viel verschmutzt, weil es für den Verursacher nichts kostet.</div></div>
+  <p><b>Warum ist das ein Marktversagen?</b> Der Preis eines Produkts zeigt nur, was die Firma selbst bezahlt, nicht den Schaden für alle anderen. Darum ist das Produkt zu billig und es wird zu viel davon hergestellt.</p>
+  <p><b>Die Lösung:</b> Wer verschmutzt, soll dafür bezahlen. In der Schweiz zahlt man zum Beispiel auf Heizöl eine CO₂-Abgabe. Heizen mit Öl wird teurer, also lohnt es sich, weniger zu verbrauchen.</p>
+  <p class="merk">Merksatz: Wer anderen Kosten verursacht, soll sie auch bezahlen (Verursacherprinzip).</p>
+  <p class="srcl" style="margin-bottom:0">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19316/externe-effekte/">bpb Lexikon: externe Effekte</a> · <a href="https://www.bafu.admin.ch/co2-abgabe">BAFU: CO₂-Abgabe</a></p>
+ </div>
+ <p style="margin-top:22px"><b>Jetzt mit Fachbegriffen:</b> Tippt auf eine Frage, um sie aufzuklappen.</p>
+ <div class="qs">
+  <details class="q" open><summary><span class="num">1</span>Worin besteht das Marktversagen?</summary>
+   <p class="kurz">Der Verursacher zahlt nicht für den Schaden, den er anderen macht. Darum ist der Preis zu tief und es wird zu viel produziert.</p>
+   <ul>
+    <li><span class="fb">Negative externe Effekte</span> (externe Kosten): Kosten, die bei Unbeteiligten anfallen, ohne dass der Verursacher sie bezahlt.</li>
+    <li>Die <span class="fb">privaten Kosten</span> (was die Firma selbst zahlt) sind kleiner als die <span class="fb">sozialen Kosten</span> (was es die ganze Gesellschaft kostet).</li>
+    <li>Folge: Der Preis ist zu tief, vom schädlichen Gut wird <b>zu viel produziert</b>.</li>
+    <li>Der <span class="fb">Preismechanismus</span> versagt. Darum braucht es den Staat.</li>
+    <li>Es gibt auch <span class="fb">positive externe Effekte</span>: Jemand hilft anderen, ohne dafür bezahlt zu werden (z.&nbsp;B. ein Imker, dessen Bienen die Obstbäume der Nachbarn bestäuben).</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19316/externe-effekte/">bpb Lexikon: externe Effekte</a> · <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134846/info-05-04-einschraenkung-des-marktes-externe-effekte/">bpb: Einschränkung des Marktes – Externe Effekte</a> · <a href="https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Externalities">IMF: Externalities</a></p>
+  </details>
+
+  <details class="q"><summary><span class="num">2</span>Welche Lösungsansätze gibt es?</summary>
+   <p class="kurz">Ziel ist die <span class="fb">Internalisierung</span>: Der Verursacher soll die Kosten selbst tragen.</p>
+   <div class="cols">
+    <div class="sol"><b>Gebote und Verbote</b>Der Staat setzt Grenzwerte oder verbietet giftige Stoffe.<p class="pm plus"><i>+</i> wirkt sicher und schnell</p><p class="pm minus"><i>−</i> unflexibel, viel Kontrollaufwand</p></div>
+    <div class="sol"><b>Lenkungsabgabe (Pigou-Steuer)</b>Wer verschmutzt, zahlt pro Einheit eine Abgabe. Beispiel: CO₂-Abgabe von 120 Franken pro Tonne CO₂ auf Heizöl und Erdgas.<p class="pm plus"><i>+</i> Anreiz zum Sparen, Firmen entscheiden selbst wie</p><p class="pm minus"><i>−</i> Schaden ist schwer in Franken zu messen</p></div>
+    <div class="sol"><b>Emissionshandel (Zertifikate)</b>Der Staat legt eine Höchstmenge fest. Firmen brauchen Verschmutzungsrechte und können sie handeln.<p class="pm plus"><i>+</i> Gesamtmenge ist sicher begrenzt</p><p class="pm minus"><i>−</i> kompliziert, Preis schwankt</p></div>
+    <div class="sol"><b>Verhandlung (Coase)</b>Verursacher und Geschädigte einigen sich direkt, z.&nbsp;B. mit einer Entschädigung.<p class="pm plus"><i>+</i> ohne Staat</p><p class="pm minus"><i>−</i> nur bei wenigen Beteiligten möglich</p></div>
+   </div>
+   <div class="ex"><b>Schweizer Beispiel:</b> Das Geld aus der CO₂-Abgabe wird grösstenteils zurückverteilt, jede Person bekommt gleich viel. Wer wenig Öl oder Gas verbraucht, gewinnt also.<br><b>Beurteilung:</b> Abgaben und Zertifikate sind meist am effizientesten, weil dort gespart wird, wo es am billigsten ist. Bei gefährlichen Stoffen braucht es Verbote.</div>
+   <p class="srcl">Quellen: <a href="https://www.lernhelfer.de/schuelerlexikon/politikwirtschaft/artikel/instrumente-und-prinzipien-staatlicher-umweltpolitik">Lernhelfer: Instrumente staatlicher Umweltpolitik</a> · <a href="https://www.bafu.admin.ch/de/co2-abgabe-unternehmen">BAFU: CO₂-Abgabe für Unternehmen</a> · <a href="https://www.bafu.admin.ch/co2-abgabe">BAFU: CO₂-Abgabe</a></p>
+  </details>
+
+  <details class="q"><summary><span class="num">3</span>Welche Rolle soll der Staat spielen?</summary>
+   <p class="kurz">Der Staat sorgt dafür, dass der <b>Verursacher zahlt</b>.</p>
+   <ul>
+    <li><b>Begründung:</b> Ohne Staat lohnt es sich für niemanden, weniger zu verschmutzen.</li>
+    <li>In der Schweiz steht das <span class="fb">Verursacherprinzip</span> in der Bundesverfassung (Art. 74) und im Umweltschutzgesetz (Art. 2): Wer Kosten verursacht, trägt sie.</li>
+    <li>Bei globalen Problemen wie dem Klima braucht es <b>internationale Zusammenarbeit</b>, ein Land allein reicht nicht.</li>
+    <li><b>Grenze:</b> Der Staat muss abwägen, ob sich ein Eingriff lohnt und wie gross der Schaden wirklich ist. Kritik: Umweltpolitik kann teuer und bürokratisch sein.</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/lernen/grafstat/134848/info-05-06-umweltpolitik">bpb: Umweltpolitik</a> · <a href="https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/556749/klimawandel-wenn-der-markt-versagt/">bpb: Klimawandel – wenn der Markt versagt</a> · <a href="https://www.lexfind.ch/tol/25519/de">Umweltschutzgesetz Art. 2</a></p>
+  </details>
+ </div>
+</div></section>
+
+<section class="band og" id="oeffentlich"><div class="wrap">
+ <h2>Öffentliche Güter</h2>
+ <p>Zwei Merkmale: <span class="fb">Nicht-Ausschliessbarkeit</span> (niemand kann ferngehalten werden) und <span class="fb">Nicht-Rivalität</span> (wenn ich es nutze, bleibt für andere gleich viel). Beispiele: Strassenbeleuchtung, Landesverteidigung, Hochwasserdämme.</p>
+ <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20244/oeffentliche-gueter/">bpb Lexikon: öffentliche Güter</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/politiklexikon/296373/gueter/">bpb Politiklexikon: Güter</a></p>
+ <div class="easy">
+  <h3>Einfach erklärt</h3>
+  <p><b>Die Strassenlampe:</b> Eine Strassenlampe leuchtet für alle, die vorbeigehen. Du kannst niemanden davon ausschliessen, und das Licht wird nicht schwächer, wenn mehr Leute darunter laufen.</p>
+  <p><b>Das Problem:</b> Stell dir vor, eine Firma will Strassenlampen bauen und dafür Geld verlangen. Jeder denkt: «Die Lampe leuchtet sowieso, auch wenn ich nicht zahle.» Also zahlt niemand, und die Firma baut keine Lampen. Das nennt man <b>Trittbrettfahren</b>.</p>
+  <div class="mini"><div><b>Niemand kann ausgeschlossen werden</b><br>Das Licht scheint für alle.</div><div><b>Keine Konkurrenz beim Nutzen</b><br>Mehr Leute = nicht weniger Licht.</div><div><b>Das Ergebnis</b><br>Keiner zahlt, also baut es keine Firma.</div></div>
+  <p><b>Unterschied zur Allmende:</b> Bei der Allmende ist das Problem, dass zu viel genommen wird. Beim öffentlichen Gut ist das Problem, dass es gar nicht erst angeboten wird.</p>
+  <p><b>Die Lösung:</b> Der Staat baut die Lampen und bezahlt sie mit Steuern. So zahlen alle ein bisschen, und alle haben etwas davon.</p>
+  <p class="merk">Merksatz: Weil niemand ausgeschlossen werden kann, zahlt niemand freiwillig. Darum stellt der Staat öffentliche Güter bereit und finanziert sie über Steuern.</p>
+  <p class="srcl" style="margin-bottom:0">Quellen: <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134847/info-05-05-oeffentliche-gueter/">bpb: Info 05.05 Öffentliche Güter</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/politiklexikon/18351/trittbrettfahrer/">bpb Politiklexikon: Trittbrettfahrer</a></p>
+ </div>
+ <p style="margin-top:22px"><b>Jetzt mit Fachbegriffen:</b> Tippt auf eine Frage, um sie aufzuklappen.</p>
+ <div class="qs">
+  <details class="q" open><summary><span class="num">1</span>Worin besteht das Marktversagen?</summary>
+   <p class="kurz">Weil man den Nutzen auch ohne Bezahlung erhält, zahlt niemand freiwillig. Darum bietet der Markt das Gut nicht oder zu wenig an.</p>
+   <ul>
+    <li><span class="fb">Nicht-Ausschliessbarkeit:</span> Wer nicht zahlt, kann den Nutzen trotzdem in Anspruch nehmen.</li>
+    <li><span class="fb">Nicht-Rivalität im Konsum:</span> Ein zusätzlicher Nutzer verringert die Menge für andere nicht. Die <span class="fb">Grenzkosten</span> für ihn sind null.</li>
+    <li><span class="fb">Trittbrettfahrer-Problem</span> (Free-Rider-Problem): Niemand hat einen Anreiz, freiwillig zu bezahlen.</li>
+    <li>Fehlender <span class="fb">Marktpreis</span>: Private Firmen können keinen kostendeckenden Preis verlangen.</li>
+    <li>Folge: <span class="fb">Unterversorgung</span> oder Totalausfall, obwohl das Gut für alle nützlich wäre.</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20244/oeffentliche-gueter/">bpb Lexikon: öffentliche Güter</a> · <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134847/info-05-05-oeffentliche-gueter/">bpb: Info 05.05</a> · Mankiw: Grundzüge der VWL, Kap. Öffentliche Güter</p>
+  </details>
+  <details class="q"><summary><span class="num">2</span>Welche Lösungsansätze gibt es?</summary>
+   <p class="kurz">Jemand muss dafür sorgen, dass alle mitbezahlen, meistens der Staat.</p>
+   <div class="cols">
+    <div class="sol"><b>Staatliche Bereitstellung</b>Der Staat produziert oder finanziert das Gut und zahlt es mit Steuern.<p class="pm plus"><i>+</i> alle zahlen, das Trittbrettfahrer-Problem ist gelöst</p><p class="pm minus"><i>−</i> der Staat weiss nicht genau, wie viel die Leute wollen (<span class="fb">Allokationsproblem</span>)</p></div>
+    <div class="sol"><b>Spenden und Stiftungen</b>Freiwillige Beiträge, z.&nbsp;B. bei Wikipedia.<p class="pm plus"><i>+</i> ohne Zwang und ohne Staat</p><p class="pm minus"><i>−</i> reicht für grosse Projekte wie Infrastruktur nicht, das Trittbrettfahren bleibt</p></div>
+    <div class="sol"><b>Ausschluss ermöglichen</b>Man macht das Gut ausschliessbar, z.&nbsp;B. mit der Autobahnvignette.<p class="pm plus"><i>+</i> wer nutzt, zahlt</p><p class="pm minus"><i>−</i> kostet Kontrolle, nicht bei allen Gütern möglich (Landesverteidigung)</p></div>
+   </div>
+   <div class="ex"><b>Beurteilung:</b> Die Finanzierung über Steuern ist der klassische und meist wirksamste Weg. Spenden ergänzen nur im kleinen Rahmen.</div>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20244/oeffentliche-gueter/">bpb Lexikon: öffentliche Güter</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/politiklexikon/296373/gueter/">bpb: Güter</a></p>
+  </details>
+  <details class="q"><summary><span class="num">3</span>Welche Rolle soll der Staat spielen?</summary>
+   <p class="kurz">Der Staat ist der <b>Bereitsteller</b>: Er sorgt dafür, dass es das Gut gibt, und bezahlt es mit Steuern.</p>
+   <ul>
+    <li><b>Begründung:</b> Ohne Staat gibt es das Gut nicht oder zu wenig, weil alle Trittbrett fahren.</li>
+    <li>Er muss es <b>nicht selbst herstellen</b>. Er kann private Firmen beauftragen, z.&nbsp;B. für den Bau einer Strasse.</li>
+    <li>In der Schweiz entscheiden Parlament und Volk mit, wie viel Geld wofür ausgegeben wird.</li>
+    <li><b>Grenze:</b> Der Staat kennt den wahren Bedarf nicht genau. Es kann zu viel oder zu wenig angeboten werden (<span class="fb">Staatsversagen</span>).</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20244/oeffentliche-gueter/">bpb Lexikon: öffentliche Güter</a> · <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134847/info-05-05-oeffentliche-gueter/">bpb: Info 05.05</a></p>
+  </details>
+ </div>
+</div></section>
+
+<section class="band ai" id="information"><div class="wrap">
+ <h2>Asymmetrische Information</h2>
+ <p><span class="fb">Asymmetrische Information</span> heisst: Eine Marktseite weiss viel mehr als die andere. Beispiele: Occasionsautos, Versicherungen, Arbeitsmarkt.</p>
+ <p class="srcl">Quelle: <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/9309-pressemitteilung-der-schwedischen-reichsbank-in-erinnerung-an-alfred-nobel-gestifteten-preis-fur-wirtschaftswissenschaften-des-jahres-2001/">NobelPrize.org: Pressemitteilung 2001</a></p>
+ <div class="easy">
+  <h3>Einfach erklärt</h3>
+  <p><b>Das Occasionsauto:</b> Du willst ein gebrauchtes Auto kaufen. Der Verkäufer weiss genau, ob es Mängel hat, du aber nicht. Weil du Angst hast, ein schlechtes Auto zu erwischen, willst du nur einen mittleren Preis zahlen. Wer ein gutes Auto hat, verkauft es zu diesem Preis aber nicht. Am Schluss bleiben vor allem die schlechten Autos übrig.</p>
+  <p><b>Die Versicherung:</b> Wenn dein Velo gegen Diebstahl versichert ist, schliesst du es vielleicht weniger sorgfältig ab, denn die Versicherung zahlt ja. Die Versicherung kann das nicht sehen.</p>
+  <div class="mini"><div><b>Vor dem Kauf</b><br>Der Verkäufer verschweigt Mängel (adverse Selektion).</div><div><b>Nach dem Vertrag</b><br>Man passt weniger auf (Moral Hazard).</div><div><b>Das Ergebnis</b><br>Misstrauen, gute Geschäfte finden nicht statt.</div></div>
+  <p><b>Die Lösung:</b> Mehr Information und Vertrauen schaffen, zum Beispiel mit Garantien, Prüfungen oder klaren Regeln.</p>
+  <p class="merk">Merksatz: Wenn eine Seite mehr weiss, kommen gute Geschäfte nicht zustande. Es braucht Information und Vertrauen.</p>
+  <p class="srcl" style="margin-bottom:0">Quellen: <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/popular-information/">NobelPrize.org: Popular information 2001</a> · <a href="https://gwb.schule.at/pluginfile.php/65465/mod_resource/content/3/Modul_11.pdf">Pennerstorfer (JKU Linz): Asymmetrische Information</a></p>
+ </div>
+ <p style="margin-top:22px"><b>Jetzt mit Fachbegriffen:</b> Tippt auf eine Frage, um sie aufzuklappen.</p>
+ <div class="qs">
+  <details class="q" open><summary><span class="num">1</span>Worin besteht das Marktversagen?</summary>
+   <p class="kurz">Weil eine Seite mehr weiss, misstraut die andere. Gute Angebote verschwinden und der Markt schrumpft.</p>
+   <ul>
+    <li><span class="fb">Adverse Selektion</span> (vor dem Vertrag, versteckte Eigenschaften): Der Käufer kennt die Qualität nicht und zahlt nur einen Durchschnittspreis. Gute Autos werden nicht mehr angeboten, es bleiben die schlechten («Lemons»). Im Extremfall bricht der Markt zusammen.</li>
+    <li>George Akerlof hat das 1970 im Aufsatz «The Market for Lemons» gezeigt. Er erhielt dafür 2001 mit Michael Spence und Joseph Stiglitz den Wirtschaftsnobelpreis.</li>
+    <li><span class="fb">Moral Hazard</span> (nach dem Vertrag, verstecktes Verhalten): Wer versichert ist, verhält sich weniger vorsichtig.</li>
+    <li>Folge: Geschäfte, die für beide gut wären, finden nicht statt. Der Markt ist nicht effizient.</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/9309-pressemitteilung-der-schwedischen-reichsbank-in-erinnerung-an-alfred-nobel-gestifteten-preis-fur-wirtschaftswissenschaften-des-jahres-2001/">NobelPrize.org: Pressemitteilung 2001</a> · <a href="https://gwb.schule.at/pluginfile.php/65465/mod_resource/content/3/Modul_11.pdf">Pennerstorfer (JKU Linz)</a> · Mankiw: Grundzüge der VWL</p>
+  </details>
+  <details class="q"><summary><span class="num">2</span>Welche Lösungsansätze gibt es?</summary>
+   <p class="kurz">Die Informationslücke verkleinern: Wer mehr weiss, zeigt es, wer weniger weiss, prüft, und der Staat setzt Regeln.</p>
+   <div class="cols">
+    <div class="sol"><b>Signaling</b>Wer mehr weiss, zeigt seine Qualität: Garantie, bekannte Marke, Zeugnis oder Diplom.<p class="pm plus"><i>+</i> der Markt löst es selbst</p><p class="pm minus"><i>−</i> kostet etwas, Signale können täuschen</p></div>
+    <div class="sol"><b>Screening</b>Wer weniger weiss, prüft: Eine Versicherung bietet verschiedene Verträge an, und die Kunden zeigen durch ihre Wahl ihr Risiko.<p class="pm plus"><i>+</i> Risiken werden sortiert</p><p class="pm minus"><i>−</i> aufwändig, nie ganz sicher</p></div>
+    <div class="sol"><b>Selbstbehalt</b>Gegen Moral Hazard: Wer einen Teil selbst zahlt (z.&nbsp;B. Franchise), passt besser auf.<p class="pm plus"><i>+</i> wieder mehr Vorsicht</p><p class="pm minus"><i>−</i> trifft auch Ehrliche</p></div>
+    <div class="sol"><b>Staatliche Regeln</b>Informationspflichten, Prüfungen und Zulassungen, Versicherungspflicht.<p class="pm plus"><i>+</i> schafft Vertrauen für alle</p><p class="pm minus"><i>−</i> Kosten, Bevormundung</p></div>
+   </div>
+   <div class="ex"><b>Beurteilung:</b> Oft löst der Markt das Problem selbst mit Garantien und Marken. Wo es um viel geht, etwa bei Gesundheit oder Sicherheit, braucht es staatliche Regeln.</div>
+   <p class="srcl">Quellen: <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/popular-information/">NobelPrize.org: Popular information</a> · <a href="https://gwb.schule.at/pluginfile.php/65465/mod_resource/content/3/Modul_11.pdf">Pennerstorfer (JKU Linz)</a></p>
+  </details>
+  <details class="q"><summary><span class="num">3</span>Welche Rolle soll der Staat spielen?</summary>
+   <p class="kurz">Der Staat sorgt für <b>Transparenz und Vertrauen</b>, wo der Markt das allein nicht schafft.</p>
+   <ul>
+    <li><b>Begründung:</b> Ohne verlässliche Information verschwinden gute Angebote, und wer weniger weiss, wird ausgenutzt.</li>
+    <li><b>Instrumente:</b> Informations- und Deklarationspflichten, Mindeststandards, Zulassungen (z.&nbsp;B. für Ärztinnen und Ärzte), Konsumentenschutz.</li>
+    <li><b>Beispiel Schweiz:</b> Die Krankenversicherung ist obligatorisch. So können sich nicht nur Kranke versichern, während Gesunde fernbleiben. Das verhindert adverse Selektion.</li>
+    <li><b>Grenze:</b> Nicht jede Information muss der Staat liefern. Zu viele Vorschriften kosten Geld und bevormunden.</li>
+   </ul>
+   <p class="srcl">Quellen: <a href="https://www.bag.admin.ch/krankenversicherung">BAG: Krankenversicherung</a> · <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/popular-information/">NobelPrize.org</a></p>
+  </details>
+ </div>
+</div></section>
+
+<section class="band" id="vergleich"><div class="wrap">
+ <h2>Alle Themen im Vergleich</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Merkmal</th><th>Monopol / Kartell</th><th>Allmendegut</th><th>Externe Effekte</th><th>Öffentliche Güter</th><th>Asymm. Information</th></tr></thead>
+  <tbody>
+   <tr><th>Problem</th><td>Zu wenig Wettbewerb, zu wenig Menge</td><td>Zu viel Nutzung</td><td>Zu viel Produktion von Schädlichem</td><td>Zu wenig Angebot</td><td>Misstrauen, Markt schrumpft</td></tr>
+   <tr><th>Ursache</th><td>Marktmacht, Absprachen</td><td>Rivalität + Nicht-Ausschliessbarkeit, fehlende Eigentumsrechte</td><td>Verursacher zahlt den Schaden nicht</td><td>Nicht-Ausschliessbarkeit + Nicht-Rivalität, Trittbrettfahrer</td><td>Eine Seite weiss mehr</td></tr>
+   <tr><th>Folge</th><td>Preis zu hoch, Wohlfahrtsverlust</td><td>Übernutzung, Ressource wird zerstört</td><td>Umweltschäden, Kosten für Unbeteiligte</td><td>Unterversorgung</td><td>Adverse Selektion, Moral Hazard</td></tr>
+   <tr><th>Lösungen</th><td>Kartellverbot, Fusionskontrolle, Preisüberwachung</td><td>Regulierung, Eigentumsrechte, Selbstverwaltung</td><td>Verbote, Lenkungsabgabe, Zertifikate</td><td>Staatliche Bereitstellung, Spenden, Ausschluss</td><td>Signaling, Screening, Selbstbehalt, Regeln</td></tr>
+   <tr><th>Rolle des Staates</th><td>Schiedsrichter (WEKO)</td><td>Regelsetzer</td><td>sorgt dafür, dass der Verursacher zahlt</td><td>Bereitsteller über Steuern</td><td>sorgt für Transparenz</td></tr>
+   <tr><th>Beispiel CH</th><td>Baukartell Unterengadin, Post</td><td>Allmende Törbel (VS)</td><td>CO₂-Abgabe</td><td>Strassenbeleuchtung, Armee</td><td>Obligatorische Krankenversicherung</td></tr>
+  </tbody>
+ </table></div>
+ <div class="big"><b>Gemeinsamkeit:</b> In allen fünf Fällen ist das, was für den Einzelnen gut ist, nicht gut für die Gesellschaft. Deshalb braucht es Regeln.</div>
+ <p class="srcl">Quellen: siehe die einzelnen Fragen oben.</p>
+</div></section>
+
+<section class="band hero" id="begriffe"><div class="wrap">
+ <h2>Karteikarten: Fachbegriffe</h2>
+ <p>Begriff lesen, selbst erklären, dann tippen zum Prüfen.</p>
+ <div class="tools"><button class="btn" id="mix" type="button">Mischen</button><button class="btn" id="closeall" type="button">Alle zudecken</button></div>
+ <div class="cards" id="cards"></div>
+ <p class="srcl">Quellen: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/">bpb, Lexikon der Wirtschaft</a> · Mankiw: Grundzüge der VWL</p>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+ <h2>Quiz</h2>
+ <p class="score" id="score">0 von 21 beantwortet</p>
+ <div class="quiz" id="qz"></div>
+ <div class="tools"><button class="btn" id="reset" type="button">Quiz neu starten</button></div>
+</div></section>
+
+<section class="band allm" id="morgen"><div class="wrap">
+ <h2>Besprechung morgen (ca. 40 Minuten)</h2>
+ <ol class="plan">
+  <li><b>Korrigiertes Dokument durchgehen</b> <span class="min">10 Min.</span><br>Was wurde verbessert und warum? Alle stellen Fragen zu dem, was noch unklar ist.</li>
+  <li><b>Expertenrunde</b> <span class="min">15 Min.</span><br>Jede Person erklärt ihre Frage für beide Themen in 2–3 Minuten. Die anderen stellen je eine Rückfrage.</li>
+  <li><b>Rollentausch</b> <span class="min">10 Min.</span><br>Jede Person erklärt die Frage einer anderen. So merkt ihr, wo es noch hakt.</li>
+  <li><b>Quiz und nächste Themen</b> <span class="min">5 Min.</span><br>Quiz allein lösen und offene Fragen sammeln.</li>
+ </ol>
+ <h3 style="margin-top:28px">Checkliste: «Das kann ich erklären»</h3>
+ <p class="small">Die Häkchen werden nur in deinem Browser gespeichert.</p>
+ <div class="check" id="check"></div>
+</div></section>
+
+<section class="band mono" id="gespraech"><div class="wrap">
+ <h2>Gesprächsprobe (für später)</h2>
+ <p>Für die mündliche Prüfung am 14./15.1. Zuerst selbst laut antworten, dann aufklappen.</p>
+ <div class="talk" id="talk"></div>
+</div></section>
+
+<section class="band" id="quellen"><div class="wrap">
+ <h2>Alle Quellen</h2>
+ <ul class="src">
+  <li>Bundeszentrale für politische Bildung (bpb): <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20088/marktversagen/">Marktversagen</a>, <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20137/monopol">Monopol</a>, <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19946/kartell/">Kartell</a>, <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19016/cournotscher-punkt">Cournotscher Punkt</a> (Lexikon der Wirtschaft)</li>
+  <li>bpb: <a href="https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/555779/fusionen-ubernahmen-monopole/">Fusionen, Übernahmen, Monopole</a> · <a href="https://www.bpb.de/izpb/8487/staatliche-handlungsfelder-in-einer-marktwirtschaft?p=1">Staatliche Handlungsfelder in einer Marktwirtschaft</a></li>
+  <li>bpb, APuZ: <a href="https://www.bpb.de/apuz/33214/die-allmendeklemme-und-die-rolle-der-institutionen-oder-wozu-maerkte-auch-bei-tragoedien-taugen">Die Allmendeklemme</a> · <a href="https://www.bpb.de/shop/zeitschriften/apuz/33204/elinor-ostrom-und-die-wiederentdeckung-der-allmende/">Elinor Ostrom und die Wiederentdeckung der Allmende</a> · <a href="https://www.bpb.de/apuz/33212/die-welt-als-allmende-marktwirtschaftlicher-wettbewerb-und-gemeingueterschutz?p=2">Die Welt als Allmende</a></li>
+  <li>WEKO: <a href="https://www.weko.admin.ch/dam/de/sd-web/4IQnF2rGdOMD/informationsbroschuere_weko.pdf">Informationsbroschüre</a> · <a href="https://www.newsd.admin.ch/newsd/message/attachments/52176.pdf">Medienmitteilung 26.4.2018</a> · <a href="https://www.weko.admin.ch/dam/de/sd-web/x5XiL1hAdCT5/Jahresbericht%202018.pdf">Jahresbericht 2018</a> · <a href="https://www.weko.admin.ch/dam/weko/de/dokumente/2019/Merkblatt%20und%20Formular%20Bonusregelung%20(Selbstanzeige).pdf.download.pdf/Merkblatt%20und%20Formular%20Bonusregelung%20(Selbstanzeige).pdf">Merkblatt Bonusregelung</a></li>
+  <li>SECO: <a href="https://www.seco.admin.ch/de/wettbewerbsrecht">Wettbewerbsrecht</a> · Preisüberwachung: <a href="https://www.preisueberwacher.admin.ch/dam/pue/de/dokumente/studien/organisation_derpreisueberwachung.pdf.download.pdf/organisation_derpreisueberwachung.pdf">Organisation der Preisüberwachung</a></li>
+  <li>Die Schweizerische Post: <a href="https://post.ch/en/about-us/profile/swiss-post-and-politics/public-service-for-switzerland/residual-monopoly">The residual monopoly</a></li>
+  <li>SRF: <a href="https://www.srf.ch/news/schweiz/baukartell-im-unterengadin-bundesgericht-staerkt-wettbewerbshueter">Baukartell im Unterengadin: Bundesgericht stärkt Wettbewerbshüter</a></li>
+  <li>DIW Berlin: <a href="https://www.diw.de/de/diw_01.c.932483.de/100_jahre_diw/wettbewerb_und_monopole_____der_staat_muss_marktmacht_begrenzen.html">Wettbewerb und Monopole: «Der Staat muss Marktmacht begrenzen»</a></li>
+  <li>Petersen, T. (2014): <a href="https://budrich-journals.de/index.php/gwp/article/viewFile/16253/14197">Externe Effekte – Bruchstellen in der Marktwirtschaft</a>. GWP, Heft 2/2014</li>
+  <li>NobelPrize.org: <a href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/">Elinor Ostrom – Facts</a> · Swissinfo: <a href="https://www.swissinfo.ch/ger/schweizer-demokratie/t%c3%b6rbel-und-elinor-ostrom-wie-die-allmendwirtschaft-in-den-schweizer-alpen-weltweites-nobelpreiswissen-wurde/89498863">Törbel und Elinor Ostrom</a> · Goethe-Institut: <a href="https://www.goethe.de/prj/geg/de/thm/2xx/26509782.html">Die Tragik der Allmende</a></li>
+  <li>bpb: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/19316/externe-effekte/">externe Effekte</a> (Lexikon der Wirtschaft) · <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134846/info-05-04-einschraenkung-des-marktes-externe-effekte/">Einschränkung des Marktes – Externe Effekte</a> · <a href="https://www.bpb.de/lernen/grafstat/134848/info-05-06-umweltpolitik">Umweltpolitik</a> · <a href="https://www.bpb.de/themen/wirtschaft/wirtschaftspolitik/556749/klimawandel-wenn-der-markt-versagt/">Klimawandel – wenn der Markt versagt</a></li>
+  <li>BAFU: <a href="https://www.bafu.admin.ch/co2-abgabe">CO₂-Abgabe</a> · <a href="https://www.bafu.admin.ch/de/co2-abgabe-unternehmen">CO₂-Abgabe für Unternehmen</a> · <a href="https://www.lexfind.ch/tol/25519/de">Umweltschutzgesetz (USG) Art. 2</a></li>
+  <li>Lernhelfer: <a href="https://www.lernhelfer.de/schuelerlexikon/politikwirtschaft/artikel/instrumente-und-prinzipien-staatlicher-umweltpolitik">Instrumente und Prinzipien staatlicher Umweltpolitik</a> · IMF: <a href="https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Externalities">Externalities</a></li>
+  <li>bpb: <a href="https://www.bpb.de/kurz-knapp/lexika/lexikon-der-wirtschaft/20244/oeffentliche-gueter/">öffentliche Güter</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/politiklexikon/296373/gueter/">Güter</a> · <a href="https://www.bpb.de/kurz-knapp/lexika/politiklexikon/18351/trittbrettfahrer/">Trittbrettfahrer</a> · <a href="https://www.bpb.de/lernen/angebote/grafstat/umweltbewusstsein/134847/info-05-05-oeffentliche-gueter/">Info 05.05 Öffentliche Güter</a></li>
+  <li>NobelPrize.org: <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/9309-pressemitteilung-der-schwedischen-reichsbank-in-erinnerung-an-alfred-nobel-gestifteten-preis-fur-wirtschaftswissenschaften-des-jahres-2001/">Pressemitteilung Wirtschaftsnobelpreis 2001</a> · <a href="https://www.nobelprize.org/prizes/economic-sciences/2001/popular-information/">Popular information</a></li>
+  <li>Pennerstorfer, D. (JKU Linz): <a href="https://gwb.schule.at/pluginfile.php/65465/mod_resource/content/3/Modul_11.pdf">Modul 11: Asymmetrische Information</a> · BAG: <a href="https://www.bag.admin.ch/krankenversicherung">Krankenversicherung</a></li>
+  <li>Mankiw, N. G. / Taylor, M. P.: Grundzüge der Volkswirtschaftslehre. Schäffer-Poeschel. Kapitel «Monopol», «Öffentliche Güter und Allmendegüter» und «Externalitäten»</li>
+  <li>Economix (vollständige Angabe noch ergänzen)</li>
+ </ul>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const terms=[
+["Marktversagen","Angebot und Nachfrage führen allein nicht zum besten Ergebnis für die Gesellschaft."],
+["Monopol","Marktform mit nur einem Anbieter und vielen Nachfragern."],
+["Kartell","Rechtlich selbstständige Firmen derselben Branche sprechen Preise, Mengen oder Gebiete ab."],
+["Preissetzer","Ein Anbieter ohne Konkurrenz, der den Preis selbst bestimmen kann."],
+["Grenzkosten","Die zusätzlichen Kosten für eine weitere produzierte Einheit."],
+["Wohlfahrtsverlust","Nutzen, der der Gesellschaft verloren geht, weil sinnvolle Käufe nicht stattfinden."],
+["Natürliches Monopol","Wegen hoher Fixkosten (z. B. Netze) produziert ein einziger Anbieter am günstigsten."],
+["WEKO","Wettbewerbskommission: unabhängige Bundesbehörde, die das Kartellgesetz durchsetzt."],
+["Allmendegut","Gut mit Rivalität im Konsum, aber ohne Ausschliessbarkeit, z. B. Fische im Meer."],
+["Rivalität im Konsum","Was eine Person nutzt, steht den anderen nicht mehr zur Verfügung."],
+["Tragik der Allmende","Alle handeln vernünftig im eigenen Interesse und zerstören damit gemeinsam die Ressource."],
+["Externer Effekt","Kosten oder Nutzen, die jemand anderes trägt als der, der sie verursacht."],
+["Verfügungsrechte","Klar geregelte Eigentums- und Nutzungsrechte an einer Ressource."],
+["Private vs. soziale Kosten","Private Kosten zahlt die Firma selbst. Soziale Kosten sind die Kosten für die ganze Gesellschaft, inklusive Schäden bei anderen."],
+["Internalisierung","Der Verursacher muss die Kosten, die er anderen macht, selbst bezahlen."],
+["Lenkungsabgabe (Pigou-Steuer)","Abgabe auf schädliches Verhalten, damit es teurer wird und weniger davon passiert, z.\u00a0B. CO₂-Abgabe."],
+["Emissionshandel","Der Staat begrenzt die Menge an Verschmutzung. Firmen brauchen Rechte (Zertifikate) und können diese kaufen und verkaufen."],
+["Verursacherprinzip","Wer einen Schaden verursacht, muss die Kosten dafür tragen."],
+["Öffentliches Gut","Nicht ausschliessbar und nicht rival, z.\u00a0B. Strassenbeleuchtung oder Landesverteidigung."],
+["Nicht-Rivalität","Wenn eine Person das Gut nutzt, bleibt für andere gleich viel übrig."],
+["Trittbrettfahrer (Free Rider)","Jemand nutzt ein Gut, ohne dafür zu bezahlen."],
+["Asymmetrische Information","Eine Marktseite weiss mehr als die andere."],
+["Adverse Selektion","Vor dem Vertrag: Weil die Qualität versteckt ist, bleiben am Markt vor allem schlechte Angebote übrig."],
+["Moral Hazard","Nach dem Vertrag: Wer abgesichert ist, verhält sich weniger vorsichtig."],
+["Signaling","Wer mehr weiss, zeigt seine Qualität, z.\u00a0B. mit Garantie oder Zeugnis."],
+["Screening","Wer weniger weiss, prüft die andere Seite, z.\u00a0B. mit verschiedenen Versicherungsverträgen."],
+["Elinor Ostrom","Ökonomin, Nobelpreis 2009: Gemeinschaften können Allmenden selbst nachhaltig verwalten."]];
+const cardsEl=document.getElementById('cards');
+let order=terms.map((_,i)=>i);
+const drawCards=()=>{cardsEl.innerHTML=order.map(i=>`<button type="button" class="card" aria-expanded="false"><span class="t">${esc(terms[i][0])}</span><span class="d">${esc(terms[i][1])}</span><span class="h">Tippen zum Aufdecken</span></button>`).join('')};
+drawCards();
+cardsEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o)});
+document.getElementById('mix').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}drawCards()});
+document.getElementById('closeall').addEventListener('click',()=>drawCards());
+
+const quiz=[
+["Ein Monopolist ist …",["Preisnehmer","Preissetzer","immer ein Staatsbetrieb"],1,"Ohne Konkurrenz kann er den Preis selbst bestimmen."],
+["Im Vergleich zum Wettbewerb ist beim Monopol …",["der Preis höher und die Menge kleiner","der Preis tiefer und die Menge grösser","alles gleich"],0,"Der Monopolist verknappt die Menge, um einen höheren Preis zu erzielen. So entsteht der Wohlfahrtsverlust."],
+["Was ist ein natürliches Monopol?",["Ein Monopol auf Naturprodukte","Ein Markt, in dem wegen hoher Fixkosten ein Anbieter am günstigsten ist","Ein verbotenes Kartell"],1,"Beispiele sind Strom- oder Schienennetze: Ein zweites Netz wäre Verschwendung."],
+["Wer setzt in der Schweiz das Kartellgesetz durch?",["der Preisüberwacher","die WEKO","die Post"],1,"Die Wettbewerbskommission (WEKO) ist eine unabhängige Bundesbehörde."],
+["Welche zwei Merkmale hat ein Allmendegut?",["ausschliessbar und nicht rival","rival und nicht ausschliessbar","nicht rival und nicht ausschliessbar"],1,"Nicht rival und nicht ausschliessbar wäre ein öffentliches Gut."],
+["Ein Fischer fängt mehr Fische. Wer trägt die Kosten, dass weniger übrig bleiben?",["nur er selbst","die anderen Fischer, also ein negativer externer Effekt","niemand"],1,"Er bekommt den Nutzen, die anderen tragen die Kosten."],
+["Was zeigte Elinor Ostrom?",["Nur der Staat kann Allmenden schützen","Gemeinschaften können Allmenden selbst nachhaltig verwalten","Privatisierung ist immer am besten"],1,"Zum Beispiel Törbel im Wallis: gemeinsame Regeln seit 1483."],
+["Eine Fabrik verschmutzt einen Fluss und zahlt nichts dafür. Was ist das?",["ein positiver externer Effekt","ein negativer externer Effekt","ein Kartell"],1,"Die Fabrik verursacht Kosten bei anderen (Fischer, Gemeinde), ohne dafür zu bezahlen."],
+["Bei negativen externen Effekten sind …",["die privaten Kosten kleiner als die sozialen Kosten","die privaten Kosten grösser als die sozialen Kosten","beide gleich gross"],0,"Die Firma zahlt nur ihre eigenen Kosten, nicht den Schaden bei anderen. Darum ist der Preis zu tief."],
+["Was passiert ohne Eingriff des Staates?",["Es wird zu wenig vom schädlichen Gut produziert","Es wird zu viel vom schädlichen Gut produziert","Der Markt korrigiert das von selbst"],1,"Weil der Schaden nichts kostet, ist das Produkt zu billig und es wird zu viel davon hergestellt."],
+["Was ist die CO₂-Abgabe in der Schweiz?",["eine Lenkungsabgabe auf Heizöl und Erdgas","eine Busse für Kartelle","eine Steuer auf Löhne"],0,"Sie macht fossile Brennstoffe teurer, damit weniger verbraucht wird. Das Geld wird grösstenteils zurückverteilt."],
+["Was bedeutet «Internalisierung»?",["Der Staat übernimmt die Kosten","Der Verursacher trägt die Kosten selbst","Die Firma zieht ins Ausland"],1,"Die externen Kosten werden in den Preis eingerechnet, der Verursacher bezahlt sie."],
+["Warum bietet keine private Firma Strassenbeleuchtung an?",["weil Licht verboten ist","weil niemand ausgeschlossen werden kann und darum niemand freiwillig zahlt","weil Strassenlampen zu billig sind"],1,"Das ist das Trittbrettfahrer-Problem: Man hat den Nutzen auch ohne zu zahlen."],
+["Welche zwei Merkmale hat ein öffentliches Gut?",["rival und ausschliessbar","nicht rival und nicht ausschliessbar","rival und nicht ausschliessbar"],1,"Rival und nicht ausschliessbar wäre ein Allmendegut."],
+["Wie wird ein öffentliches Gut meistens finanziert?",["über Steuern","über Spenden","über Eintrittspreise"],0,"Mit Steuern zahlen alle mit, so ist das Trittbrettfahrer-Problem gelöst."],
+["Beim Occasionsauto weiss der Verkäufer mehr als der Käufer. Wie heisst das?",["externer Effekt","asymmetrische Information","Kartell"],1,"Eine Marktseite hat bessere Informationen als die andere."],
+["Was ist adverse Selektion?",["Am Markt bleiben vor allem schlechte Angebote übrig","Eine Firma wird zum Monopol","Man passt nach Vertragsabschluss weniger auf"],0,"Weil Käufer nur einen Durchschnittspreis zahlen, ziehen sich gute Anbieter zurück."],
+["Mit einer Diebstahlversicherung schliesst jemand sein Velo nicht mehr ab. Was ist das?",["adverse Selektion","Moral Hazard","Signaling"],1,"Moral Hazard: verändertes Verhalten nach Vertragsabschluss."],
+["Ein Autohändler gibt 2 Jahre Garantie. Was ist das?",["Screening","Signaling","Trittbrettfahren"],1,"Der besser Informierte zeigt seine Qualität: Signaling."],
+["Warum ist die Krankenversicherung in der Schweiz obligatorisch? (ein Grund)",["damit sich nicht nur Kranke versichern (gegen adverse Selektion)","damit die Prämien steigen","weil Ärzte es verlangen"],0,"Müssen alle mitmachen, kann sich niemand nur im Krankheitsfall versichern."],
+["Welche Lösung passt zur Überfischung der Weltmeere?",["Selbstverwaltung eines Dorfes","Internationale Abkommen und Fangquoten","Keine Lösung nötig"],1,"Globale Ressourcen lassen sich nur durch Abkommen zwischen Staaten schützen."]];
+const qz=document.getElementById('qz'),score=document.getElementById('score');
+const upd=()=>{const d=qz.querySelectorAll('.qq.done').length,r=qz.querySelectorAll('.opt.right.picked').length;score.textContent=d<quiz.length?`${d} von ${quiz.length} beantwortet · ${r} richtig`:`Fertig: ${r} von ${quiz.length} richtig`};
+const drawQuiz=()=>{qz.innerHTML=quiz.map((q,n)=>`<div class="qq" data-n="${n}"><p>${n+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="why">${esc(q[3])}</div></div>`).join('');upd()};
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.qq');if(box.classList.contains('done'))return;const q=quiz[+box.dataset.n];box.classList.add('done');b.classList.add('picked');box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.k===q[2])o.classList.add('right');else if(o===b)o.classList.add('wrong')});upd()});
+document.getElementById('reset').addEventListener('click',drawQuiz);
+drawQuiz();
+
+const talk=[
+["Der Monopolist macht doch Gewinn. Warum ist das schlecht?","Weil er die Menge verknappt, fallen sinnvolle Käufe weg. Der Verlust der Konsumenten ist grösser als sein Gewinn: Das ist der Wohlfahrtsverlust."],
+["Ist das Restmonopol der Post ein Problem?","Es ist begründbar: Es gilt nur für Briefe unter 50 g und hilft, die Grundversorgung zu finanzieren. Nachteil: Der Wettbewerbsdruck fehlt."],
+["Warum verbietet man Kartelle, aber nicht grosse Firmen?","Grösse kann effizient sein (Skaleneffekte). Verboten sind Absprachen und der Missbrauch von Marktmacht."],
+["Was ist der Unterschied zwischen Allmendegut und öffentlichem Gut?","Beim Allmendegut herrscht Rivalität, das Problem ist die Übernutzung. Beim öffentlichen Gut gibt es keine Rivalität, das Problem ist die Bereitstellung."],
+["Die Fischer handeln doch vernünftig. Warum ist das Ergebnis schlecht?","Jeder handelt rational, aber die Kosten trägt die Gemeinschaft (externe Effekte). Das ist die Tragik der Allmende."],
+["Warum ist eine Lenkungsabgabe oft besser als ein Verbot?","Die Firmen können selbst entscheiden, wie und wo sie sparen. So wird dort gespart, wo es am billigsten ist. Ein Verbot ist dagegen starr."],
+["Wieso braucht es beim Klima internationale Abkommen?","CO₂ schadet weltweit, egal wo es ausgestossen wird. Ein Land allein kann das Problem nicht lösen, alle müssen mitmachen."],
+["Was ist der Unterschied zwischen öffentlichem Gut und Allmendegut?","Beim Allmendegut gibt es Rivalität, das Problem ist die Übernutzung. Beim öffentlichen Gut gibt es keine Rivalität, das Problem ist, dass es niemand freiwillig bezahlt und anbietet."],
+["Erklären Sie den Unterschied zwischen adverser Selektion und Moral Hazard.","Adverse Selektion passiert vor dem Vertrag (versteckte Eigenschaften, z. B. Mängel am Auto). Moral Hazard passiert nach dem Vertrag (verstecktes Verhalten, z. B. weniger Vorsicht mit Versicherung)."],
+["Was haben Monopol und Allmende gemeinsam?","Das Einzelinteresse weicht vom Gesamtinteresse ab, und es braucht Regeln. Das Problem ist aber gegenteilig: zu wenig Menge beim Monopol, zu viel Nutzung bei der Allmende."]];
+document.getElementById('talk').innerHTML=talk.map(t=>`<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join('');
+
+const checks=["Was Marktversagen ist","Warum ein Monopol zu einem Wohlfahrtsverlust führt","Was ein Kartell und ein natürliches Monopol sind","Lösungen bei Monopolen mit Plus und Minus","Die Rolle der WEKO und die Doppelrolle des Staates","Die zwei Merkmale eines Allmendeguts","Tragik der Allmende und externe Effekte","Drei Lösungen bei Allmendegütern mit Beurteilung","Was negative externe Effekte sind, mit Beispiel","Private und soziale Kosten","Lenkungsabgabe, Emissionshandel und Verbote mit Plus und Minus","Das Verursacherprinzip und die CO₂-Abgabe","Die Merkmale öffentlicher Güter und das Trittbrettfahrer-Problem","Lösungen bei öffentlichen Gütern mit Beurteilung","Adverse Selektion und Moral Hazard mit Beispiel","Signaling, Screening und die Rolle des Staates bei asymmetrischer Information"];
+let saved={};try{saved=JSON.parse(localStorage.getItem('mv-check2')||'{}')}catch(e){}
+const ch=document.getElementById('check');
+ch.innerHTML=checks.map((c,i)=>`<label><input type="checkbox" id="c${i}" ${saved[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
+ch.addEventListener('change',e=>{const i=e.target.id.slice(1);saved[i]=e.target.checked;try{localStorage.setItem('mv-check2',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+
+<a href="index.html" aria-label="Zurück zu allen Fächern" style="position:fixed;left:16px;bottom:16px;z-index:99;background:#0e3a5b;color:#fff;text-decoration:none;font:700 16px/1 system-ui,sans-serif;padding:13px 18px;border-radius:99px;box-shadow:0 6px 18px #0004;border:2px solid #ffffff55">← Alle Fächer</a>
+</body>
+</html>
