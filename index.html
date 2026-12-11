@@ -1,724 +1,261 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinematik – Lernseite</title>
-<meta name="claude:search" content="Interaktive Lernseite zur Kinematik für eine Physikprüfung: Bewegungssimulator mit s-t-, v-t- und a-t-Diagrammen, Anhalteweg-Rechner, senkrechter Wurf und freier Fall, Diagramm-Quiz, Rechentrainer mit zufälligen Aufgaben und Musterlösungen. Aufgebaut wie ein Arbeitsheft auf Millimeterpapier mit magentafarbenen Akzenten.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<title>Lernapp EMS 4. Klasse</title>
+<meta name="claude:search" content="Persönliche Lern-App als Startseite für mehrere Schulfächer: Bereiche für Italienisch, Deutsch (mit Lesetagebuch zu einem Roman), Wirtschaft, Biologie und Physik mit Lernseiten und Prüfungs-Countdown. Man kann eigene Bereiche erstellen, Lernseiten verlinken und Prüfungsdaten eintragen. Blaues App-Design mit farbigen Fächer-Karten wie Schulhefte.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23145079'/><stop offset='1' stop-color='%230b2e48'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url%28%23g%29'/><rect x='56' y='402' width='400' height='20' rx='8' fill='%23f4c430'/><rect x='72' y='196' width='58' height='206' rx='10' fill='%230f7a4a'/><rect x='83' y='226' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='83' y='240' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='138' y='156' width='58' height='246' rx='10' fill='%232f6fe0'/><rect x='149' y='186' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='149' y='200' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='204' y='212' width='58' height='190' rx='10' fill='%231d9a63'/><rect x='215' y='242' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='215' y='256' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='270' y='176' width='58' height='226' rx='10' fill='%238a5cc0'/><rect x='281' y='206' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='281' y='220' width='36' height='7' rx='3' fill='%23ffffffb0'/><g transform='rotate%2813 372 300%29'><rect x='342' y='196' width='58' height='206' rx='10' fill='%23e0603a'/><rect x='353' y='226' width='36' height='7' rx='3' fill='%23ffffffb0'/><rect x='353' y='240' width='36' height='7' rx='3' fill='%23ffffffb0'/></g><circle cx='380' cy='122' r='74' fill='%23f4c430' stroke='%230b2e48' stroke-width='10'/><text x='380' y='150' text-anchor='middle' font-family='Arial Black,Arial,Helvetica,sans-serif' font-weight='900' font-size='84' fill='%230b2e48'>4</text><text x='76' y='128' font-family='Arial Black,Arial,Helvetica,sans-serif' font-weight='900' font-size='72' fill='%23ffffff' letter-spacing='2'>EMS</text></svg>">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0e3a5b">
+<meta name="apple-mobile-web-app-title" content="Lernapp EMS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig, klar, wie ein gutes Arbeitsheft – ermutigend, nie verspielt.
-   IDEA: Millimeterpapier-Heft mit Fahrtenschreiber: jede Bewegung wird live als s-t-, v-t-, a-t-Kurve aufgezeichnet.
-   PICTURE: der Bewegungssimulator – Auto auf der Strecke über drei gekoppelten Diagrammen mit Tangente und Fläche.
-   COLOUR and TYPE: Papierweiss, Tinte, Compendio-Magenta als Akzent; s blau, v grün, a magenta, v0/s0 orange. Archivo + Source Sans 3, Caveat nur für Lehrer-Notizen.
-   LAYOUT: Titelzeile, Kapitelleiste, dann Abschnitt für Abschnitt untereinander, max. 1180px. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f2,#0f151b);--paper:light-dark(#ffffff,#17202a);--ink:light-dark(#15212c,#e7edf2);--mute:light-dark(#5c6873,#9aa7b2);--line:light-dark(#dde2e6,#2a3743);--grid:light-dark(#eef1f3,#1d2832);--acc:light-dark(#c8106f,#ff5fae);--s:light-dark(#1f5fbf,#6ea6ff);--v:light-dark(#12804f,#4fd08f);--a:light-dark(#c8106f,#ff6fb5);--o:light-dark(#d9730d,#ffae4d);--ok:light-dark(#12804f,#4fd08f);--bad:light-dark(#c0392b,#ff7a6b)}
+/* VOICE: ruhig, aufgeräumt, wie ein Schul-Etui – man findet sofort sein Fach.
+   IDEA: ein Regal mit farbigen Schulheften; jedes Fach ist ein Heft mit eigenem Rücken.
+   PICTURE: die Fächer-Hefte selbst, gross, farbig, mit Countdown bis zur nächsten Prüfung.
+   COLOUR and TYPE: Meerblau als Rahmen, Zitronengelb für «bald», jedes Fach mit eigener Farbe; Archivo + Atkinson Hyperlegible.
+   LAYOUT: blauer Kopf mit nächster Prüfung, darunter Prüfungsleiste und Raster der Fächer; auf dem Handy eine Spalte. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0a1620);--card:light-dark(#fff,#122433);--ink:light-dark(#14212b,#e7eef4);--mute:light-dark(#566573,#9fb2c2);--sea:#0e3a5b;--seat:light-dark(#0e3a5b,#7cc0ec);--lemon:#f4c430;--lemon2:light-dark(#fff4cf,#3a3212);--line:light-dark(#dfe5ec,#22394b);--red:light-dark(#b3261e,#ff9a90)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}h3{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
-.lead{color:var(--mute);max-width:68ch;margin:4px 0 18px}
-.note{font-family:Caveat,cursive;font-size:22px;color:var(--acc);line-height:1.2}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
-.fig{position:relative;min-height:200px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
-button,select,input{font:inherit;color:inherit}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--s);outline-offset:2px}
-.s{color:var(--s)}.v{color:var(--v)}.a{color:var(--a)}.o{color:var(--o)}
-.scroll{overflow-x:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--seat);background:transparent;color:var(--seat);font-weight:700}
+.btn.p{background:var(--sea);border-color:var(--sea);color:#fff}.btn.y{background:var(--lemon);border-color:var(--lemon);color:#14212b}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{padding:28px 0 14px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/16px 16px,var(--paper);border-bottom:3px solid var(--acc)}
-.hrow{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
-header h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-.meta{display:flex;gap:10px;flex-wrap:wrap}
-.pill{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
-.pill b{color:var(--acc)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:4px;padding:8px 0}
-nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{background:var(--grid)}
-@media(max-width:900px){nav{position:static}}
+header{background:var(--sea);color:#fff;padding:clamp(20px,3vw,34px) 0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:.4em 0 0;color:#cfe3f2}
+.next{background:#ffffff14;border:1px solid #ffffff33;border-radius:18px;padding:14px 20px;min-width:min(100%,280px)}
+.next b{display:block;font:800 clamp(34px,6vw,52px)/1 Archivo;color:var(--lemon)}
+.next span{font-size:15px;color:#e3eef7}
+@media(max-width:640px){header .wrap{grid-template-columns:1fr}}
 </style>
-<header>
-  <div class="wrap hrow">
-    <div>
-      <div class="note">Physik · Teil B</div>
-      <h1>Kinematik – Lernseite</h1>
-    </div>
-    <div class="meta">
-      <span class="pill">Prüfung: <b>Fr, 18.12.</b></span>
-      <span class="pill" id="countdown">noch … Tage</span>
-      <span class="pill">Stoff: Compendio B + OneNote</span>
-    </div>
-  </div>
-</header>
-<nav><div class="wrap scroll">
-  <a href="#simulator">Simulator</a><a href="#formeln">Formeln</a><a href="#anhalteweg">Anhalteweg</a><a href="#wurf">Fall &amp; Wurf</a><a href="#diagramme">Diagramm-Quiz</a><a href="#trainer">Rechentrainer</a><a href="#theorie">Theorie-Quiz</a><a href="#buch">Buchaufgaben</a><a href="#tipps">Prüfungstipps</a>
-</div></nav>
+<header><div class="wrap">
+<div><h1>Lernapp EMS <span style="color:var(--lemon)">4. Klasse</span></h1><p id="today"></p></div>
+<div class="next" id="next" aria-live="polite"></div>
+</div></header>
 
 <style>
-.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
-.ctrl label{display:block;font-weight:600;margin-top:12px}
-.ctrl .row{display:flex;justify-content:space-between;gap:8px}
-.ctrl output{font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.presets .btn{min-height:38px;padding:4px 10px;font-size:14px}
-.plots{display:grid;gap:10px}
-.track{height:110px;min-height:110px}
-.plot{height:180px;min-height:160px}
-.ptitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;margin:2px 0}
-.ptitle span:last-child{font-weight:400;color:var(--mute)}
-.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.read div{background:var(--grid);border-radius:10px;padding:8px 10px;font-variant-numeric:tabular-nums}
-.read b{display:block;font-size:18px;white-space:nowrap}
-.play{display:flex;gap:8px;align-items:center;margin-top:12px}
-.play input{flex:1}
-@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:minmax(0,1fr)}.plot{height:160px}}
+.subj{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding:0 0 26px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line)}
+.sc .top{background:var(--c);color:#fff;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;position:relative}
+.sc .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#0000001f}
+.sc .em{font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:#ffffff26;border-radius:14px;flex:none}
+.sc h2{font-size:21px}.sc .top small{display:block;opacity:.9;font-size:14px}
+.sc .menu{margin-left:auto;background:#ffffff26;border:0;color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+.sc ul{list-style:none;margin:0;padding:10px;display:grid;gap:8px;flex:1}
+.sc li a{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--bg);text-decoration:none;color:inherit;min-height:52px;border:1px solid transparent}
+.sc li a:hover{border-color:var(--c)}
+.sc li a b{font-weight:700}.sc li small{display:block;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.sc .dt{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--lemon2);color:var(--ink)}.sc .dt.soon{background:var(--red);color:#fff}.sc .dt.past{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.sc li .go{color:var(--c2);font-weight:800;font-size:20px;flex:none}
+.sc li .rm{border:0;background:transparent;color:var(--mute);min-width:40px;min-height:40px;border-radius:10px;font-size:18px}
+.sc li{display:flex;gap:6px;align-items:center}.sc li a{flex:1}
+.sc .empty{padding:10px;color:var(--mute);font-size:15px;text-align:center;border:2px dashed var(--line);border-radius:12px}
+.sc .add{margin:0 10px 10px;font-size:15px;border:2px dashed var(--line);background:transparent;border-radius:12px;min-height:44px;color:var(--mute);font-weight:700}
+.sc .add:hover{border-color:var(--c);color:var(--c2)}
+.newsc{border:3px dashed var(--line);background:transparent;border-radius:20px;min-height:140px;display:grid;place-items:center;text-align:center;color:var(--mute);font-family:Archivo;font-size:20px;font-weight:800}
+.newsc span{display:block;font-size:38px;color:var(--seat)}
+.newsc:hover{border-color:var(--seat);color:var(--seat)}
 </style>
-<section class="band" id="simulator" style="border-top:0;padding-top:28px"><div class="wrap">
-  <h2>Bewegungssimulator: s, v und a gleichzeitig sehen</h2>
-  <p class="lead">Stell Anfangsort <span class="o">s₀</span>, Anfangsgeschwindigkeit <span class="o">v₀</span> und Beschleunigung <span class="a">a</span> ein. Die drei Diagramme zeigen dieselbe Bewegung. Im s-t-Diagramm ist die <b>Steigung der Tangente</b> die Geschwindigkeit, im v-t-Diagramm ist die <b>Fläche</b> der zurückgelegte Weg Δs, im a-t-Diagramm ist die Fläche die Geschwindigkeitsänderung Δv.</p>
-  <div class="sim">
-    <div class="card ctrl">
-      <label for="iS0"><span class="row"><span>Anfangsort s₀</span><output id="oS0"></output></span></label>
-      <input type="range" id="iS0" min="-20" max="20" step="1" value="0">
-      <label for="iV0"><span class="row"><span>Anfangsgeschw. v₀</span><output id="oV0"></output></span></label>
-      <input type="range" id="iV0" min="-10" max="20" step="0.5" value="2">
-      <label for="iA"><span class="row"><span>Beschleunigung a</span><output id="oA"></output></span></label>
-      <input type="range" id="iA" min="-5" max="5" step="0.25" value="1">
-      <div class="presets" aria-label="Beispiele">
-        <button class="btn" data-p="0,5,0">gleichförmig</button>
-        <button class="btn" data-p="0,0,2">aus dem Stand</button>
-        <button class="btn" data-p="0,10,-1">Bremsen (Abb. 4.8)</button>
-        <button class="btn" data-p="20,-4,0">rückwärts</button>
-        <button class="btn" data-p="0,0,0">Stillstand</button>
-        <button class="btn" data-p="0,15,-3">rauf &amp; zurück</button>
-      </div>
-      <div class="read">
-        <div>Ort s(t)<b class="s" id="rS"></b></div>
-        <div>Geschw. v(t)<b class="v" id="rV"></b></div>
-        <div>Weg Δs<b id="rD"></b></div>
-      </div>
-      <p id="rF" style="font-size:15px;margin:10px 0 0;font-variant-numeric:tabular-nums"></p>
-    </div>
-    <div class="plots">
-      <div class="card" style="padding:10px">
-        <div class="ptitle"><span>Strecke (Massenpunkt auf der s-Achse)</span><span><span class="v">→ v</span> · <span class="a">→ a</span></span></div>
-        <div class="fig track"><canvas id="cTrack"></canvas></div>
-        <div class="play"><button class="btn pri" id="bPlay">▶ Abspielen</button><label for="iT" class="sr" style="white-space:nowrap">t =&nbsp;<output id="oT"></output></label><input type="range" id="iT" min="0" max="10" step="0.05" value="4"></div>
-      </div>
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="s">s-t-Diagramm</span><span>Steigung der Tangente = v</span></div><div class="fig plot"><canvas id="cST"></canvas></div></div>
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="v">v-t-Diagramm</span><span><span class="o">Rechteck v₀·t</span> + <span class="v">Dreieck ½·a·t²</span> = Δs</span></div><div class="fig plot"><canvas id="cVT"></canvas></div></div>
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="a">a-t-Diagramm</span><span>Fläche a·t = Δv</span></div><div class="fig plot" style="height:130px;min-height:130px"><canvas id="cAT"></canvas></div></div>
-    </div>
-  </div>
-</div></section>
+<style>
+.sec{margin:22px 0 0}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.sech h2{font-size:clamp(22px,2.8vw,28px);color:var(--seat)}
+.sech small{color:var(--mute);font-size:14px}
+.tlbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 10px}
+.tlfig{position:relative}.tlfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tlfig .ax{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.tlfig .tk{stroke:var(--mute);stroke-width:2}
+.tlfig .mo{fill:var(--mute);font:700 13px "Atkinson Hyperlegible",sans-serif}
+.tlfig .lb{fill:var(--ink);font:700 14px Archivo,sans-serif}
+.tlfig .lb2{fill:var(--mute);font:13px "Atkinson Hyperlegible",sans-serif}
+.tlfig a:hover .lb{text-decoration:underline}
+.tlfig .now{fill:var(--lemon);stroke:var(--sea);stroke-width:3}
+.tlfig .nowt{fill:var(--seat);font:800 13px Archivo,sans-serif}
+.vtl{list-style:none;margin:0;padding:6px 4px 6px 30px;position:relative}
+.vtl::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--line)}
+.vtl li{position:relative;padding:8px 0}
+.vtl li::before{content:"";position:absolute;left:-25px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 2px var(--c)}
+.vtl li.nw::before{background:var(--lemon);box-shadow:0 0 0 2px var(--sea)}
+.vtl a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vtl b{font-family:Archivo}.vtl small{color:var(--mute)}.vtl .k{font-family:Archivo;font-weight:800;color:var(--c2);white-space:nowrap}
+.vtl .soon .k{color:var(--red)}
+@media(max-width:600px){#fH+small{display:none}}
+.tlempty{padding:18px;color:var(--mute);text-align:center}
+</style>
+<main class="wrap">
+<section class="sec" aria-labelledby="tlH">
+<div class="sech"><h2 id="tlH">📅 Zeitstrahl der Prüfungen</h2><small id="tlRange"></small></div>
+<div class="tlbox"><div id="tl"></div></div>
+</section>
+<section class="sec" aria-labelledby="fH">
+<div class="sech"><h2 id="fH">📚 Meine Fächer</h2><small>Tippe auf eine Lernseite, um sie zu öffnen</small></div>
+<div class="subj" id="subj"></div>
+</section>
+<p style="color:var(--mute);font-size:14px;margin:0 0 40px">Eigene Bereiche, Links und Daten werden nur in diesem Browser gespeichert. Lernseiten mit «★» sind fest in der App eingebaut.</p>
+</main>
 
 <style>
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
-.fgrid .card h3{margin-bottom:6px}
-.fgrid .card p{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.fgrid .katex-display{margin:8px 0}
-.big{border-left:4px solid var(--acc)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0e3a5bb0}
+dialog form{padding:22px;display:grid;gap:14px}
+dialog label{display:grid;gap:4px;font-weight:700;font-size:15px}
+dialog input,dialog select{min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:16px;font-weight:400}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:var(--c)}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.emj{display:flex;gap:6px;flex-wrap:wrap}
+.emj button{width:46px;height:46px;font-size:24px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.emj button[aria-pressed=true]{border-color:var(--seat);background:var(--lemon2)}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mute);font-weight:400}
 </style>
-<section class="band" id="formeln"><div class="wrap">
-  <h2>Die Formeln, die du wirklich brauchst</h2>
-  <p class="lead">Alles steht in deiner Formelsammlung – entscheidend ist, <b>welche</b> Gleichung du wann nimmst. Faustregel: Schau, welche Grösse <em>nicht</em> vorkommt.</p>
-  <div class="fgrid">
-    <div class="card"><h3>Geschwindigkeit</h3>$$v=\frac{\Delta s}{\Delta t}=\frac{s_2-s_1}{t_2-t_1}\quad[\mathrm{m/s}]$$<p>km/h → m/s: <b>÷ 3.6</b> · m/s → km/h: <b>× 3.6</b>. Vorzeichen: v &gt; 0 vorwärts, v &lt; 0 rückwärts.</p></div>
-    <div class="card"><h3>Beschleunigung</h3>$$a=\frac{\Delta v}{\Delta t}=\frac{v_2-v_1}{t_2-t_1}\quad[\mathrm{m/s^2}]$$<p>„nachher minus vorher“. a &lt; 0 heisst: v wird kleiner (Bremsen in +Richtung).</p></div>
-    <div class="card"><h3>Gleichförmig (a = 0)</h3>$$s=v\cdot t+s_0$$<p>s-t: Gerade · v-t: waagrechte Linie · a-t: Null-Linie.</p></div>
-    <div class="card big"><h3>Gleichmässig beschleunigt</h3>$$v=a\,t+v_0$$$$s=\tfrac12 a\,t^2+v_0\,t+s_0$$<p>s-t: Parabel · v-t: Gerade · a-t: waagrechte Linie.</p></div>
-    <div class="card big"><h3>Hilfsformel (ohne t)</h3>$$v^2-v_0^2=2\,a\,\Delta s$$<p>Ideal, wenn die Zeit weder gegeben noch gesucht ist (Bremsweg, Aufprallgeschwindigkeit).</p></div>
-    <div class="card"><h3>Mittlere Geschwindigkeit</h3>$$\Delta s=\frac{v_0+v}{2}\cdot t$$<p>Gilt nur bei <b>konstanter</b> Beschleunigung (Trapezfläche im v-t-Diagramm).</p></div>
-    <div class="card"><h3>Freier Fall</h3>$$a=g=9.81\ \mathrm{m/s^2}$$<p>Alle Körper fallen ohne Luftwiderstand gleich schnell. Mit „oben = +“ gilt a = −g, beim Wurf nach oben genauso.</p></div>
-    <div class="card"><h3>Bremsen bis Stillstand (v = 0)</h3>$$t_B=-\frac{v_0}{a}\qquad s_B=-\frac{v_0^2}{2a}$$<p>a ist negativ, darum werden t<sub>B</sub> und s<sub>B</sub> positiv. Anhalteweg = Reaktionsweg v₀·t<sub>R</sub> + Bremsweg.</p></div>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <h3>Welche Gleichung nehme ich?</h3>
-    <div class="scroll"><table style="border-collapse:collapse;width:100%;margin-top:8px;font-size:15px" class="stack">
-      <thead><tr style="text-align:left"><th style="padding:6px">kommt nicht vor</th><th style="padding:6px">Gleichung</th><th style="padding:6px">typischer Fall</th></tr></thead>
-      <tbody>
-        <tr style="border-top:1px solid var(--line)"><td style="padding:6px">Δs</td><td style="padding:6px">v = a·t + v₀</td><td style="padding:6px">Bremszeit, Zeit bis zum höchsten Punkt</td></tr>
-        <tr style="border-top:1px solid var(--line)"><td style="padding:6px">v (Endgeschw.)</td><td style="padding:6px">s = ½·a·t² + v₀·t + s₀</td><td style="padding:6px">Fallhöhe aus Fallzeit, Ort nach t Sekunden</td></tr>
-        <tr style="border-top:1px solid var(--line)"><td style="padding:6px">t</td><td style="padding:6px">v² − v₀² = 2·a·Δs</td><td style="padding:6px">Bremsweg, Aufprallgeschwindigkeit, Steighöhe</td></tr>
-        <tr style="border-top:1px solid var(--line)"><td style="padding:6px">a</td><td style="padding:6px">Δs = (v₀+v)/2 · t</td><td style="padding:6px">Knautschzone: Dauer aus Weg und Geschwindigkeiten</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</div></section>
+<dialog id="dS"><form method="dialog" id="fS">
+<h3 style="font-size:24px" id="dST">Neuer Bereich</h3>
+<label>Name des Fachs<input id="sN" required maxlength="40" placeholder="z. B. Biologie"></label>
+<div><b style="font-size:15px">Symbol</b><div class="emj" id="sE"></div></div>
+<div><b style="font-size:15px">Farbe</b><div class="sw" id="sC"></div></div>
+<div class="row"><button class="btn" value="cancel" type="button" id="sX">Abbrechen</button><button class="btn p" type="submit">Speichern</button></div>
+</form></dialog>
+<dialog id="dP"><form method="dialog" id="fP">
+<h3 style="font-size:24px">Lernseite hinzufügen</h3>
+<label>Titel<input id="pT" required maxlength="60" placeholder="z. B. Zellbiologie"></label>
+<label>Link<input id="pU" required placeholder="https://claude.ai/artifact/… oder bio.html"><span class="hint">Ein Claude-Link, eine Webseite oder ein Dateiname aus deinem GitHub-Ordner (z. B. bio.html).</span></label>
+<label>Prüfungsdatum (optional)<input id="pD" type="date"></label>
+<div class="row"><button class="btn" type="button" id="pX">Abbrechen</button><button class="btn p" type="submit">Hinzufügen</button></div>
+</form></dialog>
+<dialog id="dM"><form method="dialog" style="gap:10px">
+<h3 style="font-size:22px" id="dMT"></h3>
+<button class="btn" type="button" id="mEdit">✏️ Name, Symbol, Farbe ändern</button>
+<button class="btn" type="button" id="mUp">↑ Nach vorne schieben</button>
+<button class="btn" type="button" id="mDel" style="border-color:var(--red);color:var(--red)">🗑️ Bereich löschen</button>
+<button class="btn p" type="button" id="mX">Schliessen</button>
+</form></dialog>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.res div{background:var(--grid);border-radius:10px;padding:8px 10px;font-variant-numeric:tabular-nums}
-.res b{display:block;font-size:20px}
-.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:700}
-.verdict.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.verdict.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-select{min-height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px;margin-top:6px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="anhalteweg"><div class="wrap">
-  <h2>Anhalteweg = Reaktionsweg + Bremsweg</h2>
-  <p class="lead">Das ist Beispiel 4.4 aus dem Buch zum Ausprobieren. Während der Reaktionszeit fährst du <b>gleichförmig</b> weiter (Rechteck im v-t-Diagramm), danach bremst du <b>gleichmässig</b> bis v = 0 (Dreieck).</p>
-  <div class="two">
-    <div class="card ctrl">
-      <label for="bV"><span class="row"><span>Geschwindigkeit v₀</span><output id="obV"></output></span></label>
-      <input type="range" id="bV" min="20" max="140" step="5" value="80">
-      <label for="bR"><span class="row"><span>Reaktionszeit t<sub>R</sub></span><output id="obR"></output></span></label>
-      <input type="range" id="bR" min="0.3" max="2.5" step="0.1" value="1.5">
-      <label for="bA">Bremsvermögen (Tab. 4.3)</label>
-      <select id="bA"><option value="-10">−10 m/s² · Idealwert, trocken</option><option value="-8" selected>−8 m/s² · gut</option><option value="-6">−6 m/s² · Mindestwert</option><option value="-2">−2 m/s² · Schnee</option><option value="-1">−1 m/s² · Eis</option></select>
-      <label for="bD"><span class="row"><span>Hindernis in</span><output id="obD"></output></span></label>
-      <input type="range" id="bD" min="10" max="200" step="5" value="70">
-      <div class="res">
-        <div>Reaktionsweg<b class="o" id="rR"></b></div>
-        <div>Bremsweg<b class="v" id="rB"></b></div>
-        <div>Anhalteweg<b id="rTot"></b></div>
-        <div>Bremszeit<b id="rTB"></b></div>
-      </div>
-      <div class="verdict" id="rVer"></div>
-      <p style="font-size:15px;color:var(--mute);margin:10px 0 0" id="rFaust"></p>
-    </div>
-    <div class="plots">
-      <div class="card" style="padding:10px"><div class="ptitle"><span>Strasse von oben</span><span><span class="o">■ Reaktion</span> · <span class="v">■ Bremsen</span></span></div><div class="fig" style="height:110px;min-height:110px"><canvas id="cRoad"></canvas></div>
-      <div class="play"><button class="btn pri" id="bPlay2">▶ Abspielen</button><output id="oT2" style="white-space:nowrap"></output></div></div>
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="v">v-t-Diagramm</span><span>Fläche = Anhalteweg</span></div><div class="fig" style="height:220px"><canvas id="cBVT"></canvas></div></div>
-    </div>
-  </div>
-  <p class="note" style="margin-top:14px">Merke: doppelte Geschwindigkeit → vierfacher Bremsweg (v₀ steht im Quadrat!)</p>
-</div></section>
-
-<style>
-.wgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,150px) minmax(0,1fr);gap:18px;align-items:start}
-.signs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.sg{flex:1;min-width:80px;text-align:center;border-radius:10px;padding:8px;background:var(--grid);font-weight:700}
-.sg b{display:block;font-size:26px}
-@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr) minmax(0,120px)}.wgrid .plots{grid-column:1/-1}}
-@media(max-width:520px){.wgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="wurf"><div class="wrap">
-  <h2>Freier Fall und senkrechter Wurf</h2>
-  <p class="lead">Wir legen die s-Achse <b>nach oben</b>, Boden bei s = 0. Dann ist die Beschleunigung während des ganzen Flugs <span class="a">a = −g</span> – beim Steigen, ganz oben und beim Fallen. Nur das Vorzeichen von <span class="v">v</span> wechselt. Mit v₀ = 0 ist es ein freier Fall.</p>
-  <div class="wgrid">
-    <div class="card ctrl">
-      <label for="wH"><span class="row"><span>Starthöhe s₀</span><output id="owH"></output></span></label>
-      <input type="range" id="wH" min="0" max="50" step="0.5" value="0">
-      <label for="wV"><span class="row"><span>Abwurf v₀ (nach oben +)</span><output id="owV"></output></span></label>
-      <input type="range" id="wV" min="-10" max="25" step="0.5" value="14">
-      <label for="wG">Ort</label>
-      <select id="wG"><option value="9.81">Erde · g = 9.81 m/s²</option><option value="1.63">Mond · g = 1.63 m/s²</option></select>
-      <div class="presets">
-        <button class="btn" data-w="0,14,9.81">Aufg. 40 (10 m hoch)</button>
-        <button class="btn" data-w="38.5,0,9.81">Brunnen 2.8 s</button>
-        <button class="btn" data-w="1.2,0,9.81">Murmel 1.2 m</button>
-        <button class="btn" data-w="1.6,0,1.63">Hammer Mond</button>
-      </div>
-      <div class="signs"><div class="sg">Vorzeichen v<b id="sgV"></b></div><div class="sg">Vorzeichen a<b class="a">−</b></div></div>
-      <div class="res">
-        <div>max. Höhe<b id="wHm"></b></div>
-        <div>bei t =<b id="wTm"></b></div>
-        <div>Aufprall nach<b id="wTe"></b></div>
-        <div>Aufprall-v<b class="v" id="wVe"></b></div>
-      </div>
-    </div>
-    <div class="card" style="padding:8px"><div class="ptitle"><span>Turm</span></div><div class="fig" style="height:420px"><canvas id="cTower"></canvas></div></div>
-    <div class="plots">
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="s">s-t: Parabel nach unten</span><span>Scheitel = höchster Punkt</span></div><div class="fig plot"><canvas id="cWST"></canvas></div></div>
-      <div class="card" style="padding:10px"><div class="ptitle"><span class="v">v-t: Gerade mit Steigung −g</span><span>Nulldurchgang = oben</span></div><div class="fig plot"><canvas id="cWVT"></canvas></div></div>
-      <div class="play"><button class="btn pri" id="bPlay3">▶ Werfen</button><input type="range" id="wT" min="0" max="1" step="0.001" value="0" aria-label="Zeit"><output id="oT3" style="white-space:nowrap"></output></div>
-    </div>
-  </div>
-</div></section>
-
-<style>
-.dq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opt{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:6px;cursor:pointer;min-height:44px}
-.opt:hover{border-color:var(--mute)}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
-.opt .fig{min-height:110px;height:110px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
-.seg button{border:0;background:var(--paper);min-height:40px;padding:4px 12px;cursor:pointer;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.score{font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:760px){.dq{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="diagramme"><div class="wrap">
-  <h2>Diagramm-Quiz: Welches Diagramm passt?</h2>
-  <p class="lead">Ein Diagramm ist gegeben – wähle das passende Partner-Diagramm. Denk daran: <b>s-t-Steigung → v</b> und <b>v-t-Fläche/Verlauf → s</b>.</p>
-  <div class="seg" role="group" aria-label="Richtung"><button id="mStV" aria-pressed="true">s-t → v-t</button><button id="mVtS" aria-pressed="false">v-t → s-t</button></div>
-  <div class="dq">
-    <div class="card">
-      <div class="ptitle"><span id="dqGiven">Gegeben: s-t-Diagramm</span><span class="score" id="dqScore">0 / 0</span></div>
-      <div class="fig" style="height:220px"><canvas id="cDQ"></canvas></div>
-      <p id="dqFb" style="min-height:3em;margin:10px 0 0"></p>
-      <button class="btn pri" id="dqNext">Nächstes Diagramm</button>
-    </div>
-    <div class="opts" id="dqOpts"></div>
-  </div>
-</div></section>
-
-<style>
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chip{min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.task{font-size:18px;margin:6px 0 14px}
-.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ans input{width:170px;min-height:44px;font-size:17px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper)}
-.ans .unit{font-weight:700}
-.sol{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:none}
-.sol.show{display:block}
-.sol dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:0}
-.sol dt{font-weight:700;color:var(--acc)}
-.sol dd{margin:0}
-.result{display:inline-block;border-bottom:4px double var(--ink);font-weight:700}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 10px}
-</style>
-<section class="band" id="trainer"><div class="wrap">
-  <h2>Rechentrainer: unendlich viele kurze Aufgaben</h2>
-  <p class="lead">Jede Aufgabe hat neue Zahlen. Rechne mit dem Taschenrechner, gib das Resultat ein (Toleranz ±2 %, Vorzeichen zählt!) und vergleiche dann mit der Lösung im Format <b>geg. – ges. – Lösung</b>.</p>
-  <div class="chips" id="tChips"></div>
-  <div class="card">
-    <div class="ptitle"><span><span class="tag" id="tTag"></span></span><span class="score" id="tScore">0 richtig von 0</span></div>
-    <p class="task" id="tText"></p>
-    <form class="ans" id="tForm"><label for="tIn" style="font-weight:600" id="tAsk"></label><input id="tIn" inputmode="decimal" autocomplete="off" placeholder="Resultat"><span class="unit" id="tUnit"></span><button class="btn pri" type="submit">Prüfen</button><button class="btn" type="button" id="tShow">Lösung</button><button class="btn" type="button" id="tNew">Neue Aufgabe</button></form>
-    <p id="tFb" style="font-weight:700;margin:10px 0 0;min-height:1.5em"></p>
-    <div class="sol" id="tSol"></div>
-  </div>
-</div></section>
-
-<style>
-.tq .q{font-size:18px;font-weight:600;margin:4px 0 12px}
-.tq .choices{display:grid;gap:8px}
-.tq .choices button{text-align:left;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 12px;cursor:pointer}
-.tq .choices button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper))}
-.tq .choices button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--paper))}
-.prog{height:8px;background:var(--grid);border-radius:99px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--acc);width:0}
-</style>
-<section class="band" id="theorie"><div class="wrap">
-  <h2>Theorie-Quiz</h2>
-  <p class="lead">Fragen im Stil der Theoriefragen 25–31 und der Aufgaben 1, 5, 12, 13. Nach jeder Antwort kommt die kurze Begründung.</p>
-  <div class="card tq">
-    <div class="ptitle"><span id="qNum"></span><span class="score" id="qScore"></span></div>
-    <div class="prog"><i id="qProg"></i></div>
-    <p class="q" id="qText"></p>
-    <div class="choices" id="qCh"></div>
-    <p id="qWhy" style="margin:12px 0 0;min-height:1.5em"></p>
-    <button class="btn pri" id="qNext" style="margin-top:8px">Weiter</button>
-  </div>
-</div></section>
-
-<style>
-details.bk{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-details.bk>summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px;list-style-position:outside}
-details.bk>div{padding:0 16px 14px}
-details.bk .sv{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-details.bk .sv.show{display:block}
-details.bk .sv dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:0}
-details.bk .sv dt{font-weight:700;color:var(--acc)}details.bk .sv dd{margin:0}
-.bkgrp{font-family:Archivo,sans-serif;font-weight:700;margin:18px 0 8px;color:var(--mute)}
-</style>
-<section class="band" id="buch"><div class="wrap">
-  <h2>Compendio-Aufgaben mit Lösungsweg</h2>
-  <p class="lead">Die Aufgaben aus deinen Hausaufgaben und den Repetitionsseiten 41–44. Erst selbst lösen, dann aufklappen. Alle Lösungen mit g = 9.81 m/s².</p>
-  <div id="bkList"></div>
-</div></section>
-
-<style>
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.tips ol,.tips ul{margin:6px 0 0;padding-left:1.2em}
-.tips li{margin:4px 0}
-footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
-</style>
-<section class="band" id="tipps"><div class="wrap">
-  <h2>Prüfungstipps</h2>
-  <div class="tips">
-    <div class="card"><h3>Darstellung jeder Rechenaufgabe</h3><ol>
-      <li><b>Skizze</b> mit Koordinatenachse und Pfeil für „+“.</li>
-      <li><b>geg.:</b> alle Grössen sofort in SI (m, s, m/s, m/s²), mit Vorzeichen.</li>
-      <li><b>ges.:</b> die gesuchte Grösse.</li>
-      <li><b>Lösung:</b> Formel allgemein hinschreiben, nach der gesuchten Grösse umstellen, erst dann Zahlen <em>mit Einheiten</em> einsetzen.</li>
-      <li><b>Resultat</b> doppelt unterstreichen, sinnvoll runden (so viele Stellen wie die Angaben).</li>
-    </ol></div>
-    <div class="card"><h3>Typische Fallen</h3><ul>
-      <li>km/h nicht in m/s umgerechnet (÷ 3.6).</li>
-      <li>Minuten statt Sekunden eingesetzt.</li>
-      <li>Vorzeichen von a beim Bremsen oder Wurf vergessen.</li>
-      <li>Durchschnittsgeschwindigkeit als Mittelwert der Geschwindigkeiten gerechnet (Aufgabe 11: nicht 240 m/s!).</li>
-      <li>Ort s und zurückgelegter Weg verwechselt (Aufgabe 40 F/G).</li>
-      <li>Reaktionsweg beim Anhalteweg vergessen.</li>
-    </ul></div>
-    <div class="card"><h3>Für deine handgeschriebene Zusammenfassung</h3><ul>
-      <li>Steigung und Fläche: s-t, v-t, a-t mit je einer Skizze.</li>
-      <li>Die Tabelle „Welche Gleichung nehme ich?“ in eigenen Worten.</li>
-      <li>Vorzeichenregeln für v und a.</li>
-      <li>Herleitung über die Fläche: Rechteck v₀·t + Dreieck ½·a·t².</li>
-      <li>Keine gelösten Aufgaben hineinschreiben – das ist nicht erlaubt.</li>
-    </ul></div>
-  </div>
-</div></section>
-<footer><div class="wrap">Lernseite zu Compendio Physik, Teil B Kinematik. Zahlen in den Simulatoren und im Rechentrainer sind Übungswerte.</div></footer>
-
-<span id="probe" style="position:absolute;visibility:hidden"></span>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const G=9.81;
-const math=el=>{try{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
-math(document.body);
+/* ---------- fest eingebaute Fächer ---------- */
+const BUILT=[
+{id:"it",name:"Italienisch",emoji:"🇮🇹",color:"#0f7a4a",pages:[{t:"Per questo mi chiamo Giovanni",s:"Mündliche Prüfung · Buch, Mafia, Vokabeln, Claude-Assistent",u:"italiano.html",d:"IT"}]},
+{id:"de",name:"Deutsch",emoji:"📜",color:"#2340a8",pages:[{t:"Sprachgeschichte",s:"Lernplan, Lautverschiebungen, Karteikarten, Probeprüfung",u:"deutsch.html",d:"2026-12-09"},{t:"Im Westen nichts Neues",s:"Lesetagebuch, Lernplan, Figuren und Fragen pro Kapitel",u:"imwesten.html",d:"2027-01-08"}]},
+{id:"wi",name:"Wirtschaft",emoji:"📈",color:"#1d6b45",pages:[{t:"Marktversagen (alle 5 Themen)",s:"Monopol, Allmende, externe Effekte, öffentliche Güter, Information",u:"wirtschaft.html",d:"2027-01-14"}]},
+{id:"bi",name:"Biologie",emoji:"🧬",color:"#7a4fa0",pages:[]},
+{id:"ph",name:"Physik",emoji:"⚛️",color:"#c0582b",pages:[]}];
+const EMO=["📘","🧬","⚛️","🧪","🌍","📈","📜","🇮🇹","🇫🇷","🇬🇧","➗","🎨","🎵","⚽","🏛️","💻"];
+const COLS=["#0e3a5b","#2340a8","#1d6b45","#0f7a4a","#7a4fa0","#a3302a","#c0582b","#b07d00","#2b7a8a","#5b5b6b"];
+const KEY="lernapp-v1";
+let U={subjects:[],pages:{},hidden:[],order:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)U=Object.assign(U,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const days=d=>Math.round((d-today)/864e5);
+const fmt=d=>d.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"});
+const safeUrl=u=>{u=String(u||"").trim();if(/^https:\/\//i.test(u))return u;if(/^[\w\-./]+\.html?(#[\w-]*)?$/i.test(u)&&!u.startsWith("/")&&!u.includes(".."))return u;return null};
 
-/* Countdown */
-{const now=new Date();const ex=new Date(2026,11,18);const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((ex-today)/864e5);$('countdown').textContent=d>1?`noch ${d} Tage`:d===1?'morgen!':d===0?'heute – viel Erfolg!':'Prüfung vorbei';}
+/* Italienisch: Datum aus der Wahl in der Italienisch-Seite */
+const itDate=()=>{let v=null;try{v=localStorage.getItem("pqmcg-ex")}catch(e){}return v==="mar"?"2026-12-15":v==="gio"?"2026-12-17":null};
 
-/* number formatting */
-const sig=(x,n=3)=>{if(!isFinite(x))return '–';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const d=Math.max(0,n-1-e);if(Math.abs(x)>=1e6||Math.abs(x)<1e-3){const m=(x/10**e).toFixed(n-1);return `${m}·10^${e}`}return (+x.toFixed(Math.min(d,6))).toString()};
-const f1=x=>(Math.round(x*10)/10).toFixed(1);
-const f2=x=>(Math.round(x*100)/100).toFixed(2);
-
-/* colours from CSS vars (light-dark resolved) */
-const probe=$('probe');
-const col=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
-const C=()=>({s:col('s'),v:col('v'),a:col('a'),o:col('o'),ink:col('ink'),mute:col('mute'),line:col('line'),grid:col('grid'),paper:col('paper'),acc:col('acc'),bad:col('bad')});
-const alpha=(c,a)=>c.startsWith('rgba')?c:c.replace('rgb(','rgba(').replace(')',`,${a})`);
-
-/* canvas helpers */
-const cv=c=>{const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;const W=Math.max(10,r.width),H=Math.max(10,r.height);const w=Math.round(W*d),h=Math.round(H*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);return{x,W,H}};
-const nice=span=>{const raw=span/5;const p=10**Math.floor(Math.log10(raw||1));const m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p};
-function frame(x,W,H,o,k){
-  const small=o.small;const L=small?8:44,R=small?8:12,T=small?8:10,B=small?8:24;
-  const X=t=>L+(t-o.x0)/(o.x1-o.x0)*(W-L-R);const Y=v=>T+(o.y1-v)/(o.y1-o.y0)*(H-T-B);
-  x.lineWidth=1;x.font='12px "Source Sans 3",sans-serif';
-  if(!small){
-    const sx=nice(o.x1-o.x0),sy=nice(o.y1-o.y0);
-    x.strokeStyle=k.grid;x.fillStyle=k.mute;
-    x.textAlign='center';x.textBaseline='top';
-    for(let t=Math.ceil(o.x0/sx)*sx;t<=o.x1+1e-9;t+=sx){x.beginPath();x.moveTo(X(t),T);x.lineTo(X(t),H-B);x.stroke();if(W>300||Math.round(t/sx)%2===0)x.fillText(sig(t,3),X(t),H-B+5)}
-    x.textAlign='right';x.textBaseline='middle';
-    for(let v=Math.ceil(o.y0/sy)*sy;v<=o.y1+1e-9;v+=sy){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.fillText(sig(v,3),L-5,Y(v))}
-  }
-  x.strokeStyle=k.ink;x.lineWidth=1.3;
-  const y0=Math.min(Math.max(0,o.y0),o.y1);
-  x.beginPath();x.moveTo(L,Y(y0));x.lineTo(W-R,Y(y0));x.stroke();
-  x.beginPath();x.moveTo(X(o.x0),T);x.lineTo(X(o.x0),H-B);x.stroke();
-  if(!small){x.fillStyle=k.ink;x.font='600 12px "Source Sans 3",sans-serif';x.textAlign='right';x.textBaseline='bottom';x.fillText(o.xl,W-R,Y(y0)-3);x.textAlign='left';x.textBaseline='top';x.fillText(o.yl,L+4,T)}
-  return{X,Y,L,R,T,B};
+function all(){
+ const list=[...BUILT.map(b=>({...b,built:true,pages:[...b.pages.map(p=>({...p,built:true,d:p.d==="IT"?itDate()||"":p.d,note:p.d==="IT"&&!itDate()?"15. oder 17.12. – in der Seite wählen":""})),...(U.pages[b.id]||[])]})),...U.subjects.map(s=>({...s,pages:U.pages[s.id]||[]}))].filter(s=>!U.hidden.includes(s.id));
+ const ord=U.order;return list.sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return (ia<0?999:ia)-(ib<0?999:ib)});
 }
-const curve=(x,f,X,Y,a,b,c,w=2.6,n=160)=>{x.strokeStyle=c;x.lineWidth=w;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;const px=X(t),py=Y(f(t));i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
-const dot=(x,px,py,c,r=5)=>{x.fillStyle=c;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
-const range=(vals,pad=.12,incl0=true)=>{let a=Math.min(...vals),b=Math.max(...vals);if(incl0){a=Math.min(a,0);b=Math.max(b,0)}if(b-a<1e-9){a-=1;b+=1}const p=(b-a)*pad;return[a-p,b+p]};
-const watch=(els,fn)=>{const ro=new ResizeObserver(()=>fn());els.forEach(e=>ro.observe(e));return ro};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-new MutationObserver(()=>{drawSim();drawBrake();drawWurf();drawDQ()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawSim();drawBrake();drawWurf();drawDQ()});
+const light=c=>{const n=parseInt(c.slice(1),16);return `color-mix(in srgb, ${c} 70%, white)`};
 
-/* ============ SIMULATOR ============ */
-const T=10;let sim={s0:0,v0:2,a:1,t:4};let simPlay=null;
-const sF=t=>sim.s0+sim.v0*t+.5*sim.a*t*t, vF=t=>sim.v0+sim.a*t;
-function drawSim(){
-  const k=C();const {s0,v0,a,t}=sim;
-  $('oS0').textContent=`${s0} m`;$('oV0').textContent=`${v0} m/s`;$('oA').textContent=`${a} m/s²`;$('oT').textContent=`${f1(t)} s`;
-  const sv=[];for(let i=0;i<=50;i++)sv.push(sF(T*i/50));
-  const [sa,sb]=range(sv,.08,false);
-  const sNow=sF(t),vNow=vF(t);
-  $('rS').textContent=`${f2(sNow)} m`;$('rV').textContent=`${f2(vNow)} m/s`;$('rD').textContent=`${f2(sNow-s0)} m`;
-  $('rF').innerHTML=`<span class="v">v</span> = ${a}·${f1(t)} + ${v0} = <b>${f2(vNow)} m/s</b><br><span class="s">s</span> = ½·${a}·${f1(t)}² + ${v0}·${f1(t)} + ${s0} = <b>${f2(sNow)} m</b>`;
-  /* track */
-  {const {x,W,H}=cv($('cTrack'));const L=20,R=20;const lo=Math.min(sa,0),hi=Math.max(sb,0);const X=s=>L+(s-lo)/(hi-lo)*(W-L-R);const y=H-30;
-   x.strokeStyle=k.ink;x.lineWidth=1.3;x.beginPath();x.moveTo(L,y);x.lineTo(W-R+8,y);x.stroke();
-   x.beginPath();x.moveTo(W-R+8,y);x.lineTo(W-R,y-5);x.lineTo(W-R,y+5);x.fillStyle=k.ink;x.fill();
-   const st=nice(hi-lo);x.font='12px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='top';x.fillStyle=k.mute;
-   for(let s=Math.ceil(lo/st)*st;s<=hi;s+=st){x.beginPath();x.moveTo(X(s),y-4);x.lineTo(X(s),y+4);x.strokeStyle=k.ink;x.stroke();x.fillText(sig(s),X(s),y+7)}
-   x.fillStyle=k.ink;x.textAlign='right';x.fillText('s [m]',W-4,y+7);
-   /* trail */
-   x.fillStyle=alpha(k.s,.35);for(let i=0;i<=20;i++){const tt=t*i/20;x.beginPath();x.arc(X(sF(tt)),y-20,1.8,0,7);x.fill()}
-   const px=X(sNow);
-   x.fillStyle=k.s;x.beginPath();x.roundRect?x.roundRect(px-16,y-30,32,18,5):x.rect(px-16,y-30,32,18);x.fill();
-   x.fillStyle=k.ink;x.beginPath();x.arc(px-9,y-10,4,0,7);x.arc(px+9,y-10,4,0,7);x.fill();
-   dot(x,px,y,k.acc,3);
-   const arrow=(len,c,yy,lbl)=>{if(Math.abs(len)<2)return;x.strokeStyle=c;x.fillStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(px,yy);x.lineTo(px+len,yy);x.stroke();const d=Math.sign(len);x.beginPath();x.moveTo(px+len+d*6,yy);x.lineTo(px+len-d*2,yy-5);x.lineTo(px+len-d*2,yy+5);x.fill();x.font='700 13px "Source Sans 3",sans-serif';x.textAlign=d>0?'left':'right';x.textBaseline='middle';x.fillText(lbl,px+len+d*10,yy)};
-   const sc=Math.min(6,(W-L-R)/50);
-   arrow(vNow*sc*1.2,k.v,y-48,'v');arrow(a*sc*3,k.a,y-62,'a');
-  }
-  /* s-t */
-  {const c=$('cST');const {x,W,H}=cv(c);const o={x0:0,x1:T,y0:Math.min(sa,0),y1:Math.max(sb,0),xl:'t [s]',yl:'s [m]'};const {X,Y}=frame(x,W,H,o,k);
-   curve(x,sF,X,Y,0,T,alpha(k.s,.35),2);curve(x,sF,X,Y,0,t,k.s,3);
-   const h=Math.min(1.6,T/6);x.setLineDash([6,4]);x.strokeStyle=k.v;x.lineWidth=2;x.beginPath();x.moveTo(X(t-h),Y(sNow-vNow*h));x.lineTo(X(t+h),Y(sNow+vNow*h));x.stroke();x.setLineDash([]);
-   /* slope triangle */
-   x.strokeStyle=alpha(k.v,.8);x.lineWidth=1.5;x.beginPath();x.moveTo(X(t),Y(sNow));x.lineTo(X(t+1),Y(sNow));x.lineTo(X(t+1),Y(sNow+vNow));x.stroke();
-   x.fillStyle=k.v;x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='left';x.textBaseline='middle';
-   if(X(t+1)+60<W)x.fillText(`Δs/Δt = ${f2(vNow)} m/s`,X(t+1)+6,Y(sNow+vNow/2));
-   x.setLineDash([3,3]);x.strokeStyle=k.mute;x.lineWidth=1;x.beginPath();x.moveTo(X(t),Y(sNow));x.lineTo(X(t),Y(Math.max(o.y0,Math.min(0,o.y1))));x.stroke();x.setLineDash([]);
-   dot(x,X(t),Y(sNow),k.s);
-  }
-  /* v-t */
-  {const c=$('cVT');const {x,W,H}=cv(c);const vv=[vF(0),vF(T)];const [va,vb]=range(vv,.12,true);const o={x0:0,x1:T,y0:va,y1:vb,xl:'t [s]',yl:'v [m/s]'};const {X,Y}=frame(x,W,H,o,k);
-   x.fillStyle=alpha(k.o,.28);x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(0),Y(v0));x.lineTo(X(t),Y(v0));x.lineTo(X(t),Y(0));x.closePath();x.fill();
-   x.fillStyle=alpha(k.v,.28);x.beginPath();x.moveTo(X(0),Y(v0));x.lineTo(X(t),Y(vNow));x.lineTo(X(t),Y(v0));x.closePath();x.fill();
-   curve(x,vF,X,Y,0,T,alpha(k.v,.35),2);curve(x,vF,X,Y,0,t,k.v,3);
-   dot(x,X(t),Y(vNow),k.v);
-   x.font='700 12px "Source Sans 3",sans-serif';x.textBaseline='middle';x.textAlign='center';
-   if(t>1.2&&Math.abs(Y(v0)-Y(0))>16){x.fillStyle=k.o;x.fillText(`v₀·t = ${f2(v0*t)} m`,X(t/2),(Y(v0)+Y(0))/2)}
-   if(t>1.2&&Math.abs(Y(vNow)-Y(v0))>22){x.fillStyle=k.v;x.fillText(`½at² = ${f2(.5*a*t*t)} m`,X(t*.68),Y(v0+(vNow-v0)*.35))}
-  }
-  /* a-t */
-  {const c=$('cAT');const {x,W,H}=cv(c);const o={x0:0,x1:T,y0:-5.5,y1:5.5,xl:'t [s]',yl:'a [m/s²]'};const {X,Y}=frame(x,W,H,o,k);
-   x.fillStyle=alpha(k.a,.22);x.fillRect(X(0),Math.min(Y(a),Y(0)),X(t)-X(0),Math.abs(Y(a)-Y(0)));
-   curve(x,()=>a,X,Y,0,T,k.a,3,2);
-   x.fillStyle=k.a;x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='middle';
-   if(t>1.5&&Math.abs(a)>=2)x.fillText(`Δv = a·t = ${f2(a*t)} m/s`,X(t/2),(Y(a)+Y(0))/2);
-  }
+
+/* ---------- Zeitstrahl ---------- */
+let lastEx=[];
+const MON=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+function drawTL(){
+ const box=$("#tl"),ex=lastEx;
+ if(!ex.length){box.innerHTML='<div class="tlempty">Noch keine Prüfung eingetragen. Füge bei einer Lernseite ein Datum hinzu.</div>';$("#tlRange").textContent="";return}
+ const end0=ex[ex.length-1].d,end=new Date(Math.max(end0.getTime()+5*864e5,today.getTime()+21*864e5));
+ $("#tlRange").textContent=`heute bis ${end0.toLocaleDateString("de-CH",{day:"numeric",month:"long"})} · ${ex.length} Prüfung${ex.length>1?"en":""}`;
+ const W=box.clientWidth;
+ if(W<640){box.innerHTML=`<ol class="vtl"><li class="nw" style="--c:var(--lemon)"><b>Heute</b> <small>${fmt(today)}</small></li>${ex.map(e=>{const k=days(e.d);return `<li class="${k<=3?"soon":""}" style="--c:${e.s.color};--c2:light-dark(${e.s.color},${light(e.s.color)})"><a href="${esc(safeUrl(e.p.u)||"#")}"><span><b>${esc(e.s.emoji)} ${esc(e.s.name)}</b><br><small>${esc(e.p.t)} · ${fmt(e.d)}</small></span><span class="k">${k===0?"heute":k===1?"morgen":k+" T."}</span></a></li>`}).join("")}</ol>`;return}
+ const P=60,span=end-today,x=d=>P+(d-today)/span*(W-2*P);
+ const rows={};const place=[];
+ ex.forEach((e,i)=>{const X=x(e.d),k=days(e.d);const t1=`${e.s.emoji} ${e.s.name}`,t2=`${fmt(e.d)} · ${k===0?"heute":k===1?"morgen":"in "+k+" Tagen"}`,t3=e.p.t.length>28?e.p.t.slice(0,27)+"…":e.p.t;
+  const w=Math.max(t1.length*8.5,t2.length*7,t3.length*7)+10,lx=Math.min(Math.max(X-w/2,4),W-w-4),s0=i%2;
+  for(const [side,lv] of [[s0,0],[1-s0,0],[s0,1],[1-s0,1],[s0,2],[1-s0,2],[s0,3]]){const key=side+"_"+lv,r=rows[key]||(rows[key]=[]);if(!r.some(q=>lx<q[1]+12&&lx+w>q[0]-12)){r.push([lx,lx+w]);place.push({e,X,lx,side,lv,t1,t2,t3});break}}
+ });
+ const up=Math.max(0,...place.filter(q=>!q.side).map(q=>q.lv+1)),dn=Math.max(0,...place.filter(q=>q.side).map(q=>q.lv+1));
+ const Y=16+up*58+30,H=Y+46+dn*58;
+ let g=`<line class="ax" x1="${P-20}" y1="${Y}" x2="${W-P+20}" y2="${Y}"/>`;
+ for(let d=new Date(today);d<=end;d.setDate(d.getDate()+1)){const X=x(d);if(d.getDate()===1)g+=`<line class="tk" x1="${X}" y1="${Y-12}" x2="${X}" y2="${Y+12}"/><text class="mo" x="${X+4}" y="${Y+28}">${MON[d.getMonth()]} ${d.getFullYear()!==today.getFullYear()?d.getFullYear():""}</text>`;else if(d.getDay()===1)g+=`<line class="tk" x1="${X}" y1="${Y-4}" x2="${X}" y2="${Y+4}" opacity=".5"/>`}
+ g+=`<circle class="now" cx="${x(today)}" cy="${Y}" r="10"/><text class="nowt" x="${x(today)}" y="${Y+30}" text-anchor="middle">Heute</text>`;
+ for(const q of place){const c=q.e.s.color,c2=`light-dark(${c},${light(c)})`;const ty=q.side?Y+40+q.lv*58:Y-30-(q.lv+1)*58,ce=q.side?ty+2:ty+54;
+  g+=`<a href="${esc(safeUrl(q.e.p.u)||"#")}"><line x1="${q.X}" y1="${Y}" x2="${q.X}" y2="${ce}" stroke="${c}" stroke-width="2.5" opacity=".7"/><circle cx="${q.X}" cy="${Y}" r="9" fill="${c}" stroke="var(--card)" stroke-width="3"/><rect x="${q.lx-6}" y="${ty}" width="${Math.max(q.t1.length*8.5,q.t2.length*7,q.t3.length*7)+16}" height="54" rx="8" fill="var(--card)" stroke="${c}" stroke-opacity=".35"/><text class="lb" x="${q.lx}" y="${ty+16}" style="fill:${c2}">${esc(q.t1)}</text><text class="lb2" x="${q.lx}" y="${ty+32}">${esc(q.t3)}</text><text class="lb2" x="${q.lx}" y="${ty+48}" style="font-weight:700">${esc(q.t2)}</text></a>`}
+ box.innerHTML=`<div class="tlfig" style="height:${H}px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Zeitstrahl mit ${ex.length} Prüfungen">${g}</svg></div>`;
 }
-['iS0','iV0','iA'].forEach(id=>$(id).addEventListener('input',()=>{sim.s0=+$('iS0').value;sim.v0=+$('iV0').value;sim.a=+$('iA').value;drawSim()}));
-$('iT').addEventListener('input',()=>{sim.t=+$('iT').value;drawSim()});
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const [s0,v0,a]=b.dataset.p.split(',').map(Number);$('iS0').value=s0;$('iV0').value=v0;$('iA').value=a;Object.assign(sim,{s0,v0,a});drawSim()}));
-$('bPlay').addEventListener('click',()=>{
-  if(simPlay){cancelAnimationFrame(simPlay);simPlay=null;$('bPlay').textContent='▶ Abspielen';return}
-  if(sim.t>=T-.01)sim.t=0;$('bPlay').textContent='❚❚ Pause';let last=performance.now();
-  const step=n=>{sim.t=Math.min(T,sim.t+(n-last)/1000*(reduced?T:1.6));last=n;$('iT').value=sim.t;drawSim();if(sim.t<T)simPlay=requestAnimationFrame(step);else{simPlay=null;$('bPlay').textContent='▶ Abspielen'}};
-  simPlay=requestAnimationFrame(step);
+const tlRO=new ResizeObserver(()=>drawTL());tlRO.observe($("#tl"));
+
+function render(){
+ const S=all();
+ $("#today").textContent="Heute ist "+today.toLocaleDateString("de-CH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const ex=[];for(const s of S)for(const p of s.pages){const d=parse(p.d);if(d&&days(d)>=0)ex.push({s,p,d})}
+ ex.sort((a,b)=>a.d-b.d);
+ const n=ex[0];
+ $("#next").innerHTML=n?`<span>Nächste Prüfung</span><b>${days(n.d)===0?"Heute!":days(n.d)===1?"Morgen":"in "+days(n.d)+" Tagen"}</b><span>${esc(n.s.emoji)} ${esc(n.s.name)} · ${esc(n.p.t)} · ${fmt(n.d)}</span>`:`<span>Keine Prüfung eingetragen</span><b>🎉</b><span>Trag ein Datum bei einer Lernseite ein.</span>`;
+ lastEx=ex;drawTL();
+ $("#subj").innerHTML=S.map(s=>`<article class="sc" style="--c:${s.color};--c2:light-dark(${s.color},${light(s.color)})" data-id="${s.id}">
+<div class="top"><span class="em" aria-hidden="true">${esc(s.emoji)}</span><div><h2>${esc(s.name)}</h2><small>${s.pages.length?s.pages.length+" Lernseite"+(s.pages.length>1?"n":""):"noch leer"}</small></div><button class="menu" data-menu="${s.id}" aria-label="Optionen für ${esc(s.name)}">⋯</button></div>
+<ul>${s.pages.length?s.pages.map((p,i)=>{const u=safeUrl(p.u),d=parse(p.d),ext=u&&/^https:/.test(u);return `<li><a href="${esc(u||"#")}" ${ext?'target="_blank" rel="noopener"':""}><span><b>${p.built?"★ ":""}${esc(p.t)}</b>${p.s?`<small>${esc(p.s)}</small>`:""}${d?`<span class="dt ${days(d)<0?"past":days(d)<=3?"soon":""}">📅 ${fmt(d)} · ${days(d)<0?"vorbei":days(d)===0?"heute":days(d)===1?"morgen":"noch "+days(d)+" Tage"}</span>`:p.note?`<span class="dt">📅 ${esc(p.note)}</span>`:""}</span><span class="go" aria-hidden="true">${ext?"↗":"→"}</span></a>${p.built?"":`<button class="rm" data-rm="${s.id}|${p.id}" aria-label="Lernseite ${esc(p.t)} entfernen">✕</button>`}</li>`}).join(""):`<li class="empty">Noch keine Lernseite. Kommt bald – oder füge einen Link hinzu.</li>`}</ul>
+<button class="add" data-add="${s.id}">+ Lernseite / Link hinzufügen</button></article>`).join("")+`<button class="newsc" id="newS"><div><span>+</span>Neuen Bereich erstellen</div></button>`+(U.hidden.length?`<button class="btn" id="unhide" style="align-self:start">Ausgeblendete Fächer zeigen (${U.hidden.length})</button>`:"");
+}
+
+/* ---------- Dialoge ---------- */
+let editId=null,emo=EMO[0],col=COLS[0],addTo=null,menuId=null;
+function pickers(){
+ $("#sE").innerHTML=EMO.map(e=>`<button type="button" aria-pressed="${e===emo}" data-e="${e}">${e}</button>`).join("");
+ $("#sC").innerHTML=COLS.map(c=>`<button type="button" aria-pressed="${c===col}" data-c="${c}" style="--c:${c}" aria-label="Farbe ${c}"></button>`).join("");
+}
+$("#sE").onclick=e=>{const b=e.target.closest("button");if(b){emo=b.dataset.e;pickers()}};
+$("#sC").onclick=e=>{const b=e.target.closest("button");if(b){col=b.dataset.c;pickers()}};
+function openS(id){editId=id;const s=id?all().find(x=>x.id===id):null;$("#dST").textContent=s?"Bereich bearbeiten":"Neuer Bereich";$("#sN").value=s?s.name:"";emo=s?s.emoji:EMO[0];col=s?s.color:COLS[(U.subjects.length+5)%COLS.length];pickers();$("#dS").showModal();$("#sN").focus()}
+$("#sX").onclick=()=>$("#dS").close();
+$("#fS").addEventListener("submit",e=>{e.preventDefault();const name=$("#sN").value.trim();if(!name)return;
+ if(editId){const b=BUILT.find(x=>x.id===editId);if(b){U.over=U.over||{};U.over[editId]={name,emoji:emo,color:col}}else{const s=U.subjects.find(x=>x.id===editId);Object.assign(s,{name,emoji:emo,color:col})}}
+ else U.subjects.push({id:uid(),name,emoji:emo,color:col});
+ save();applyOver();render();$("#dS").close()});
+function applyOver(){if(!U.over)return;for(const b of BUILT){const o=U.over[b.id];if(o)Object.assign(b,o)}}
+$("#pX").onclick=()=>$("#dP").close();
+$("#fP").addEventListener("submit",e=>{e.preventDefault();let u=$("#pU").value.trim();if(!/^https?:\/\//i.test(u)&&!/\.html?$/i.test(u)&&/\./.test(u))u="https://"+u;if(/^http:\/\//i.test(u))u=u.replace(/^http:/i,"https:");
+ if(!safeUrl(u)){$("#pU").setCustomValidity("Bitte einen https-Link oder einen Dateinamen wie bio.html eingeben.");$("#pU").reportValidity();return}
+ (U.pages[addTo]=U.pages[addTo]||[]).push({id:uid(),t:$("#pT").value.trim(),u,d:$("#pD").value||""});save();render();$("#dP").close()});
+$("#pU").addEventListener("input",()=>$("#pU").setCustomValidity(""));
+$("#subj").addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]"),r=e.target.closest("[data-rm]"),m=e.target.closest("[data-menu]");
+ if(e.target.closest("#newS"))return openS(null);
+ if(e.target.closest("#unhide")){U.hidden=[];save();return render()}
+ if(a){addTo=a.dataset.add;$("#fP").reset();$("#dP").showModal();$("#pT").focus()}
+ if(r){const[s,p]=r.dataset.rm.split("|");U.pages[s]=(U.pages[s]||[]).filter(x=>x.id!==p);save();render()}
+ if(m){menuId=m.dataset.menu;const s=all().find(x=>x.id===menuId);$("#dMT").textContent=s.emoji+" "+s.name;$("#mDel").textContent=s.built?"🙈 Bereich ausblenden":"🗑️ Bereich löschen";$("#dM").showModal()}
 });
-watch([$('cTrack'),$('cST'),$('cVT'),$('cAT')],drawSim);
-
-/* ============ ANHALTEWEG ============ */
-let br={t:null};let brPlay=null;
-function brVals(){const vk=+$('bV').value,tR=+$('bR').value,a=+$('bA').value,d=+$('bD').value;const v0=vk/3.6;const sR=v0*tR,sB=-v0*v0/(2*a),tB=-v0/a;return{vk,tR,a,d,v0,sR,sB,tB,tot:sR+sB}}
-function brPos(B,t){if(t<=B.tR)return{s:B.v0*t,v:B.v0};const tt=Math.min(t-B.tR,B.tB);return{s:B.sR+B.v0*tt+.5*B.a*tt*tt,v:B.v0+B.a*tt}}
-function drawBrake(){
-  const k=C();const B=brVals();
-  $('obV').textContent=`${B.vk} km/h = ${f1(B.v0)} m/s`;$('obR').textContent=`${f1(B.tR)} s`;$('obD').textContent=`${B.d} m`;
-  $('rR').textContent=`${f1(B.sR)} m`;$('rB').textContent=`${f1(B.sB)} m`;$('rTot').textContent=`${f1(B.tot)} m`;$('rTB').textContent=`${f2(B.tB)} s`;
-  const ok=B.tot<=B.d;const ver=$('rVer');ver.className='verdict '+(ok?'ok':'no');
-  if(ok)ver.textContent=`Reicht: Stillstand ${f1(B.d-B.tot)} m vor dem Hindernis.`;
-  else{const rest=B.d-B.sR;const vi=rest<=0?B.v0:Math.sqrt(Math.max(0,B.v0*B.v0+2*B.a*rest));ver.textContent=`Reicht nicht! Aufprall mit ${f1(vi)} m/s = ${Math.round(vi*3.6)} km/h.`}
-  const fr=(B.vk/10)*3+(B.vk/10)**2;$('rFaust').textContent=`Fahrschul-Faustregel (Aufgabe 24): (v/10)·3 + (v/10)² = ${f1(fr)} m.`;
-  const tEnd=B.tR+B.tB;const t=br.t==null?tEnd:br.t;const P=brPos(B,t);
-  $('oT2').textContent=`t = ${f2(t)} s · v = ${Math.round(P.v*3.6)} km/h`;
-  {const {x,W,H}=cv($('cRoad'));const L=16,R=24;const max=Math.max(B.d,B.tot)*1.08;const X=s=>L+s/max*(W-L-R);const y=H/2;
-   x.fillStyle=k.grid;x.fillRect(L,y-26,W-L-R,52);
-   x.fillStyle=alpha(k.o,.45);x.fillRect(X(0),y-26,X(B.sR)-X(0),52);
-   x.fillStyle=alpha(k.v,.4);x.fillRect(X(B.sR),y-26,X(B.tot)-X(B.sR),52);
-   x.setLineDash([10,8]);x.strokeStyle=k.paper;x.lineWidth=2;x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke();x.setLineDash([]);
-   x.fillStyle=k.bad;x.fillRect(X(B.d)-3,y-34,6,68);x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillText(`Hindernis ${B.d} m`,Math.min(W-50,X(B.d)),y-36);
-   const px=X(Math.min(P.s,ok?P.s:B.d));x.fillStyle=k.s;x.beginPath();x.roundRect?x.roundRect(px-24,y-10,24,20,4):x.rect(px-24,y-10,24,20);x.fill();
-   x.fillStyle=k.ink;x.textBaseline='top';x.textAlign='center';x.font='12px "Source Sans 3",sans-serif';
-   x.fillText(`${f1(B.sR)} m`,(X(0)+X(B.sR))/2,y+30);if(X(B.tot)-X(B.sR)>40)x.fillText(`${f1(B.sB)} m`,(X(B.sR)+X(B.tot))/2,y+30);
-  }
-  {const {x,W,H}=cv($('cBVT'));const o={x0:0,x1:tEnd*1.12,y0:0,y1:B.v0*1.18,xl:'t [s]',yl:'v [m/s]'};const {X,Y}=frame(x,W,H,o,k);
-   x.fillStyle=alpha(k.o,.3);x.fillRect(X(0),Y(B.v0),X(B.tR)-X(0),Y(0)-Y(B.v0));
-   x.fillStyle=alpha(k.v,.3);x.beginPath();x.moveTo(X(B.tR),Y(0));x.lineTo(X(B.tR),Y(B.v0));x.lineTo(X(tEnd),Y(0));x.closePath();x.fill();
-   curve(x,tt=>brPos(B,tt).v,X,Y,0,tEnd,k.v,3,200);
-   x.fillStyle=k.ink;x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='middle';
-   x.fillText(`v₀·t_R = ${f1(B.sR)} m`,X(B.tR/2),Y(B.v0/2));x.fillText(`½·v₀·t_B = ${f1(B.sB)} m`,X(B.tR+B.tB/3),Y(B.v0/3));
-   x.textAlign='left';x.fillStyle=k.a;x.fillText(`Steigung a = ${B.a} m/s²`,X(B.tR+B.tB*.5)+6,Y(B.v0*.55));
-   dot(x,X(t),Y(P.v),k.s);
-  }
-}
-['bV','bR','bA','bD'].forEach(id=>$(id).addEventListener('input',()=>{br.t=null;drawBrake()}));
-$('bPlay2').addEventListener('click',()=>{if(brPlay){cancelAnimationFrame(brPlay);brPlay=null;$('bPlay2').textContent='▶ Abspielen';return}const B=brVals();const tEnd=B.tR+B.tB;br.t=0;$('bPlay2').textContent='❚❚ Pause';let last=performance.now();const step=n=>{br.t=Math.min(tEnd,br.t+(n-last)/1000*(reduced?tEnd:1));last=n;drawBrake();if(br.t<tEnd)brPlay=requestAnimationFrame(step);else{brPlay=null;$('bPlay2').textContent='▶ Abspielen'}};brPlay=requestAnimationFrame(step)});
-watch([$('cRoad'),$('cBVT')],drawBrake);
-
-/* ============ WURF ============ */
-let wu={h:0,v:14,g:9.81,f:1};let wPlay=null;
-function wVals(){const {h,v,g}=wu;let tE=(v+Math.sqrt(v*v+2*g*h))/g;if(!(tE>0))tE=0.0001;const tTop=Math.max(0,v/g);const hMax=v>0?h+v*v/(2*g):h;return{h,v,g,tE,tTop,hMax,vE:-Math.sqrt(v*v+2*g*h)}}
-function drawWurf(){
-  const k=C();const W0=wVals();const t=W0.tE*wu.f;const s=W0.h+W0.v*t-.5*W0.g*t*t,vn=W0.v-W0.g*t;
-  $('owH').textContent=`${wu.h} m`;$('owV').textContent=`${wu.v} m/s`;
-  $('wHm').textContent=`${f2(W0.hMax)} m`;$('wTm').textContent=W0.v>0?`${f2(W0.tTop)} s`:'– (kein Steigen)';$('wTe').textContent=`${f2(W0.tE)} s`;$('wVe').textContent=`${f2(W0.vE)} m/s`;
-  $('sgV').textContent=Math.abs(vn)<0.05?'0':vn>0?'+':'−';$('sgV').style.color=vn>0.05?'var(--v)':vn<-0.05?'var(--bad)':'var(--ink)';
-  $('oT3').textContent=`t = ${f2(t)} s`;
-  const top=Math.max(W0.hMax,1)*1.12;
-  {const {x,W,H}=cv($('cTower'));const T0=14,B0=26;const Y=v=>T0+(top-v)/top*(H-T0-B0);
-   x.fillStyle=alpha(k.o,.18);x.fillRect(0,Y(0),W,H-Y(0));x.strokeStyle=k.ink;x.lineWidth=2;x.beginPath();x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
-   if(W0.h>0){x.fillStyle=k.grid;x.fillRect(6,Y(W0.h),W*.32,Y(0)-Y(W0.h));x.strokeStyle=k.line;x.strokeRect(6,Y(W0.h),W*.32,Y(0)-Y(W0.h))}
-   const ax=W-28;x.strokeStyle=k.ink;x.lineWidth=1.3;x.beginPath();x.moveTo(ax,Y(0));x.lineTo(ax,T0-6);x.stroke();x.beginPath();x.moveTo(ax,T0-8);x.lineTo(ax-5,T0);x.lineTo(ax+5,T0);x.fillStyle=k.ink;x.fill();
-   x.font='12px "Source Sans 3",sans-serif';x.textAlign='right';x.textBaseline='middle';x.fillStyle=k.mute;const st=nice(top);for(let v=0;v<=top;v+=st){x.fillText(sig(v),ax-6,Y(v));x.beginPath();x.moveTo(ax-3,Y(v));x.lineTo(ax+3,Y(v));x.stroke()}
-   x.fillStyle=k.ink;x.textAlign='center';x.fillText('s [m]',ax,T0-12>0?6:T0);
-   if(W0.v>0){x.setLineDash([4,4]);x.strokeStyle=k.mute;x.beginPath();x.moveTo(10,Y(W0.hMax));x.lineTo(ax-10,Y(W0.hMax));x.stroke();x.setLineDash([])}
-   const bx=W*.55;dot(x,bx,Y(Math.max(0,s)),k.s,9);
-   const vl=Math.max(-60,Math.min(60,vn*3));if(Math.abs(vl)>3){x.strokeStyle=k.v;x.fillStyle=k.v;x.lineWidth=3;x.beginPath();x.moveTo(bx-14,Y(s));x.lineTo(bx-14,Y(s)-vl);x.stroke();const d=Math.sign(vl);x.beginPath();x.moveTo(bx-14,Y(s)-vl-d*7);x.lineTo(bx-19,Y(s)-vl+d*1);x.lineTo(bx-9,Y(s)-vl+d*1);x.fill()}
-   x.strokeStyle=k.a;x.fillStyle=k.a;x.lineWidth=3;x.beginPath();x.moveTo(bx+14,Y(s));x.lineTo(bx+14,Y(s)+26);x.stroke();x.beginPath();x.moveTo(bx+14,Y(s)+33);x.lineTo(bx+9,Y(s)+25);x.lineTo(bx+19,Y(s)+25);x.fill();
-   x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='left';x.fillText('g',bx+21,Y(s)+22);
-  }
-  {const {x,W,H}=cv($('cWST'));const o={x0:0,x1:W0.tE*1.05,y0:0,y1:top,xl:'t [s]',yl:'s [m]'};const {X,Y}=frame(x,W,H,o,k);const sF2=tt=>W0.h+W0.v*tt-.5*W0.g*tt*tt;
-   curve(x,sF2,X,Y,0,W0.tE,alpha(k.s,.3),2);curve(x,sF2,X,Y,0,t,k.s,3);dot(x,X(t),Y(s),k.s);
-   if(W0.v>0){dot(x,X(W0.tTop),Y(W0.hMax),k.acc,4);x.fillStyle=k.acc;x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillText('v = 0',X(W0.tTop),Y(W0.hMax)-6)}
-  }
-  {const {x,W,H}=cv($('cWVT'));const [a,b]=range([W0.v,W0.vE],.12,true);const o={x0:0,x1:W0.tE*1.05,y0:a,y1:b,xl:'t [s]',yl:'v [m/s]'};const {X,Y}=frame(x,W,H,o,k);const vF2=tt=>W0.v-W0.g*tt;
-   x.fillStyle=alpha(k.v,.22);x.beginPath();x.moveTo(X(0),Y(0));for(let i=0;i<=40;i++){const tt=t*i/40;x.lineTo(X(tt),Y(vF2(tt)))}x.lineTo(X(t),Y(0));x.closePath();x.fill();
-   curve(x,vF2,X,Y,0,W0.tE,alpha(k.v,.3),2);curve(x,vF2,X,Y,0,t,k.v,3);dot(x,X(t),Y(vn),k.v);
-   x.fillStyle=k.ink;x.font='700 12px "Source Sans 3",sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText(`v = ${f2(vn)} m/s`,X(0)+8,Y(b)+2>0?Y(b)+18:18);
-  }
-}
-['wH','wV','wG'].forEach(id=>$(id).addEventListener('input',()=>{wu.h=+$('wH').value;wu.v=+$('wV').value;wu.g=+$('wG').value;wu.f=1;$('wT').value=1;drawWurf()}));
-$('wT').addEventListener('input',()=>{wu.f=+$('wT').value;drawWurf()});
-document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{const [h,v,g]=b.dataset.w.split(',').map(Number);$('wH').value=h;$('wV').value=v;$('wG').value=g;Object.assign(wu,{h,v,g,f:1});$('wT').value=1;drawWurf()}));
-$('bPlay3').addEventListener('click',()=>{if(wPlay){cancelAnimationFrame(wPlay);wPlay=null;$('bPlay3').textContent='▶ Werfen';return}const W0=wVals();wu.f=0;$('bPlay3').textContent='❚❚ Pause';let last=performance.now();const dur=Math.max(1.2,Math.min(6,W0.tE));const step=n=>{wu.f=Math.min(1,wu.f+(n-last)/1000/(reduced?.001:dur));last=n;$('wT').value=wu.f;drawWurf();if(wu.f<1)wPlay=requestAnimationFrame(step);else{wPlay=null;$('bPlay3').textContent='▶ Werfen'}};wPlay=requestAnimationFrame(step)});
-watch([$('cTower'),$('cWST'),$('cWVT')],drawWurf);
-
-/* ============ DIAGRAMM-QUIZ ============ */
-const MT=[
- {n:'Stillstand',s:t=>.5,v:t=>0,w:'Waagrechte im s-t heisst Steigung 0, also v = 0.'},
- {n:'gleichförmig vorwärts',s:t=>.1+.8*t,v:t=>.6,w:'Steigende Gerade = konstante positive Steigung, also v konstant > 0.'},
- {n:'gleichförmig rückwärts',s:t=>.9-.8*t,v:t=>-.6,w:'Fallende Gerade = konstante negative Steigung, also v konstant < 0.'},
- {n:'beschleunigt aus dem Stand',s:t=>.1+.8*t*t,v:t=>.9*t,w:'Die Kurve wird immer steiler und startet flach: v beginnt bei 0 und wächst linear.'},
- {n:'Bremsen bis zum Stillstand',s:t=>.1+.8*(2*t-t*t),v:t=>.9*(1-t),w:'Zuerst steil, am Ende flach: v nimmt linear bis 0 ab (a < 0).'},
- {n:'beschleunigt mit v₀',s:t=>.1+.35*t+.45*t*t,v:t=>.35+.55*t,w:'Startet schon mit Steigung (v₀ > 0) und wird steiler: v-Gerade beginnt über 0.'},
- {n:'rückwärts immer schneller',s:t=>.9-.8*t*t,v:t=>-.9*t,w:'Fällt immer steiler: v ist negativ und wird betragsmässig grösser.'},
- {n:'Wurf: rauf und wieder runter',s:t=>.1+3.2*t*(1-t),v:t=>.9*(1-2*t),w:'Parabel mit Scheitel: v positiv, im Scheitel 0, danach negativ – eine fallende Gerade durch die Achse.'}
-];
-let dq={mode:'sv',cur:0,opts:[],done:false,r:0,n:0};
-function newDQ(){dq.cur=Math.floor(Math.random()*MT.length);const others=MT.map((_,i)=>i).filter(i=>i!==dq.cur).sort(()=>Math.random()-.5).slice(0,3);dq.opts=[dq.cur,...others].sort(()=>Math.random()-.5);dq.done=false;$('dqFb').textContent='';
-  $('dqOpts').innerHTML=dq.opts.map((i,j)=>`<button class="opt" data-i="${i}" aria-label="Option ${j+1}"><div class="fig"><canvas></canvas></div></button>`).join('');
-  $('dqOpts').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pickDQ(b)));
-  $('dqGiven').textContent=dq.mode==='sv'?'Gegeben: s-t-Diagramm':'Gegeben: v-t-Diagramm';
-  drawDQ();roDQ.disconnect();roDQ.observe($('cDQ'));$('dqOpts').querySelectorAll('canvas').forEach(c=>roDQ.observe(c));}
-function drawMini(c,m,kind,k,small){const {x,W,H}=cv(c);const isS=kind==='s';const o={x0:0,x1:1,y0:isS?0:-1,y1:1,xl:'t',yl:isS?'s':'v',small};
-  const L=small?8:28,R=8,T=small?8:10,B=small?8:22;const X=t=>L+t*(W-L-R);const Y=v=>T+(o.y1-v)/(o.y1-o.y0)*(H-T-B);
-  x.strokeStyle=k.grid;x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(X(i/5),T);x.lineTo(X(i/5),H-B);x.stroke()}
-  x.strokeStyle=k.ink;x.lineWidth=1.3;x.beginPath();x.moveTo(L,Y(isS?0:0));x.lineTo(W-R,Y(0));x.stroke();x.beginPath();x.moveTo(L,T);x.lineTo(L,H-B);x.stroke();
-  x.fillStyle=k.ink;x.font='600 12px "Source Sans 3",sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText(isS?'s':'v',L+4,T);x.textAlign='right';x.textBaseline='bottom';x.fillText('t',W-R,Y(0)-2);
-  curve(x,isS?m.s:m.v,X,Y,0,1,isS?k.s:k.v,3,80);}
-function drawDQ(){if(!$('cDQ'))return;const k=C();const giv=dq.mode==='sv'?'s':'v',opp=dq.mode==='sv'?'v':'s';drawMini($('cDQ'),MT[dq.cur],giv,k,false);$('dqOpts').querySelectorAll('.opt').forEach(b=>drawMini(b.querySelector('canvas'),MT[+b.dataset.i],opp,k,true))}
-function pickDQ(b){if(dq.done)return;dq.done=true;dq.n++;const i=+b.dataset.i;const ok=i===dq.cur;if(ok)dq.r++;b.classList.add(ok?'right':'wrong');$('dqOpts').querySelector(`[data-i="${dq.cur}"]`).classList.add('right');
-  $('dqFb').innerHTML=`${ok?'<b style="color:var(--ok)">Richtig!</b>':'<b style="color:var(--bad)">Nicht ganz.</b>'} Das ist <b>${MT[dq.cur].n}</b>. ${MT[dq.cur].w}`;$('dqScore').textContent=`${dq.r} / ${dq.n}`}
-const roDQ=new ResizeObserver(()=>drawDQ());
-$('dqNext').addEventListener('click',newDQ);
-$('mStV').addEventListener('click',()=>{dq.mode='sv';$('mStV').setAttribute('aria-pressed','true');$('mVtS').setAttribute('aria-pressed','false');newDQ()});
-$('mVtS').addEventListener('click',()=>{dq.mode='vs';$('mVtS').setAttribute('aria-pressed','true');$('mStV').setAttribute('aria-pressed','false');newDQ()});
-newDQ();
-
-/* ============ RECHENTRAINER ============ */
-const rnd=(a,b,st=1)=>{const n=Math.round((b-a)/st);return +(a+st*Math.floor(Math.random()*(n+1))).toFixed(6)};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const TOP=['Umrechnen','gleichförmig','beschleunigt','freier Fall','Bremsen','Wurf','Durchschnitt'];
-const GEN=[
- ['Umrechnen',()=>{const v=rnd(30,150,5);return{text:`Ein Auto fährt mit ${v} km/h. Wie schnell ist das in m/s?`,ask:'v =',unit:'m/s',ans:v/3.6,geg:`v = ${v} km/h`,ges:'v in m/s',steps:[`km/h → m/s: durch 3.6 teilen`,`\\(v=\\frac{${v}}{3.6}\\,\\mathrm{m/s}\\)`]}}],
- ['Umrechnen',()=>{const v=rnd(5,45,0.5);return{text:`Ein Gepard sprintet mit ${v} m/s. Wie viele km/h sind das?`,ask:'v =',unit:'km/h',ans:v*3.6,geg:`v = ${v} m/s`,ges:'v in km/h',steps:[`m/s → km/h: mal 3.6`,`\\(v=${v}\\cdot 3.6\\ \\mathrm{km/h}\\)`]}}],
- ['gleichförmig',()=>{const v=rnd(4,30,1),t=rnd(5,90,5);return{text:`Eine Velofahrerin fährt gleichförmig mit ${v} km/h während ${t} min. Welche Strecke legt sie zurück?`,ask:'s =',unit:'km',ans:v*t/60,geg:`v = ${v} km/h, t = ${t} min = ${sig(t/60,4)} h`,ges:'s',steps:[`gleichförmig: \\(s=v\\cdot t\\)`,`\\(s=${v}\\,\\tfrac{\\mathrm{km}}{\\mathrm{h}}\\cdot ${sig(t/60,4)}\\,\\mathrm h\\)`]}}],
- ['gleichförmig',()=>{const s=rnd(50,400,10),v=rnd(60,130,10);return{text:`Wie lange (in Minuten) braucht ein Car für ${s} km bei konstant ${v} km/h?`,ask:'t =',unit:'min',ans:s/v*60,geg:`s = ${s} km, v = ${v} km/h`,ges:'t',steps:[`\\(v=\\frac{s}{t}\\Rightarrow t=\\frac{s}{v}\\)`,`\\(t=\\frac{${s}\\,\\mathrm{km}}{${v}\\,\\mathrm{km/h}}=${sig(s/v,4)}\\,\\mathrm h\\)`,`in Minuten: × 60`]}}],
- ['gleichförmig',()=>{const d=rnd(10,30,5),v1=rnd(80,100,10),v2=v1+rnd(10,30,10);const t1=v2*(d/60)/(v2-v1);return{text:`Familie A fährt mit durchschnittlich ${v1} km/h los. Familie B startet am gleichen Ort ${d} min später mit ${v2} km/h. Nach wie vielen km holt B die Familie A ein?`,ask:'s =',unit:'km',ans:v1*t1,geg:`v_A = ${v1} km/h, v_B = ${v2} km/h, Δt = ${d} min = ${sig(d/60,4)} h`,ges:'Treffpunkt s',steps:[`Beide sind gleich weit gefahren: \\(v_A\\,t=v_B\\,(t-\\Delta t)\\)`,`\\(t=\\frac{v_B\\,\\Delta t}{v_B-v_A}=\\frac{${v2}\\cdot ${sig(d/60,4)}}{${v2-v1}}\\,\\mathrm h=${sig(t1,4)}\\,\\mathrm h\\)`,`\\(s=v_A\\,t\\)`]}}],
- ['beschleunigt',()=>{const v=rnd(50,120,10),t=rnd(4,14,1);return{text:`Ein Auto beschleunigt gleichmässig in ${t} s aus dem Stand auf ${v} km/h. Wie gross ist die Beschleunigung?`,ask:'a =',unit:'m/s²',ans:v/3.6/t,geg:`v₀ = 0, v = ${v} km/h = ${sig(v/3.6,4)} m/s, t = ${t} s`,ges:'a',steps:[`\\(a=\\frac{\\Delta v}{\\Delta t}=\\frac{v-v_0}{t}\\)`,`\\(a=\\frac{${sig(v/3.6,4)}\\,\\mathrm{m/s}-0}{${t}\\,\\mathrm s}\\)`]}}],
- ['beschleunigt',()=>{const a=rnd(0.5,4,0.5),t=rnd(3,12,1);return{text:`Ein Zug fährt aus dem Stand mit a = ${a} m/s² an. Welchen Weg legt er in den ersten ${t} s zurück?`,ask:'s =',unit:'m',ans:.5*a*t*t,geg:`v₀ = 0, a = ${a} m/s², t = ${t} s`,ges:'s',steps:[`\\(s=\\tfrac12 a t^2+v_0t\\) mit \\(v_0=0\\)`,`\\(s=\\tfrac12\\cdot ${a}\\,\\tfrac{\\mathrm m}{\\mathrm s^2}\\cdot(${t}\\,\\mathrm s)^2\\)`]}}],
- ['beschleunigt',()=>{const v0=rnd(5,20,1),a=rnd(0.5,3,0.5),t=rnd(3,10,1);return{text:`Ein Motorrad fährt mit ${v0} m/s und beschleunigt dann ${t} s lang mit ${a} m/s². Welchen Weg legt es dabei zurück?`,ask:'Δs =',unit:'m',ans:v0*t+.5*a*t*t,geg:`v₀ = ${v0} m/s, a = ${a} m/s², t = ${t} s`,ges:'Δs',steps:[`\\(\\Delta s=\\tfrac12 a t^2+v_0 t\\)`,`\\(\\Delta s=\\tfrac12\\cdot ${a}\\cdot ${t}^2+${v0}\\cdot ${t}\\ \\mathrm m\\)`,`Rechteck \\(v_0t=${v0*t}\\) m + Dreieck \\(\\tfrac12at^2=${sig(.5*a*t*t,4)}\\) m`]}}],
- ['beschleunigt',()=>{const v1=rnd(40,80,10),v2=v1+rnd(20,60,10),a=rnd(1,3,0.5);const s=((v2/3.6)**2-(v1/3.6)**2)/(2*a);return{text:`Ein Auto beschleunigt gleichmässig mit ${a} m/s² von ${v1} km/h auf ${v2} km/h. Welchen Weg legt es dabei zurück?`,ask:'Δs =',unit:'m',ans:s,geg:`v₀ = ${v1} km/h = ${sig(v1/3.6,4)} m/s, v = ${v2} km/h = ${sig(v2/3.6,4)} m/s, a = ${a} m/s²`,ges:'Δs (t unbekannt → Hilfsformel)',steps:[`\\(v^2-v_0^2=2a\\,\\Delta s\\Rightarrow \\Delta s=\\frac{v^2-v_0^2}{2a}\\)`,`\\(\\Delta s=\\frac{(${sig(v2/3.6,4)})^2-(${sig(v1/3.6,4)})^2}{2\\cdot ${a}}\\ \\mathrm m\\)`]}}],
- ['freier Fall',()=>{const h=rnd(1,80,0.5);return{text:`Ein Stein fällt aus ${h} m Höhe frei nach unten. Wie lange dauert der Fall?`,ask:'t =',unit:'s',ans:Math.sqrt(2*h/G),geg:`s = ${h} m, v₀ = 0, a = g = 9.81 m/s²`,ges:'t',steps:[`\\(s=\\tfrac12 g t^2\\Rightarrow t=\\sqrt{\\frac{2s}{g}}\\)`,`\\(t=\\sqrt{\\frac{2\\cdot ${h}\\,\\mathrm m}{9.81\\,\\mathrm{m/s^2}}}\\)`]}}],
- ['freier Fall',()=>{const h=rnd(2,120,1);return{text:`Wasser fällt einen ${h} m hohen Wasserfall frei hinunter. Mit welcher Geschwindigkeit kommt es unten an (Betrag)?`,ask:'v =',unit:'m/s',ans:Math.sqrt(2*G*h),geg:`s = ${h} m, v₀ = 0, a = g`,ges:'v (Zeit unbekannt → Hilfsformel)',steps:[`\\(v^2-v_0^2=2gs\\Rightarrow v=\\sqrt{2gs}\\)`,`\\(v=\\sqrt{2\\cdot 9.81\\cdot ${h}}\\ \\mathrm{m/s}\\)`]}}],
- ['freier Fall',()=>{const t=rnd(1,4.5,0.1);return{text:`Du lässt einen Stein in einen Brunnen fallen und hörst ihn nach ${t} s aufschlagen (Schalllaufzeit vernachlässigen). Wie tief ist der Brunnen?`,ask:'s =',unit:'m',ans:.5*G*t*t,geg:`t = ${t} s, v₀ = 0, a = g`,ges:'s',steps:[`\\(s=\\tfrac12 g t^2\\)`,`\\(s=\\tfrac12\\cdot 9.81\\cdot ${t}^2\\ \\mathrm m\\)`]}}],
- ['freier Fall',()=>{const h=rnd(1,3,0.1),t=rnd(1,2,0.1);const g=2*h/t/t;return{text:`Auf einem fremden Himmelskörper fällt ein Hammer aus ${h} m Höhe und braucht ${t} s bis zum Boden. Wie gross ist die Fallbeschleunigung dort?`,ask:'g =',unit:'m/s²',ans:g,geg:`s = ${h} m, t = ${t} s, v₀ = 0`,ges:'g',steps:[`\\(s=\\tfrac12 g t^2\\Rightarrow g=\\frac{2s}{t^2}\\)`,`\\(g=\\frac{2\\cdot ${h}}{${t}^2}\\ \\mathrm{m/s^2}\\)`]}}],
- ['Bremsen',()=>{const v=rnd(30,130,10),a=pick([-10,-8,-6,-4,-2,-1]);const v0=v/3.6;return{text:`Ein Auto fährt mit ${v} km/h und bremst gleichmässig mit a = ${a} m/s² bis zum Stillstand. Wie lang ist der Bremsweg?`,ask:'s_B =',unit:'m',ans:-v0*v0/(2*a),geg:`v₀ = ${v} km/h = ${sig(v0,4)} m/s, v = 0, a = ${a} m/s²`,ges:'s_B',steps:[`\\(v^2-v_0^2=2a\\,s_B\\) mit \\(v=0\\Rightarrow s_B=-\\frac{v_0^2}{2a}\\)`,`\\(s_B=-\\frac{(${sig(v0,4)})^2}{2\\cdot(${a})}\\ \\mathrm m\\)`]}}],
- ['Bremsen',()=>{const v=rnd(36,144,18),a=pick([-0.5,-1,-2,-4,-8]);const v0=v/3.6;return{text:`Ein Fahrzeug bremst aus ${v} km/h mit a = ${a} m/s². Wie lange dauert es bis zum Stillstand?`,ask:'t_B =',unit:'s',ans:-v0/a,geg:`v₀ = ${v} km/h = ${sig(v0,4)} m/s, v = 0, a = ${a} m/s²`,ges:'t_B',steps:[`\\(v=at+v_0\\) mit \\(v=0\\Rightarrow t_B=-\\frac{v_0}{a}\\)`,`\\(t_B=-\\frac{${sig(v0,4)}}{${a}}\\ \\mathrm s\\)`]}}],
- ['Bremsen',()=>{const v=rnd(40,120,10),tR=rnd(0.8,2,0.1),a=pick([-8,-6,-10]);const v0=v/3.6;return{text:`Du fährst mit ${v} km/h, deine Reaktionszeit ist ${tR} s und das Auto bremst mit ${a} m/s². Wie lang ist der gesamte Anhalteweg?`,ask:'s =',unit:'m',ans:v0*tR-v0*v0/(2*a),geg:`v₀ = ${sig(v0,4)} m/s, t_R = ${tR} s, a = ${a} m/s²`,ges:'Anhalteweg s = s_R + s_B',steps:[`Reaktionsweg (gleichförmig): \\(s_R=v_0 t_R=${sig(v0*tR,4)}\\ \\mathrm m\\)`,`Bremsweg: \\(s_B=-\\frac{v_0^2}{2a}=${sig(-v0*v0/(2*a),4)}\\ \\mathrm m\\)`,`\\(s=s_R+s_B\\)`]}}],
- ['Bremsen',()=>{const v=rnd(30,70,10),d=rnd(0.3,0.7,0.1);const v0=v/3.6;return{text:`Ein Auto prallt mit ${v} km/h gegen eine starre Mauer, die Knautschzone wird um ${Math.round(d*100)} cm gestaucht. Welche Beschleunigung (mit Vorzeichen) erfährt die Fahrgastzelle?`,ask:'a =',unit:'m/s²',ans:-v0*v0/(2*d),geg:`v₀ = ${sig(v0,4)} m/s, v = 0, Δs = ${d} m`,ges:'a',steps:[`\\(v^2-v_0^2=2a\\,\\Delta s\\Rightarrow a=\\frac{-v_0^2}{2\\,\\Delta s}\\)`,`\\(a=\\frac{-(${sig(v0,4)})^2}{2\\cdot ${d}}\\ \\mathrm{m/s^2}\\) (≈ ${sig(v0*v0/(2*d)/G,3)} g)`]}}],
- ['Wurf',()=>{const v=rnd(4,25,1);return{text:`Ein Ball wird mit ${v} m/s senkrecht nach oben geworfen. Wie hoch steigt er über die Abwurfstelle?`,ask:'h =',unit:'m',ans:v*v/(2*G),geg:`v₀ = +${v} m/s, oben v = 0, a = −g = −9.81 m/s²`,ges:'h',steps:[`\\(v^2-v_0^2=2a\\,h\\) mit \\(v=0,\\ a=-g\\Rightarrow h=\\frac{v_0^2}{2g}\\)`,`\\(h=\\frac{${v}^2}{2\\cdot 9.81}\\ \\mathrm m\\)`]}}],
- ['Wurf',()=>{const v=rnd(4,25,1);return{text:`Ein Stein wird mit ${v} m/s senkrecht hochgeworfen. Nach welcher Zeit erreicht er den höchsten Punkt?`,ask:'t =',unit:'s',ans:v/G,geg:`v₀ = +${v} m/s, oben v = 0, a = −g`,ges:'t',steps:[`\\(v=at+v_0\\) mit \\(v=0,\\ a=-g\\Rightarrow t=\\frac{v_0}{g}\\)`,`\\(t=\\frac{${v}}{9.81}\\ \\mathrm s\\)`]}}],
- ['Wurf',()=>{const v=rnd(4,20,1);return{text:`Ein Stein wird vom Boden mit ${v} m/s senkrecht nach oben geworfen. Wie lange ist er insgesamt in der Luft?`,ask:'t =',unit:'s',ans:2*v/G,geg:`v₀ = +${v} m/s, a = −g, Landung bei s = 0`,ges:'Flugzeit',steps:[`\\(0=-\\tfrac12 g t^2+v_0 t\\Rightarrow t=\\frac{2v_0}{g}\\) (Steigzeit = Fallzeit)`,`\\(t=\\frac{2\\cdot ${v}}{9.81}\\ \\mathrm s\\)`]}}],
- ['Wurf',()=>{const v=rnd(3,15,1);const h=v*v/(2*G)*.75;const vh=Math.sqrt(v*v-2*G*h);return{text:`Ein Ball wird mit ${v} m/s senkrecht hochgeworfen. Wie schnell ist er in ${sig(h,3)} m Höhe noch (Betrag)?`,ask:'v =',unit:'m/s',ans:Math.sqrt(v*v-2*G*+sig(h,3)),geg:`v₀ = ${v} m/s, Δs = ${sig(h,3)} m, a = −9.81 m/s²`,ges:'v',steps:[`\\(v^2=v_0^2+2a\\,\\Delta s=v_0^2-2g\\,\\Delta s\\)`,`\\(v=\\sqrt{${v}^2-2\\cdot 9.81\\cdot ${sig(h,3)}}\\ \\mathrm{m/s}\\)`]}}],
- ['Durchschnitt',()=>{const v1=rnd(30,90,10),v2=v1+rnd(20,80,10),d=rnd(20,200,10);const va=2*v1*v2/(v1+v2);return{text:`Eine Strecke von ${2*d} km: die erste Hälfte fährst du mit ${v1} km/h, die zweite mit ${v2} km/h. Wie gross ist die Durchschnittsgeschwindigkeit?`,ask:'v̄ =',unit:'km/h',ans:va,geg:`s₁ = s₂ = ${d} km, v₁ = ${v1} km/h, v₂ = ${v2} km/h`,ges:'v̄ = s_total / t_total (nicht der Mittelwert!)',steps:[`\\(t_1=\\frac{${d}}{${v1}}=${sig(d/v1,4)}\\,\\mathrm h,\\quad t_2=\\frac{${d}}{${v2}}=${sig(d/v2,4)}\\,\\mathrm h\\)`,`\\(\\bar v=\\frac{${2*d}\\,\\mathrm{km}}{t_1+t_2}\\)`,`Falle: \\(\\frac{${v1}+${v2}}{2}=${(v1+v2)/2}\\) km/h ist falsch, weil du länger langsam fährst.`]}}],
- ['Durchschnitt',()=>{const s=rnd(5,21,0.5),m=rnd(25,120,1);return{text:`Ein Läufer schafft ${s} km in ${m} min. Wie gross ist seine Durchschnittsgeschwindigkeit in km/h?`,ask:'v̄ =',unit:'km/h',ans:s/(m/60),geg:`Δs = ${s} km, Δt = ${m} min = ${sig(m/60,4)} h`,ges:'v̄',steps:[`\\(\\bar v=\\frac{\\Delta s}{\\Delta t}\\)`,`\\(\\bar v=\\frac{${s}\\,\\mathrm{km}}{${sig(m/60,4)}\\,\\mathrm h}\\)`]}}]
-];
-let tr={on:new Set(TOP),cur:null,checked:false,r:0,n:0};
-$('tChips').innerHTML=TOP.map(t=>`<button class="chip" aria-pressed="true" data-t="${t}">${t}</button>`).join('');
-$('tChips').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(tr.on.has(t)){if(tr.on.size===1)return;tr.on.delete(t);b.setAttribute('aria-pressed','false')}else{tr.on.add(t);b.setAttribute('aria-pressed','true')}newTask()}));
-function newTask(){const pool=GEN.filter(g=>tr.on.has(g[0]));const g=pick(pool);const t=g[1]();t.topic=g[0];tr.cur=t;tr.checked=false;
-  $('tTag').textContent=t.topic;$('tText').textContent=t.text;$('tAsk').textContent=t.ask;$('tUnit').textContent=t.unit;$('tIn').value='';$('tFb').textContent='';
-  const sol=$('tSol');sol.classList.remove('show');
-  sol.innerHTML=`<dl><dt>geg.</dt><dd></dd><dt>ges.</dt><dd></dd><dt>Lösung</dt><dd>${t.steps.map(s=>`<div>${s}</div>`).join('')}<div style="margin-top:6px">${t.ask.replace(/<[^>]*>/g,'')} <span class="result">${sig(t.ans,3)} ${t.unit}</span></div></dd></dl>`;
-  const dd=sol.querySelectorAll('dd');dd[0].textContent=t.geg;dd[1].textContent=t.ges;math(sol);}
-$('tForm').addEventListener('submit',e=>{e.preventDefault();const raw=$('tIn').value.trim().replace(',','.').replace('−','-');if(!raw)return;const val=parseFloat(raw);const t=tr.cur;if(isNaN(val)){$('tFb').textContent='Bitte eine Zahl eingeben.';return}
-  const ok=Math.abs(val-t.ans)<=Math.max(Math.abs(t.ans)*0.02,0.011);
-  if(!tr.checked){tr.n++;if(ok)tr.r++;tr.checked=true}
-  $('tScore').textContent=`${tr.r} richtig von ${tr.n}`;
-  const fb=$('tFb');
-  if(ok){fb.style.color='var(--ok)';fb.textContent=`Richtig! ${sig(t.ans,3)} ${t.unit}`}
-  else{fb.style.color='var(--bad)';const signWrong=Math.abs(Math.abs(val)-Math.abs(t.ans))<=Math.abs(t.ans)*0.02;const f36=Math.abs(val*3.6-t.ans)<Math.abs(t.ans)*.03||Math.abs(val/3.6-t.ans)<Math.abs(t.ans)*.03;fb.textContent=signWrong?'Fast – das Vorzeichen stimmt nicht.':f36?'Fast – hast du den Faktor 3.6 richtig angewendet?':'Noch nicht. Schau dir die Lösung an oder versuch es nochmals.'}});
-$('tShow').addEventListener('click',()=>{$('tSol').classList.add('show');if(!tr.checked){tr.checked=true;tr.n++;$('tScore').textContent=`${tr.r} richtig von ${tr.n}`}});
-$('tNew').addEventListener('click',newTask);
-newTask();
-
-/* ============ THEORIE-QUIZ ============ */
-const QZ=[
- ['Bei welcher Betrachtung ist das Modell „Massenpunkt“ sinnvoll?',['Bewegung des Jupiters um die Sonne','Pirouette einer Eiskunstläuferin','Rotation eines Karussells','Gleichgewicht beim Handstand'],0,'Nur wenn Ausdehnung und Orientierung keine Rolle spielen – beim Jupiter auf seiner Bahn ist das der Fall (Aufgabe 1).'],
- ['Warum ist der Massenpunkt beim Einparkieren eines Autos meist nicht hilfreich?',['Weil das Auto dabei zu langsam ist','Weil Ausrichtung und Abmessungen des Autos entscheidend sind','Weil das Auto beschleunigt','Weil man keine Uhr hat'],1,'Beim Einparkieren geht es gerade um Drehung und Abstände der Ecken – ein Punkt hat keine Orientierung (Aufgabe 25).'],
- ['Was sieht man im s-t-Diagramm als Steigung der Kurve?',['den zurückgelegten Weg','die Beschleunigung','die Geschwindigkeit','die Zeit'],2,'v = Δs/Δt ist genau die Steigung im s-t-Diagramm.'],
- ['Was sieht man im v-t-Diagramm als Steigung?',['die Beschleunigung','den Ort','die Geschwindigkeit','den Weg'],0,'a = Δv/Δt ist die Steigung im v-t-Diagramm.'],
- ['Woran erkennt man im v-t-Diagramm den zurückgelegten Weg?',['an der Steigung','am Achsenabschnitt','an der Fläche zwischen Kurve und t-Achse','am höchsten Punkt'],2,'Die Fläche unter der Kurve ist Δs (Rechteck v·t bzw. Dreieck ½·v·t).'],
- ['Woran erkennt man im v-t-Diagramm die Anfangsgeschwindigkeit?',['an der Steigung','am Schnittpunkt der Kurve mit der v-Achse (t = 0)','an der Fläche','gar nicht'],1,'v₀ ist der Wert bei t = 0, also der Achsenabschnitt (Aufgabe 37C).'],
- ['Ein s-t-Diagramm zeigt eine waagrechte Linie. Was bedeutet das?',['gleichförmige Bewegung','der Körper steht still','konstante Beschleunigung','freier Fall'],1,'Steigung 0 bedeutet v = 0 – der Ort ändert sich nicht.'],
- ['Wann ist die Beschleunigung negativ?',['Nur wenn der Körper rückwärts fährt','Wenn ein Körper in +Richtung langsamer wird oder in −Richtung schneller wird','Nur beim freien Fall','Nie, Beschleunigung ist immer positiv'],1,'a < 0 heisst, v nimmt ab: Bremsen in +Richtung oder schneller werden in −Richtung (Aufgabe 29A).'],
- ['Welche Einheit ist KEINE Beschleunigungseinheit?',['m/s²','cm/s²','km/h²','s/m²'],3,'Beschleunigung ist Länge pro Zeit². s/m² ist genau umgekehrt (Aufgabe 13).'],
- ['Welche Beschleunigung ist für einen anfahrenden Zug realistisch?',['0.2 m/s²','2 m/s²','20 m/s²','200 m/s²'],0,'Züge beschleunigen sanft, etwa 0.2–1 m/s². 20 m/s² wäre mehr als 2 g (Aufgabe 13B).'],
- ['Wie gross ist die Beschleunigung eines Zuges, der gleichförmig mit 140 km/h fährt?',['140 km/h²','38.9 m/s²','0 m/s²','9.81 m/s²'],2,'Gleichförmig heisst v konstant – also Δv = 0 und a = 0 (Aufgabe 15).'],
- ['Ein Stein wird senkrecht hochgeworfen. Was gilt am höchsten Punkt?',['v = 0 und a = 0','v = 0 und a = −9.81 m/s²','v = −9.81 m/s und a = 0','v maximal'],1,'Die Geschwindigkeit ist kurz null, die Beschleunigung bleibt aber die ganze Zeit −g.'],
- ['Eine Bleikugel und eine Feder fallen im Vakuum. Was passiert?',['Die Kugel ist zuerst unten','Die Feder ist zuerst unten','Beide kommen gleichzeitig an','Die Feder schwebt'],2,'Ohne Luftwiderstand werden alle Körper gleich mit g beschleunigt – unabhängig von Masse und Form.'],
- ['Du verdoppelst die Anfangsgeschwindigkeit. Wie ändert sich der Bremsweg (gleiches a)?',['bleibt gleich','verdoppelt sich','vervierfacht sich','halbiert sich'],2,'s_B = −v₀²/(2a): v₀ steht im Quadrat → Faktor 2² = 4 (Aufgabe 35B).'],
- ['Wie unterscheiden sich Momentan- und Durchschnittsgeschwindigkeit in der Berechnung?',['Gar nicht, beide sind Δs/Δt – bei der Momentangeschwindigkeit ist Δt sehr klein','Die Momentangeschwindigkeit nimmt man aus dem v-t-Diagramm als Fläche','Durchschnitt = (v₁+v₂)/2','Momentangeschwindigkeit braucht g'],0,'Beide sind Δs/Δt; für die Momentangeschwindigkeit muss das Zeitintervall möglichst klein sein (Tangente).'],
- ['Wie lautet die Bewegungsgleichung für Licht?',['s = ½·c·t²','s = c·t','v = c·t','s = c/t'],1,'Licht bewegt sich gleichförmig mit c ≈ 3.0·10⁸ m/s, also s = c·t (Aufgabe 30C).'],
- ['Wie gross ist g bei uns?',['9.78 m/s²','9.81 m/s²','9.83 m/s²','10.81 m/s²'],1,'In der Schweiz rechnen wir mit g = 9.81 m/s² (Äquator 9.78, Pole 9.83).'],
- ['Erste Hälfte mit 180 m/s, zweite Hälfte (gleich lang) mit 300 m/s. Durchschnittsgeschwindigkeit?',['240 m/s','225 m/s','250 m/s','200 m/s'],1,'Gesamtstrecke durch Gesamtzeit: 1000 km / (2778 s + 1667 s) = 225 m/s (Aufgabe 11).']
-];
-let qz={order:[],i:0,r:0,ans:false};
-function startQZ(){qz.order=QZ.map((_,i)=>i).sort(()=>Math.random()-.5);qz.i=0;qz.r=0;showQ()}
-function showQ(){if(qz.i>=qz.order.length){$('qNum').textContent='Fertig!';$('qText').textContent=`Du hast ${qz.r} von ${QZ.length} Fragen richtig beantwortet.`;$('qCh').innerHTML='';$('qWhy').textContent=qz.r>=QZ.length*.8?'Stark – die Theorie sitzt.':'Schau dir die Begründungen nochmals an und versuch es erneut.';$('qNext').textContent='Nochmals';$('qProg').style.width='100%';return}
-  const q=QZ[qz.order[qz.i]];qz.ans=false;$('qNum').textContent=`Frage ${qz.i+1} von ${QZ.length}`;$('qScore').textContent=`${qz.r} richtig`;$('qProg').style.width=`${qz.i/QZ.length*100}%`;
-  $('qText').textContent=q[0];$('qWhy').textContent='';$('qNext').textContent='Weiter';
-  const idx=q[1].map((_,i)=>i).sort(()=>Math.random()-.5);
-  $('qCh').innerHTML=idx.map(i=>`<button data-i="${i}"></button>`).join('');
-  $('qCh').querySelectorAll('button').forEach(b=>{b.textContent=q[1][+b.dataset.i];b.addEventListener('click',()=>{if(qz.ans)return;qz.ans=true;const ok=+b.dataset.i===q[2];if(ok)qz.r++;b.classList.add(ok?'right':'wrong');$('qCh').querySelector(`[data-i="${q[2]}"]`).classList.add('right');$('qWhy').innerHTML=`${ok?'<b style="color:var(--ok)">Richtig.</b> ':'<b style="color:var(--bad)">Leider falsch.</b> '}`;$('qWhy').append(q[3]);$('qScore').textContent=`${qz.r} richtig`})})}
-$('qNext').addEventListener('click',()=>{if(qz.i>=qz.order.length){startQZ();return}qz.i++;showQ()});
-startQZ();
-
-/* ============ BUCHAUFGABEN ============ */
-const BK=[
- ['Hausaufgaben 4.3–4.5'],
- ['18','Stein fällt 1.2 m – Fallzeit? Welche Annahmen?','s = 1.2 m, v₀ = 0, a = g','t',['\\(t=\\sqrt{2s/g}=\\sqrt{2\\cdot1.2/9.81}\\)','Annahmen: kein Luftwiderstand, Start aus der Ruhe, g = 9.81 m/s².'],'t ≈ 0.49 s'],
- ['19','Brunnen: Aufschlag nach 2.8 s – Tiefe?','t = 2.8 s, v₀ = 0, a = g','s',['\\(s=\\tfrac12 g t^2=\\tfrac12\\cdot9.81\\cdot2.8^2\\)'],'s ≈ 38 m'],
- ['20','Niagarafälle 51 m – Aufprallgeschwindigkeit?','s = 51 m, v₀ = 0, a = g','v',['\\(v=\\sqrt{2gs}=\\sqrt{2\\cdot9.81\\cdot51}\\)'],'v ≈ 31.6 m/s ≈ 114 km/h'],
- ['21','Auto: 1.5 m/s² von 60 auf 120 km/h – Weg?','v₀ = 16.7 m/s, v = 33.3 m/s, a = 1.5 m/s²','Δs',['\\(\\Delta s=\\frac{v^2-v_0^2}{2a}=\\frac{33.3^2-16.7^2}{3}\\)'],'Δs ≈ 278 m'],
- ['22','Zug −0.50 m/s² aus 72 km/h – reichen 20 s?','v₀ = 20 m/s, a = −0.50 m/s², v = 0','t_B',['\\(t_B=-v_0/a=-20/(-0.50)=40\\ \\mathrm s\\)','Nach 20 s ist er noch 20 − 0.5·20 = 10 m/s schnell.'],'Nein, er braucht 40 s'],
- ['23','Auto mit 50 km/h in Mauer, Knautschzone 40 cm – a und Dauer?','v₀ = 13.9 m/s, v = 0, Δs = 0.40 m','a, t',['\\(a=-\\frac{v_0^2}{2\\Delta s}=-\\frac{13.9^2}{0.80}\\approx-241\\ \\mathrm{m/s^2}\\approx-24.6\\,g\\)','\\(t=\\frac{2\\Delta s}{v_0+v}=\\frac{0.80}{13.9}\\)'],'a ≈ −241 m/s² (≈ 25 g), t ≈ 58 ms'],
- ['24','Faustregel s = (v/10)·3 + (v/10)² – welche Annahmen?','z. B. v = 60 km/h = 16.7 m/s','t_R, a',['Reaktionsweg 18 m → \\(t_R=18/16.7\\approx1.1\\ \\mathrm s\\)','Bremsweg 36 m → \\(a=-\\frac{v_0^2}{2s_B}=-\\frac{16.7^2}{72}\\approx-3.9\\ \\mathrm{m/s^2}\\)'],'t_R ≈ 1.1 s, Bremsvermögen ≈ −3.9 m/s² (vorsichtig)'],
- ['Kurze Aufgaben (S. 42)'],
- ['32','Läuferin 10 km in 1 h – Durchschnitt, Momentan?','Δs = 10 km, Δt = 1 h','v̄',['v̄ = 10 km/h ≈ 2.8 m/s.','Über die Momentangeschwindigkeit weiss man nichts – sie kann jederzeit grösser oder kleiner sein.'],'v̄ = 10 km/h'],
- ['33','A: 6.0 km/h während 12 min · B: Licht Sonne–Erde 150 Mio. km · C: 100 km mit 120 statt 80 km/h','—','s, t, Zeitersparnis',['A: s = 6.0 · 0.2 = 1.2 km','B: \\(t=\\frac{1.5\\cdot10^{11}}{3.0\\cdot10^8}=500\\ \\mathrm s\\)','C: 100/80 = 1.25 h, 100/120 = 0.833 h'],'A 1.2 km · B ≈ 8.3 min · C 25 min'],
- ['34','Aus dem Stand in 8.0 s auf 72 km/h','v₀ = 0, v = 20 m/s, t = 8.0 s','a, s, v(5 s)',['\\(a=20/8.0=2.5\\ \\mathrm{m/s^2}\\)','\\(s=\\tfrac12\\cdot2.5\\cdot8^2=80\\ \\mathrm m\\)','\\(v=2.5\\cdot5.0=12.5\\ \\mathrm{m/s}\\)'],'2.5 m/s² · 80 m · 12.5 m/s (45 km/h)'],
- ['35','Zug bremst mit −2.0 m/s² aus 72 km/h','v₀ = 20 m/s, a = −2.0 m/s²','s_B, Faktor, t_B',['\\(s_B=-\\frac{20^2}{2\\cdot(-2.0)}=100\\ \\mathrm m\\)','doppeltes v₀ → 4-facher Weg','\\(t_B=-20/(-2.0)=10\\ \\mathrm s\\)'],'100 m · 4-mal · 10 s'],
- ['36','Stein mit 5.0 m/s senkrecht hoch','v₀ = +5.0 m/s, a = −9.81 m/s²','a, Höhe/Zeit bei v = 2.5 m/s, Abnahme pro s, h_max',['A: a = −9.81 m/s² während des ganzen Flugs','B: \\(\\Delta s=\\frac{2.5^2-5^2}{2\\cdot(-9.81)}\\approx0.96\\ \\mathrm m\\)','C: \\(t=\\frac{2.5-5}{-9.81}\\approx0.25\\ \\mathrm s\\)','D: 9.81 m/s pro Sekunde','E: \\(h=\\frac{5^2}{2\\cdot9.81}\\approx1.27\\ \\mathrm m\\) nach \\(t=5/9.81\\approx0.51\\ \\mathrm s\\)'],'0.96 m · 0.25 s · 9.81 m/s · 1.27 m nach 0.51 s'],
- ['37','v-t-Diagramme und Flächenformeln','—','Herleitung',['A: Rechteck → s = v₀·t','B: Rechteck v₀·t + Dreieck ½·t·(v − v₀) = ½·t·a·t → s = v₀t + ½at²','C: v₀ ist der Achsenabschnitt bei t = 0.'],'Probier es im Simulator oben aus!'],
- ['Umfangreichere Aufgaben (S. 43–44)'],
- ['38','Meier 100 km/h, Müller 15 min später mit 120 km/h, gleichzeitige Ankunft','v_Me = 100 km/h, v_Mü = 120 km/h, Δt = 0.25 h','t, s',['\\(100\\,t=120\\,(t-0.25)\\Rightarrow t=1.5\\ \\mathrm h\\)','s = 100 · 1.5'],'Meier 1.5 h, Müller 1.25 h, s = 150 km'],
- ['39','Ariane 5: 55 km Höhe nach 130 s, a konstant','s = 55 000 m, t = 130 s, v₀ = 0','a, v, h(10 s), v(10 s), Schall',['\\(a=\\frac{2s}{t^2}=\\frac{110000}{16900}\\approx6.5\\ \\mathrm{m/s^2}\\approx0.66\\,g\\)','v = a·t ≈ 846 m/s','h(10 s) = ½·6.5·100 ≈ 325 m; v(10 s) ≈ 65 m/s','Schall: t = 330/6.51 ≈ 51 s, h = v²/(2a) ≈ 8.4 km'],'0.66 g · 846 m/s · 325 m · 65 m/s · 51 s / 8.4 km'],
- ['40','Stein vom Boden 10 m hoch und zurück (s-Achse nach oben)','h = 10 m, a = −9.81 m/s²','Vorzeichen, v₀, Zeiten, Aufprall',['A: v > 0 beim Steigen, 0 oben, v < 0 beim Fallen','B: a = −9.81 m/s², konstant','C: Eine Bewegungsgleichung gilt für den ganzen Flug','D: \\(v_0=\\sqrt{2gh}\\approx14.0\\ \\mathrm{m/s}\\)','E: t = v₀/g ≈ 1.43 s','F: Ort s = 0 m · G: Weg = 20 m','H: v ≈ −14.0 m/s · I: 2.86 s','K: \\(t=2v_0/g\\): 2.04 s vs. 2.45 s → Unterschied ≈ 0.41 s','L: s > 0 über, s < 0 unter der Wasseroberfläche; v erst +, dann −; a = −g in der Luft, im Wasser bremst das Wasser (a > 0) bis v etwa konstant (a ≈ 0)'],'v₀ = 14 m/s · 1.43 s · 2.86 s · −14 m/s'],
- ['41','9.5 km: 52 min → 47 min','Δs = 9.5 km','v̄ alt/neu, Zeit für 13 km/h, m/min',['v̄ = 9.5/(52/60) ≈ 11.0 km/h bzw. 9.5/(47/60) ≈ 12.1 km/h','t = 9.5/13 h ≈ 43.8 min','9500/52 ≈ 183 m/min, 9500/47 ≈ 202 m/min'],'11.0 / 12.1 km/h · 43.8 min · 183 / 202 m/min'],
- ['42','Deep Space 1: in 600 Tagen 13·10³ km/h schneller','Δv = 3611 m/s, t = 5.18·10⁷ s','a, s, Reise 4.3 Lj, v_max',['\\(a=\\Delta v/t\\approx7.0\\cdot10^{-5}\\ \\mathrm{m/s^2}\\)','\\(s=\\tfrac12\\Delta v\\,t\\approx9.4\\cdot10^{10}\\ \\mathrm m\\)','C: halbe Strecke 2.03·10¹⁶ m mit g: \\(t=\\sqrt{2s/g}\\approx6.4\\cdot10^7\\ \\mathrm s\\), total ≈ 1.29·10⁸ s ≈ 4.1 Jahre','D: v = g·t ≈ 6.3·10⁸ m/s – mehr als Lichtgeschwindigkeit, also physikalisch nicht möglich (Relativitätstheorie).'],'7.0·10⁻⁵ m/s² · 9.4·10¹⁰ m · ≈ 4.1 Jahre · 6.3·10⁸ m/s (> c!)'],
- ['43','Murmel fällt von 1.2 m, springt 60 cm hoch (oben = +)','h₁ = 1.2 m, h₂ = 0.60 m','a, v vor/nach Aufprall, Zeiten',['A: in beiden Fällen a = −9.81 m/s²','B: \\(v=-\\sqrt{2\\cdot9.81\\cdot1.2}\\approx-4.85\\ \\mathrm{m/s}\\)','C: \\(t=\\sqrt{2\\cdot1.2/9.81}\\approx0.49\\ \\mathrm s\\)','D: \\(v=+\\sqrt{2\\cdot9.81\\cdot0.6}\\approx+3.43\\ \\mathrm{m/s}\\)','E: t = 3.43/9.81 ≈ 0.35 s'],'−9.81 m/s² · −4.85 m/s · 0.49 s · +3.43 m/s · 0.35 s'],
- ['44','Hammer auf dem Mond: 1.6 m in 1.4 s','s = 1.6 m, t = 1.4 s, v₀ = 0','g_Mond, Verhältnis',['\\(g_M=\\frac{2s}{t^2}=\\frac{3.2}{1.96}\\approx1.6\\ \\mathrm{m/s^2}\\)','9.81/1.63 ≈ 6'],'g_Mond ≈ 1.6 m/s², etwa 6-mal kleiner'],
- ['Rückblick Kapitel 3–4.2'],
- ['11','Flugzeug: 500 km mit 180 m/s, 500 km mit 300 m/s','s₁ = s₂ = 500 km','v̄',['t₁ = 500 000/180 ≈ 2778 s, t₂ ≈ 1667 s','v̄ = 1 000 000 m / 4444 s'],'v̄ = 225 m/s (nicht 240!)'],
- ['14','Flugzeug beschleunigt auf der Piste','v = 80 m/s, t = 45 s, a = 1.8 m/s²','a, v, t',['A: a = 80/45 ≈ 1.8 m/s²','B: v = 1.8·45 = 81 m/s','C: t = 80/1.8 ≈ 44 s'],'1.8 m/s² · 81 m/s · 44 s'],
- ['17','Rollweg des Flugzeugs','wie Aufgabe 14','s',['A: s = ½·v·t = ½·80·45 = 1800 m','B: s = ½·1.8·45² ≈ 1820 m','C: s = v²/(2a) = 6400/3.6 ≈ 1780 m'],'≈ 1.8 km in allen drei Fällen']
-];
-$('bkList').innerHTML=BK.map((b,i)=>b.length===1?`<div class="bkgrp">${b[0]}</div>`:`<details class="bk" data-i="${i}"><summary></summary><div><button class="btn" type="button">Lösung zeigen</button><div class="sv"><dl><dt>geg.</dt><dd class="g"></dd><dt>ges.</dt><dd class="z"></dd><dt>Lösung</dt><dd class="l">${b[4].map(s=>`<div>${s}</div>`).join('')}</dd><dt>Resultat</dt><dd><span class="result r"></span></dd></dl></div></div></details>`).join('');
-$('bkList').querySelectorAll('details').forEach(d=>{const b=BK[+d.dataset.i];d.querySelector('summary').textContent=`Aufgabe ${b[0]} · ${b[1]}`;d.querySelector('.g').textContent=b[2];d.querySelector('.z').textContent=b[3];d.querySelector('.r').textContent=b[5];const btn=d.querySelector('.btn');btn.addEventListener('click',()=>{const sv=d.querySelector('.sv');sv.classList.toggle('show');btn.textContent=sv.classList.contains('show')?'Lösung verbergen':'Lösung zeigen';if(!sv.dataset.m){math(sv);sv.dataset.m=1}})});
-
-drawSim();drawBrake();drawWurf();
+$("#mX").onclick=()=>$("#dM").close();
+$("#mEdit").onclick=()=>{$("#dM").close();openS(menuId)};
+$("#mUp").onclick=()=>{const ids=all().map(s=>s.id);const i=ids.indexOf(menuId);if(i>0){[ids[i-1],ids[i]]=[ids[i],ids[i-1]]}U.order=ids;save();render();$("#dM").close()};
+$("#mDel").onclick=()=>{const b=BUILT.some(x=>x.id===menuId);if(b){U.hidden.push(menuId)}else{U.subjects=U.subjects.filter(x=>x.id!==menuId);delete U.pages[menuId]}save();render();$("#dM").close();showUndo(b)};
+function showUndo(b){if(!b)return;if($("#undo"))$("#undo").remove();const d=document.createElement("button");d.id="undo";d.className="btn y";d.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;box-shadow:0 6px 18px #0004";d.textContent="Ausgeblendete Fächer wieder zeigen";d.onclick=()=>{U.hidden=[];save();render();d.remove()};document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}
+applyOver();render();
 }
 </script>
 </body>
