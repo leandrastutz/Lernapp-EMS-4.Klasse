@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Im Westen nichts Neues – Lesetagebuch</title>
+<meta name="claude:search" content="Digitales Lesetagebuch zum Roman Im Westen nichts Neues mit einer Karte pro Kapitel: eigene Notizen, Zusammenfassung in Stichpunkten, wichtige Figuren und Fragen mit Musterantworten. Beim Lesen laufend Einträge mit Seitenzahl speichern, Lese- und Lernplan bis zur Prüfung, Spoilerschutz bis zum gelesenen Kapitel, Figurenliste, Motive und Karteikarten zum Üben. Gestaltet wie ein feldgraues Notizbuch mit Mohnrot. Auch Lektürehilfe, Lesejournal, Kapitelzusammenfassung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, ernst, hilfreich – ein Lernheft, kein Poster.
+   IDEA: ein feldgraues Notizbuch eines Soldaten, Kapitel wie Einträge, mit Mohnrot für das Wichtige.
+   PICTURE: die Lesestrecke – 12 Kapitel als Etappen, gelesene gefüllt, «hier bist du» markiert.
+   COLOUR and TYPE: Feldgrau als Rahmen, Papierweiss, Mohnrot als Akzent; Zilla Slab + Atkinson Hyperlegible.
+   LAYOUT: Kopf mit Fortschritt, Reiter (Kapitel · Figuren & Motive · Karteikarten), dann Kapitelkarten in einer Spalte. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#121512);--card:light-dark(#fff,#1b201b);--ink:light-dark(#1c211c,#e8ebe4);--mute:light-dark(#5a6258,#a3ad9f);--fg:#4c5a4a;--fgd:light-dark(#3d493b,#2a3329);--red:light-dark(#b3261e,#ff8a7a);--line:light-dark(#dcdcd3,#2f382e);--soft:light-dark(#eef0ea,#222a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--fg);background:transparent;font-weight:700}
+.btn.p{background:var(--fgd);border-color:var(--fgd);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--fgd);color:#fff;padding:18px 0 22px}
+.back{color:#dfe6dc;text-decoration:none;font-weight:700;font-size:15px;display:inline-block;min-height:44px;padding:10px 0}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 0;color:#d4dcd1}
+.upto{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px;font-weight:700}
+.upto select{min-height:44px;border-radius:10px;border:0;padding:6px 10px;background:#fff;color:#1c211c;font-size:16px}
+.road{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.road button{min-height:44px;border:0;border-radius:8px;background:#ffffff22;color:#fff;font:700 15px "Zilla Slab",serif;position:relative}
+.road button.r{background:#e9ede6;color:#2a3329}
+.road button.here{background:#b3261e;color:#fff;box-shadow:0 0 0 3px #fff inset}
+.cd{margin-top:12px;display:inline-flex;gap:12px;align-items:baseline;background:#ffffff18;border:1px solid #ffffff33;border-radius:14px;padding:8px 16px}
+.cd b{font:700 clamp(26px,4vw,34px)/1 "Zilla Slab",serif;color:#ffd5cf}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#d4dcd1;margin-top:8px}
+</style>
+<header><div class="wrap">
+<a class="back" href="index.html">← Zurück zur Lernapp</a>
+<h1>Im Westen nichts Neues</h1>
+<p>Erich Maria Remarque, 1928/29 · Mein Lesetagebuch</p>
+<div class="cd" id="cd"></div>
+<label class="upto">Ich habe gelesen bis
+<select id="upto"></select></label>
+<div class="road" id="road" aria-label="Lesefortschritt nach Kapiteln"></div>
+<div class="legend"><span>⬜ gelesen</span><span>🟥 hier bist du</span><span>Inhalte nach deinem Stand bleiben verdeckt</span></div>
+</div></header>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs button{flex:none;min-height:44px;border:0;border-radius:99px;padding:6px 16px;background:transparent;font-weight:700;color:var(--mute)}
+nav.tabs button[aria-selected=true]{background:var(--fgd);color:#fff}
+</style>
+<nav class="tabs"><div class="wrap" role="tablist">
+<button role="tab" data-t="plan" aria-selected="true">🗓️ Plan bis 8.1.</button>
+<button role="tab" data-t="kap" aria-selected="false">📓 Kapitel</button>
+<button role="tab" data-t="fig" aria-selected="false">👥 Figuren & Motive</button>
+<button role="tab" data-t="kar" aria-selected="false">🃏 Karteikarten</button>
+</div></nav>
+
+<style>
+main{padding:20px 0 40px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+.ch>summary{list-style:none;display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;min-height:64px}
+.ch>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 20px "Zilla Slab",serif;background:var(--soft);color:var(--fg)}
+.ch.rd .num{background:var(--fgd);color:#fff}
+.ch h2{font-size:21px}.ch summary small{display:block;color:var(--mute);font-size:14px}
+.ch summary .st{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.ch[open] summary{border-bottom:1px solid var(--line)}
+.body{padding:16px;display:grid;gap:18px}
+.body h3{font-size:18px;color:var(--fg);margin-bottom:6px}
+.ch .body h3{color:light-dark(var(--fg),#b9c7b5)}
+.notes{display:grid;gap:10px}
+.notes label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.notes textarea,.notes input{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);font-size:16px;font-weight:400;resize:vertical}
+.notes textarea{min-height:84px}
+.saved{font-size:13px;color:var(--mute);min-height:1em}
+.lock{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute)}
+.lock .btn{margin-top:8px}
+ul.k{margin:0;padding-left:20px}ul.k li{margin:3px 0}
+.figs{display:flex;flex-wrap:wrap;gap:6px}
+.figs span{background:var(--soft);border-radius:99px;padding:3px 12px;font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+.q summary{padding:10px 12px;font-weight:700;cursor:pointer;min-height:44px}
+.q div{padding:0 12px 12px;color:var(--ink)}
+.q div::before{content:"Mögliche Antwort";display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:2px}
+.done{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.done input{width:24px;height:24px;accent-color:var(--fgd)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+</style>
+<main class="wrap">
+<style>
+.quick{background:var(--card);border:2px solid var(--fg);border-radius:16px;padding:14px;margin:0 0 18px;display:grid;gap:10px}
+.quick h2{font-size:21px}
+.qrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:10px}
+.quick label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.quick select,.quick input,.quick textarea{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);font-size:16px;font-weight:400;width:100%}
+.quick textarea{min-height:70px;resize:vertical}
+.qb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ents{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ents li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 6px 10px 12px}
+.ents .pg{font:700 16px "Zilla Slab",serif;color:var(--red);white-space:nowrap;min-width:3.6em}
+.ents .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.ents .tx small{display:block;color:var(--mute);font-size:13px}
+.ents .ac{display:flex}
+.ents .ac button{border:0;background:transparent;min-width:40px;min-height:40px;border-radius:8px;font-size:17px}
+.emp{color:var(--mute);font-size:15px}
+@media(max-width:500px){.qrow{grid-template-columns:1fr}}
+</style>
+<style>
+.pbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.pbar i{display:block;height:100%;background:var(--fgd);border-radius:99px}
+.today{background:var(--card);border:2px solid var(--red);border-radius:16px;padding:14px 16px;margin:14px 0 18px}
+.today h2{font-size:21px;color:var(--red)}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plan li{display:grid;grid-template-columns:auto 6.2em minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:52px}
+.plan li input{width:24px;height:24px;accent-color:var(--fgd)}
+.plan .dd{font:700 15px "Zilla Slab",serif;color:var(--mute);white-space:nowrap}
+.plan .tt small{display:block;color:var(--mute);font-size:14px}
+.plan li.ph{background:transparent;border:0;padding:14px 4px 2px;min-height:0;display:block;font:700 19px "Zilla Slab",serif;color:var(--fg)}
+.plan li.now{border:2px solid var(--red)}.plan li.now .dd{color:var(--red)}
+.plan li.late .dd{color:var(--red)}
+.plan li.ok .tt{color:var(--mute);text-decoration:line-through}
+.plan li.ex{background:var(--fgd);color:#fff;border:0}.plan li.ex .dd,.plan li.ex small{color:#dfe6dc}
+.plan a{color:inherit}
+</style>
+<section id="plan">
+<p style="margin-top:0">Lies ungefähr ein Kapitel pro Tag. Über Weihnachten machst du Pause, ab dem 29. Dezember wiederholst du. Hak ab, was du geschafft hast. Wenn du ein Kapitel abhakst, wird es oben auch als gelesen markiert.</p>
+<div><b id="pst"></b><div class="pbar"><i id="pbi"></i></div></div>
+<div class="today" id="tdy"></div>
+<ul class="plan" id="pl"></ul>
+</section>
+<section id="kap" hidden>
+<form class="quick" id="qf">
+<h2 id="qh">📍 Neuer Eintrag beim Lesen</h2>
+<div class="qrow"><label>Kapitel<select id="qc"></select></label><label>Seite<input id="qp" type="number" min="1" max="999" inputmode="numeric" placeholder="z. B. 184"></label></div>
+<label>Was ist dir aufgefallen?<textarea id="qt" required placeholder="z. B. Tjaden fragt, wie ein Land ein anderes beleidigen kann"></textarea></label>
+<div class="qb"><button class="btn p" type="submit" id="qs">Eintragen</button><button class="btn" type="button" id="qx" hidden>Abbrechen</button><span class="saved" id="qm" aria-live="polite"></span></div>
+</form>
+<div class="tools"><button class="btn" id="copy">📋 Alle Notizen kopieren</button><span class="saved" id="cmsg" aria-live="polite"></span></div>
+<div id="chs"></div>
+<p style="color:var(--mute);font-size:14px">Deine Notizen werden nur in diesem Browser gespeichert. Mit «Alle Notizen kopieren» kannst du sie sichern, z. B. in ein Dokument.</p>
+</section>
+
+<style>
+.fl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fc h3{font-size:19px}.fc .r{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.fc p{margin:4px 0;font-size:16px}
+.fc .hid{color:var(--mute);font-size:14px;font-style:italic}
+.sec2{margin:26px 0 10px;font-size:24px}
+</style>
+<section id="fig" hidden>
+<h2 class="sec2" style="margin-top:0">Figuren</h2>
+<div class="fl" id="fl"></div>
+<h2 class="sec2">Motive & Themen</h2>
+<div class="fl" id="ml"></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:240px;display:grid;align-content:center;gap:12px;text-align:center}
+.card .tag{font-size:14px;color:var(--mute);font-weight:700}
+.card .qq{font:700 clamp(20px,3vw,26px)/1.25 "Zilla Slab",serif}
+.card .aa{border-top:2px solid var(--line);padding-top:12px;text-align:left}
+.kc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+</style>
+<section id="kar" hidden>
+<p style="margin-top:0">Fragen aus allen Kapiteln, die du schon gelesen hast. Überlege zuerst selbst und deck dann die Antwort auf.</p>
+<div class="card" id="card" aria-live="polite"></div>
+<div class="kc"><button class="btn" id="kPrev">← Zurück</button><button class="btn p" id="kShow">Antwort zeigen</button><button class="btn" id="kNext">Weiter →</button><button class="btn" id="kMix">🔀 Mischen</button></div>
+</section>
+</main>
+
+<script>
+{
+const C=[
+{t:"Hinter der Front",s:"Doppelte Portionen, Kantorek, Besuch bei Kemmerich",
+k:["Die 2. Kompanie kommt aus der Front zurück: Von 150 Mann sind nur 80 übrig – deshalb gibt es doppelte Portionen.","Paul Bäumer (19) stellt seine Gruppe vor: Schulfreunde Kropp, Müller, Leer und die älteren Tjaden, Haie Westhus, Detering, Katczinsky (Kat).","Rückblick: Lehrer Kantorek hat die ganze Klasse mit patriotischen Reden zum freiwilligen Kriegsdienst gedrängt.","Josef Behm wollte nicht und ging trotzdem mit – er fiel als einer der Ersten.","Die Jungen verlieren das Vertrauen in die Erwachsenen und ihre «Ideale».","Besuch bei Franz Kemmerich im Lazarett: Bein amputiert, er wird sterben. Müller interessiert sich vor allem für Kemmerichs gute Stiefel."],
+f:["Paul Bäumer","Albert Kropp","Müller","Tjaden","Kat","Kantorek","Kemmerich","Josef Behm"],
+q:[["Welche Schuld trägt Kantorek in den Augen der jungen Soldaten?","Er hat sie mit Begriffen wie Vaterland und Pflicht zum Krieg gedrängt. Die Erwachsenen hätten Orientierung geben sollen – stattdessen hat ihr Weltbild beim ersten Toten (Behm) versagt. Die Jungen fühlen sich verraten."],["Warum wirkt Müllers Interesse an Kemmerichs Stiefeln nicht einfach herzlos?","Im Krieg zählt das Praktische: Gute Stiefel können über Leben und Tod entscheiden. Es zeigt, wie der Krieg Gefühle zurückdrängt – nicht, dass Müller ein schlechter Mensch ist."],["Was erfährt man über die Erzählperspektive?","Paul erzählt als Ich-Erzähler, oft im Präsens und in der «Wir»-Form – er spricht für eine ganze Generation."]]},
+{t:"Kemmerichs Tod",s:"Erinnerung an Himmelstoss, Verlust der Jugend",
+k:["Paul denkt über seine Generation nach: Sie hatte noch kein eigenes Leben aufgebaut – der Krieg nimmt ihr alles, was sie hätte werden können.","Rückblick auf die Ausbildung: Unteroffizier Himmelstoss (im Zivilleben Briefträger) schikaniert die Rekruten, besonders Paul und seine Freunde.","Die Ausbildung macht sie hart, misstrauisch – aber sie lernen Kameradschaft.","Paul sitzt bei Kemmerich, als dieser stirbt. Der Arzt hat kaum Zeit, die Toten werden schnell ersetzt.","Paul bringt Müller die Stiefel."],
+f:["Paul","Kemmerich","Himmelstoss","Müller"],
+q:[["Warum ist der Krieg für die jungen Soldaten schlimmer als für die älteren?","Die Älteren haben Beruf, Frau, Familie – ein Leben, zu dem sie zurückkehren können. Die Jungen hatten nur die Schule und ihre Träume, die der Krieg zerstört hat. Sie wissen nicht, wohin sie zurückkehren sollen."],["Was zeigt die Szene mit dem sterbenden Kemmerich über den Krieg?","Ein Leben ist nichts wert: Der Arzt ist überlastet, der Sanitäter will das Bett frei haben, der Tod wird Routine. Paul fühlt Trauer, aber auch Leere."]]},
+{t:"Kat und Himmelstoss",s:"Rekruten, Kats Organisationstalent, die Rache",
+k:["Junge Rekruten kommen als Ersatz. Kat besorgt Brot und Pferdefleisch – er hat einen Riecher für Essen und Unterkunft.","Kat ist Vorbild: erfahren, praktisch, fürsorglich. Seine Autorität beruht auf Können und Vertrauen.","Diskussion über Macht: Wer Macht bekommt, missbraucht sie leicht (Himmelstoss).","Kropp schlägt vor: Die Minister sollten den Krieg selbst untereinander austragen.","Rückblick: Himmelstoss quält die Bettnässer Tjaden und Kindervater.","Die Rache: Vor der Abfahrt an die Front verprügeln Paul und seine Freunde Himmelstoss unter einem Bettlaken."],
+f:["Kat","Himmelstoss","Tjaden","Kropp","Haie Westhus"],
+q:[["Wie unterscheiden sich Kat und Himmelstoss in ihrer Autorität?","Kat: natürliche Autorität durch Erfahrung, Können und Fürsorge – man folgt ihm freiwillig. Himmelstoss: formale Autorität durch seinen Rang, er missbraucht Macht und wird verachtet."],["Was will Kropps Vorschlag mit den Ministern deutlich machen?","Diejenigen, die den Krieg beschliessen, kämpfen nicht selbst. Die einfachen Soldaten zahlen den Preis für Entscheidungen anderer."]]},
+{t:"Schanzen an der Front",s:"Nachteinsatz, Pferde, Friedhof, Gasangriff",
+k:["Die Gruppe muss nachts an der Front Stacheldraht verlegen (schanzen).","Paul beschreibt die Erde als Schutz und «Mutter» des Soldaten; Instinkte retten Leben.","Verwundete Pferde schreien entsetzlich – Detering (Bauer) leidet besonders darunter.","Paul kümmert sich um einen verängstigten Rekruten.","Beschuss auf einem Friedhof: Särge werden aufgerissen, Tote werfen sich über Lebende – Gasangriff, Masken.","Ein schwer verwundeter Rekrut: Kat will ihn erschiessen, um ihm Qualen zu ersparen – es kommen aber Leute dazu."],
+f:["Paul","Kat","Detering","Rekruten"],
+q:[["Welche Bedeutung hat die Erde für die Soldaten?","Sie ist Schutz, Zuflucht und fast wie eine Mutter: Im Beschuss pressen sie sich an sie. Der Soldat wird zum Tier, das von Instinkten gesteuert wird."],["Warum ist die Szene mit den Pferden so wichtig?","Die Pferde sind unschuldig und können nichts für den Krieg. Ihr Leiden zeigt die Grausamkeit und Sinnlosigkeit besonders deutlich."],["Wie ist Kats Absicht beim verwundeten Rekruten zu bewerten?","Aus Mitleid will er ihm einen langen, qualvollen Tod ersparen. Es zeigt, wie der Krieg normale moralische Massstäbe verschiebt."]]},
+{t:"Himmelstoss an der Front",s:"Läuse, Zukunftsträume, die Gans",
+k:["Himmelstoss kommt an die Front. Tjaden beleidigt ihn offen, Kropp ebenfalls – beide bekommen leichten Arrest.","Gespräch: Was würdet ihr im Frieden tun? Haie will lieber beim Militär bleiben als zurück ins Moor.","Paul und Kropp merken: Die Schulbildung ist nutzlos geworden – sie wissen nicht, was sie nach dem Krieg sollen.","Kat und Paul stehlen eine Gans und braten sie nachts – eine der schönsten Szenen der Freundschaft."],
+f:["Himmelstoss","Tjaden","Kropp","Haie","Kat","Paul"],
+q:[["Warum können sich Paul und Kropp kein Leben nach dem Krieg vorstellen?","Sie sind direkt von der Schulbank in den Krieg gekommen. Ihr Wissen hilft nicht, und der Krieg hat sie innerlich so verändert, dass ein normales Leben fremd wirkt («verlorene Generation»)."],["Was zeigt die Gänse-Szene?","Die tiefe Kameradschaft zwischen Kat und Paul: Wärme, Vertrauen und Geborgenheit mitten im Krieg."]]},
+{t:"Die Offensive",s:"Trommelfeuer, Ratten, Angriff, Haies Tod",
+k:["Särge stehen bereit – ein schlechtes Zeichen. Tagelanges Trommelfeuer im Unterstand, Ratten, Hunger.","Ein Rekrut dreht durch und will hinaus. Die Männer sind zermürbt.","Angriff und Gegenangriff: Die Soldaten werden zu «Tieren», die nur noch töten, um zu überleben.","Himmelstoss ist feige – Paul schlägt ihn und treibt ihn in den Kampf.","Paul erinnert sich an stille Bilder der Heimat, die ihm fremd geworden sind.","Haie Westhus wird tödlich verwundet. Von der Kompanie sind am Ende nur noch 32 Mann übrig."],
+f:["Paul","Himmelstoss","Haie Westhus","Kat","Rekruten"],
+q:[["Wie verändern sich die Soldaten im Angriff?","Sie handeln nicht mehr als Menschen, sondern wie Tiere – automatisch, ohne Gedanken, nur um zu überleben. Der Feind ist kein Mensch, sondern der Tod, der auf sie zukommt."],["Warum erinnert sich Paul gerade jetzt an die Heimat?","Die Erinnerungen sind ruhig und schön, aber er spürt, dass er nicht mehr dazugehört. Sie zeigen den Verlust der Jugend."]]},
+{t:"Ruhe und Heimaturlaub",s:"Französinnen, Urlaub zu Hause, Kemmerichs Mutter",
+k:["Ruhezeit: Himmelstoss ist plötzlich freundlich. Paul, Kropp und Leer schwimmen nachts zu französischen Frauen und bringen Essen mit.","Paul bekommt 17 Tage Heimaturlaub. Die Mutter ist schwer krank (Krebs).","Zu Hause fühlt er sich fremd: Niemand versteht den Krieg, Stammtischmänner erklären ihm die Strategie, ein Major verlangt Grussvorschriften.","Kantorek muss jetzt selbst als Landsturmmann dienen – geschliffen von seinem ehemaligen Schüler Mittelstaedt.","Paul besucht Kemmerichs Mutter und lügt: Ihr Sohn sei sofort und ohne Schmerzen gestorben.","Er bereut fast, auf Urlaub gefahren zu sein."],
+f:["Paul","Mutter","Vater","Kantorek","Mittelstaedt","Frau Kemmerich"],
+q:[["Warum fühlt sich Paul zu Hause fremd?","Die Menschen in der Heimat haben eine falsche, heldenhafte Vorstellung vom Krieg. Paul kann nicht darüber sprechen. Er gehört nicht mehr in sein altes Leben – seine Heimat ist jetzt die Front und die Kameraden."],["Warum lügt Paul Kemmerichs Mutter an?","Er will sie schonen. Die Wahrheit über das Leiden würde ihr nicht helfen. Gleichzeitig zeigt es, wie unüberbrückbar die Kluft zwischen Front und Heimat ist."]]},
+{t:"Im Heidelager",s:"Russische Gefangene, Besuch von Vater und Schwester",
+k:["Paul ist in einem Ausbildungslager in der Heide, neben einem Lager für russische Kriegsgefangene.","Die Russen sind ausgehungert, krank und gedemütigt – Paul sieht in ihnen Menschen, keine Feinde.","Er erkennt: Ein Befehl macht Menschen zu Feinden – ein anderer Befehl könnte sie zu Freunden machen.","Vater und Schwester besuchen ihn. Paul erfährt, dass die Mutter ins Krankenhaus muss.","Er teilt die Kartoffelpuffer der Mutter mit den Russen."],
+f:["Paul","russische Gefangene","Vater","Schwester"],
+q:[["Was erkennt Paul beim Anblick der russischen Gefangenen?","Feindschaft ist willkürlich – sie entsteht durch Befehle von oben. Die Russen sind einfache Menschen wie er. Diese Einsicht bereitet die Duval-Episode vor."]]},
+{t:"Kaiser und Granattrichter",s:"Kaiserbesuch, Kriegsursachen, Gérard Duval",
+k:["Besuch des Kaisers: neue Uniformen, die danach wieder abgegeben werden müssen. Der Kaiser wirkt klein und gewöhnlich.","Diskussion über die Ursachen des Krieges: Die einfachen Leute auf beiden Seiten wollen keinen Krieg. Tjadens naive Fragen entlarven die leeren Begründungen.","Paul verirrt sich auf Patrouille und liegt in einem Granattrichter.","Er ersticht den Franzosen Gérard Duval (Typograph, Frau und Kind), der langsam stirbt.","Paul fühlt Schuld, bittet um Vergebung und verspricht, der Familie zu helfen und gegen den Krieg zu kämpfen.","Zurück bei den Kameraden relativiert er alles: Kat und Albert zeigen ihm Scharfschützen, die stolz Treffer zählen."],
+f:["Paul","Tjaden","Kropp","Kat","Gérard Duval"],
+q:[["Welche Rolle spielen Tjadens Fragen?","Er stellt scheinbar dumme, aber treffende Fragen (z. B. wie ein Land ein anderes beleidigen kann). Sie zeigen, dass Ehre und Vaterland leere Begriffe sind und der einfache Soldat keinen Grund zum Töten hat."],["Wie unterscheidet sich die Duval-Episode vom bisherigen Krieg?","Bisher war der Feind anonym, getötet wurde aus der Distanz und schnell. Hier tötet Paul von Hand, sieht den Mann stundenlang sterben und erfährt seinen Namen, Beruf und seine Familie. Der Feind wird zum Menschen."],["Warum relativiert Paul seine Vorsätze danach?","Verdrängung ist ein Schutzmechanismus: An der Front kann man nicht überleben, wenn man jeden Toten so an sich heranlässt. Der Krieg stumpft ab."]]},
+{t:"Das Dorf und das Lazarett",s:"Festessen, Verwundung, Albert verliert sein Bein",
+k:["Acht Mann bewachen ein verlassenes Dorf mit Proviantlager. Sie richten sich gemütlich ein und kochen ein Festessen mit Spanferkeln – sogar unter Beschuss.","Bei der Räumung eines Dorfes werden Paul und Albert verwundet.","Im Lazarettzug simuliert Paul Fieber, um bei Albert zu bleiben.","Im katholischen Lazarett: das «Sterbezimmer», Josef Hamacher, Peter, Lewandowski und seine Frau.","Albert wird das Bein amputiert, er will nicht mehr leben.","Paul erkennt: Das Lazarett zeigt, was der Krieg wirklich ist."],
+f:["Paul","Albert Kropp","Kat","Tjaden","Josef Hamacher","Lewandowski"],
+q:[["Wie gehen die Soldaten mit der Zeit im Dorf um?","Sie geniessen sie wie Urlaub, leben ganz im Moment und schaffen sich Normalität (Essen, Schlaf, Komfort) – mit Galgenhumor."],["Was zeigt der Kontrast zwischen Dorf und Lazarett?","Ruhe und Glück sind im Krieg nur kurz und trügerisch. Das Schicksal ist zufällig, der Krieg holt sie immer ein. Im Lazarett sieht man die wahren Folgen: Verstümmelung und Tod."]]},
+{t:"Das Ende der Gruppe",s:"Detering, Müller, Leer, Kat",
+k:["Die Soldaten sind abgestumpft, der Krieg ist Alltag. Das Ende des Krieges ist absehbar, Deutschland ist unterlegen (Panzer, Amerikaner, Hunger).","Detering sieht einen Kirschbaum, bekommt Heimweh und desertiert – er wird gefasst.","Müller stirbt. Seine Stiefel (einst Kemmerichs) gehen an Paul.","Leutnant Bertinck und Leer fallen.","Kat wird am Bein verwundet. Paul trägt ihn zum Verbandsplatz – unterwegs trifft ein Splitter Kat am Kopf. Er ist tot, als sie ankommen."],
+f:["Paul","Kat","Detering","Müller","Leer","Bertinck"],
+q:[["Welche Bedeutung haben die Stiefel?","Sie wandern von Kemmerich zu Müller zu Paul. Jeder Träger stirbt – sie stehen für die Austauschbarkeit der Soldaten und kündigen Pauls Tod an."],["Warum trifft Kats Tod Paul so hart?","Kat war Freund, Vaterfigur und Halt. Mit ihm verliert Paul seinen letzten wichtigen Kameraden und jeden inneren Halt."]]},
+{t:"Herbst 1918",s:"Paul allein, Pauls Tod",
+k:["Paul ist als Einziger seiner Klasse noch an der Front. Er ist erschöpft und leer.","Er denkt über die Zukunft nach: Seine Generation wird von niemandem verstanden werden und nicht mehr Fuss fassen können.","Im Oktober 1918 fällt Paul – an einem so ruhigen Tag, dass der Heeresbericht nur meldete, im Westen gebe es nichts Neues.","Sein Gesicht wirkt ruhig, fast zufrieden."],
+f:["Paul"],
+q:[["Was bedeutet der Titel des Romans?","Er stammt aus dem Heeresbericht am Tag von Pauls Tod: Ein Menschenleben ist für die Kriegsführung so unwichtig, dass es nicht einmal erwähnt wird. Bitter-ironisch."],["Warum wechselt die Erzählperspektive am Ende?","Paul ist tot und kann nicht mehr erzählen. Ein anonymer Erzähler berichtet nüchtern – das macht seinen Tod noch eindrücklicher."]]}
+];
+const F=[
+{n:"Paul Bäumer",r:"Ich-Erzähler, 19 Jahre, Gymnasiast",i:1,p:["Schreibt Gedichte, sensibel und nachdenklich.","Ist durch Kantorek freiwillig in den Krieg gegangen."],e:[[7,"Fühlt sich auf Heimaturlaub fremd."],[9,"Tötet Gérard Duval und fühlt sich schuldig."],[12,"Fällt im Oktober 1918."]]},
+{n:"Stanislaus Katczinsky (Kat)",r:"ca. 40, Schuster, Anführer der Gruppe",i:1,p:["Erfahren, praktisch, kann alles besorgen.","Vaterfigur und engster Freund von Paul."],e:[[11,"Stirbt, als Paul ihn verwundet zum Verbandsplatz trägt."]]},
+{n:"Albert Kropp",r:"Klassenkamerad, «der klarste Denker»",i:1,p:["Klug, kritisch, denkt über Macht und Krieg nach."],e:[[10,"Wird verwundet, sein Bein wird amputiert."]]},
+{n:"Müller",r:"Klassenkamerad",i:1,p:["Praktisch, lernt noch für Prüfungen. Erbt Kemmerichs Stiefel."],e:[[11,"Stirbt; die Stiefel gehen an Paul."]]},
+{n:"Leer",r:"Klassenkamerad",i:1,p:["Erfahren mit Mädchen, hat einen Vollbart."],e:[[11,"Fällt."]]},
+{n:"Tjaden",r:"Schlosser, schmächtig, isst enorm viel",i:1,p:["Hasst Himmelstoss, frech und direkt."],e:[[9,"Entlarvt mit naiven Fragen die Kriegsbegründungen."]]},
+{n:"Haie Westhus",r:"Torfstecher, sehr stark",i:1,p:["Einfach und gutmütig; will lieber beim Militär bleiben als ins Moor zurück."],e:[[6,"Wird tödlich verwundet."]]},
+{n:"Detering",r:"Bauer, denkt an Hof und Frau",i:1,p:["Leidet unter dem Schicksal der Pferde."],e:[[11,"Desertiert aus Heimweh und wird gefasst."]]},
+{n:"Franz Kemmerich",r:"Klassenkamerad",i:1,p:["Liegt mit amputiertem Bein im Lazarett."],e:[[2,"Stirbt; Paul ist bei ihm."]]},
+{n:"Kantorek",r:"Klassenlehrer",i:1,p:["Hat die Klasse zum freiwilligen Kriegsdienst gedrängt – Symbol der verantwortungslosen Erwachsenen."],e:[[7,"Muss selbst als Landsturmmann dienen."]]},
+{n:"Himmelstoss",r:"Unteroffizier, im Zivilleben Briefträger",i:2,p:["Schikaniert die Rekruten, missbraucht seine Macht."],e:[[3,"Wird von Paul und seinen Freunden verprügelt."],[6,"Zeigt sich im Angriff feige."],[7,"Wird plötzlich freundlich."]]},
+{n:"Gérard Duval",r:"französischer Soldat, Typograph",i:9,p:["Hat Frau und Kind; wird von Paul im Granattrichter getötet."],e:[]}
+];
+const M=[
+{n:"Verlorene Generation",i:1,d:"Die jungen Soldaten verlieren ihre Jugend, ihre Zukunft und den Glauben an die Erwachsenen."},
+{n:"Kameradschaft",i:1,d:"Die Gruppe ersetzt Familie und Heimat – oft das Einzige, was Halt gibt."},
+{n:"Kemmerichs Stiefel",i:1,d:"Wandern von Soldat zu Soldat und stehen für die Austauschbarkeit der Menschen.",x:[11,"Kemmerich → Müller → Paul: Jeder Träger stirbt."]},
+{n:"Autorität",i:1,d:"Kantorek, Himmelstoss, der Kaiser stehen gegen Kat: Macht durch Rang gegen Achtung durch Können."},
+{n:"Entfremdung von der Heimat",i:7,d:"Auf Urlaub gehört Paul nicht mehr dazu; niemand versteht den Krieg."},
+{n:"Feindbild",i:8,d:"Die Russen und Duval zeigen: Der Feind ist ein Mensch wie man selbst."},
+{n:"Hintergrund",i:1,d:"Remarque (1898–1970) war selbst Soldat und wurde 1917 verwundet. Der Roman erschien 1928 als Fortsetzungsroman, 1929 als Buch und wurde ein Welterfolg. 1933 verbrannten die Nationalsozialisten das Buch."},
+{n:"Erde und Natur",i:4,d:"Die Erde schützt den Soldaten; Natur (Pappeln, Schmetterlinge, Kirschblüten) erinnert an ein anderes Leben."}
+];
+const EXAM="2027-01-08";
+const P=[
+["h","Lesen"],
+["r1","2026-12-12","Kapitel 1 lesen","Behm, Kantorek, Kemmerich – Figuren notieren",1],
+["r2","2026-12-13","Kapitel 2 lesen","Kemmerichs Tod, Himmelstoss",2],
+["r3","2026-12-14","Kapitel 3 lesen","Kat und Himmelstoss",3],
+["r4","2026-12-15","Kapitel 4 lesen","Schanzen, Pferde, Friedhof",4],
+["r5","2026-12-16","Kapitel 5 lesen","Zukunftsträume, die Gans",5],
+["r6","2026-12-17","Kapitel 6 lesen","Langes Kapitel – darf bis morgen dauern",6],
+["x1","2026-12-18","Puffertag","Kapitel 6 fertig lesen oder nachholen"],
+["r7","2026-12-19","Kapitel 7 lesen","Heimaturlaub – auch ein langes Kapitel",7],
+["x2","2026-12-20","Puffertag","Kapitel 7 fertig lesen, Einträge ergänzen"],
+["r8","2026-12-21","Kapitel 8 lesen","Russische Gefangene",8],
+["r9","2026-12-22","Kapitel 9 lesen","Kaiserbesuch, Duval",9],
+["r10","2026-12-23","Kapitel 10 lesen","Dorf und Lazarett",10],
+["h","Weihnachtspause 24.–26.12."],
+["r11","2026-12-27","Kapitel 11 lesen","Das Ende der Gruppe",11],
+["r12","2026-12-28","Kapitel 12 lesen","Schluss und Titel",12],
+["h","Lernen und wiederholen"],
+["l1","2026-12-29","Figuren und Motive","Tab «Figuren & Motive» durchlesen, zu jeder Figur 2 Sätze aus dem Kopf sagen"],
+["l2","2026-12-30","Karteikarten Kapitel 1–6","Alle Fragen beantworten, schwierige notieren"],
+["l3","2027-01-02","Karteikarten Kapitel 7–12","Dasselbe für die zweite Hälfte"],
+["l4","2027-01-03","Themen","Verlorene Generation, Kameradschaft, Autorität, Feindbild, Heimat – je ein Beispiel mit Seite"],
+["l5","2027-01-04","Erzählweise und Hintergrund","Ich-Erzähler, Präsens, Wir-Form, Schluss mit anderer Perspektive; Remarque, 1929, Bücherverbrennung 1933"],
+["l6","2027-01-05","Eigene Einträge lesen","Alle Notizen kopieren und durchlesen, die wichtigsten Stellen markieren"],
+["l7","2027-01-06","Probeprüfung","Karteikarten mischen, 3 Fragen schriftlich ausformulieren"],
+["l8","2027-01-07","Locker wiederholen","Schwierige Karten nochmals, früh schlafen"],
+["ex","2027-01-08","Prüfung","Viel Erfolg! 🍀"]
+];
+const KEY="iwnn-v1";let S={upto:0,done:{},n:{},show:{},e:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.e))S.e=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FIELDS=[["w","Was passiert? (Stichworte)","textarea"],["p","Wichtige Personen in diesem Kapitel","input"],["g","Meine Gedanken, Fragen, was mich bewegt","textarea"],["s","Wichtige Stelle (Seite + worum es geht)","input"]];
+
+$("#upto").innerHTML=`<option value="0">noch nicht angefangen</option>`+C.map((c,i)=>`<option value="${i+1}">Kapitel ${i+1}</option>`).join("");
+$("#upto").value=S.upto;
+$("#upto").onchange=e=>{S.upto=+e.target.value;save();renderAll()};
+
+function road(){$("#road").innerHTML=C.map((c,i)=>{const n=i+1;return `<button class="${n<S.upto?"r":n===S.upto?"here":""}" data-go="${n}" aria-label="Kapitel ${n}${n<=S.upto?", gelesen":""}">${n}</button>`}).join("")}
+$("#road").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;tab("kap");const d=document.getElementById("c"+b.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})};
+
+function chapters(){
+ $("#chs").innerHTML=C.map((c,i)=>{const n=i+1,ok=n<=S.upto||S.show[n],nt=S.n[n]||{},has=Object.values(nt).some(v=>v&&v.trim());
+ return `<details class="ch ${n<=S.upto?"rd":""}" id="c${n}"><summary><span class="num">${n}</span><span><h2>Kapitel ${n}${ok?": "+esc(c.t):""}</h2><small>${ok?esc(c.s):"Noch nicht gelesen – Inhalt verdeckt"}</small></span><span class="st">${(()=>{const k=S.e.filter(x=>x.c===n).length;return [k?"📍 "+k:"",has?"✏️":""].filter(Boolean).join(" · ")})()}</span></summary>
+ <div class="body">
+ <div><h3>📍 Meine Einträge beim Lesen</h3>${ents(n)}</div>
+ <div><h3>✏️ Mein Lesetagebuch</h3><div class="notes">${FIELDS.map(([k,l,t])=>t==="textarea"?`<label>${l}<textarea data-n="${n}" data-k="${k}">${esc(nt[k])}</textarea></label>`:`<label>${l}<input data-n="${n}" data-k="${k}" value="${esc(nt[k])}"></label>`).join("")}<span class="saved" id="sv${n}"></span></div></div>
+ ${ok?`<div><h3>📌 Das Wichtigste in Stichpunkten</h3><ul class="k">${c.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div><h3>👥 Figuren</h3><div class="figs">${c.f.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+ <div><h3>❓ Fragen zum Kapitel</h3>${c.q.map(([q,a])=>`<details class="q"><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join("")}</div>`
+ :`<div class="lock">🔒 Zusammenfassung, Figuren und Fragen sind verdeckt, damit du nichts vorweg erfährst.<br><button class="btn" data-sh="${n}">Trotzdem zeigen</button></div>`}
+ <label class="done"><input type="checkbox" data-dn="${n}" ${n<=S.upto?"checked":""}> Kapitel gelesen</label>
+ </div></details>`}).join("");
+}
+/* ---------- Einträge beim Lesen ---------- */
+const byPage=(a,b)=>(a.p||9999)-(b.p||9999)||a.at-b.at;
+const when=t=>new Date(t).toLocaleDateString("de-CH",{day:"numeric",month:"numeric"})+" "+new Date(t).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});
+function ents(n){const l=S.e.filter(x=>x.c===n).sort(byPage);return l.length?`<ul class="ents">${l.map(x=>`<li><span class="pg">${x.p?"S. "+x.p:"–"}</span><span class="tx">${esc(x.t)}<small>${when(x.at)}</small></span><span class="ac"><button type="button" data-ed="${x.id}" aria-label="Eintrag bearbeiten">✏️</button><button type="button" data-del="${x.id}" aria-label="Eintrag löschen">🗑️</button></span></li>`).join("")}</ul>`:`<p class="emp">Noch keine Einträge. Oben kannst du beim Lesen jederzeit etwas mit Seitenzahl eintragen.</p>`}
+let editE=null;
+const curCh=()=>Math.min(Math.max(S.upto+1,1),12);
+function qReset(){editE=null;$("#qf").reset();$("#qc").value=curCh();$("#qh").textContent="📍 Neuer Eintrag beim Lesen";$("#qs").textContent="Eintragen";$("#qx").hidden=true}
+$("#qc").innerHTML=C.map((c,i)=>`<option value="${i+1}">Kapitel ${i+1}</option>`).join("");
+$("#qf").addEventListener("submit",e=>{e.preventDefault();const t=$("#qt").value.trim();if(!t)return;const c=+$("#qc").value,p=parseInt($("#qp").value)||null;
+ if(editE){const x=S.e.find(y=>y.id===editE);if(x)Object.assign(x,{c,p,t})}else S.e.push({id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),c,p,t,at:Date.now()});
+ const wasEdit=!!editE;save();const lastP=$("#qp").value;qReset();$("#qc").value=c;if(lastP&&!wasEdit)$("#qp").value=lastP;chapters();const d=document.getElementById("c"+c);d.open=true;$("#qm").textContent=`✓ Gespeichert bei Kapitel ${c}`;setTimeout(()=>$("#qm").textContent="",2500);$("#qt").focus()});
+$("#qx").onclick=qReset;
+$("#chs").addEventListener("click",e=>{const ed=e.target.closest("[data-ed]"),dl=e.target.closest("[data-del]");
+ if(ed){const x=S.e.find(y=>y.id===ed.dataset.ed);if(!x)return;editE=x.id;$("#qc").value=x.c;$("#qp").value=x.p||"";$("#qt").value=x.t;$("#qh").textContent="✏️ Eintrag bearbeiten";$("#qs").textContent="Speichern";$("#qx").hidden=false;$("#qf").scrollIntoView({behavior:"smooth",block:"center"});$("#qt").focus()}
+ if(dl){const i=S.e.findIndex(y=>y.id===dl.dataset.del);if(i<0)return;const [old]=S.e.splice(i,1);save();chapters();document.getElementById("c"+old.c).open=true;$("#qm").innerHTML=`Eintrag gelöscht. <button type="button" class="btn" id="undo">Rückgängig</button>`;$("#undo").onclick=()=>{S.e.push(old);save();chapters();document.getElementById("c"+old.c).open=true;$("#qm").textContent="✓ Wiederhergestellt"}}
+});
+let tm;
+$("#chs").addEventListener("input",e=>{const t=e.target;if(!t.dataset.k)return;const n=t.dataset.n;(S.n[n]=S.n[n]||{})[t.dataset.k]=t.value;clearTimeout(tm);tm=setTimeout(()=>{save();$("#sv"+n).textContent="✓ gespeichert"},400)});
+$("#chs").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(b){S.show[b.dataset.sh]=1;save();const n=b.dataset.sh;chapters();document.getElementById("c"+n).open=true}});
+$("#chs").addEventListener("change",e=>{const c=e.target.closest("[data-dn]");if(!c)return;const n=+c.dataset.dn;S.upto=c.checked?Math.max(S.upto,n):n-1;save();$("#upto").value=S.upto;road();chapters();figs();deck();plan();document.getElementById("c"+n).open=true});
+
+function figs(){
+ const u=S.upto;
+ $("#fl").innerHTML=F.map(f=>f.i<=u?`<div class="fc"><h3>${esc(f.n)}</h3><div class="r">${esc(f.r)} · ab Kapitel ${f.i}</div>${f.p.map(x=>`<p>${esc(x)}</p>`).join("")}${f.e.filter(x=>x[0]<=u).map(x=>`<p><b>Kap. ${x[0]}:</b> ${esc(x[1])}</p>`).join("")}${f.e.some(x=>x[0]>u)?`<p class="hid">Mehr erfährst du in späteren Kapiteln.</p>`:""}</div>`:`<div class="fc"><h3>🔒 Neue Figur</h3><p class="hid">Taucht in Kapitel ${f.i} auf.</p></div>`).join("");
+ $("#ml").innerHTML=M.filter(m=>m.i<=u).map(m=>`<div class="fc"><h3>${esc(m.n)}</h3><div class="r">ab Kapitel ${m.i}</div><p>${esc(m.d)}</p>${m.x&&m.x[0]<=u?`<p><b>Kap. ${m.x[0]}:</b> ${esc(m.x[1])}</p>`:""}</div>`).join("")||`<p class="hid">Lies das erste Kapitel, dann erscheinen hier die Motive.</p>`;
+}
+
+let D=[],di=0,shown=false;
+function deck(mix){D=[];C.forEach((c,i)=>{if(i+1<=S.upto)c.q.forEach(q=>D.push({n:i+1,q:q[0],a:q[1]}))});if(mix)for(let i=D.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[D[i],D[j]]=[D[j],D[i]]}di=Math.min(di,Math.max(0,D.length-1));shown=false;card()}
+function card(){const el=$("#card");if(!D.length){el.innerHTML=`<div class="qq">Noch keine Karten</div><p>Stell oben ein, bis wohin du gelesen hast.</p>`;return}const d=D[di];el.innerHTML=`<div class="tag">Kapitel ${d.n} · Karte ${di+1} von ${D.length}</div><div class="qq">${esc(d.q)}</div>${shown?`<div class="aa">${esc(d.a)}</div>`:""}`;$("#kShow").textContent=shown?"Antwort verbergen":"Antwort zeigen"}
+$("#kShow").onclick=()=>{shown=!shown;card()};
+$("#kNext").onclick=()=>{if(D.length){di=(di+1)%D.length;shown=false;card()}};
+$("#kPrev").onclick=()=>{if(D.length){di=(di-1+D.length)%D.length;shown=false;card()}};
+$("#kMix").onclick=()=>{di=0;deck(true)};
+document.addEventListener("keydown",e=>{if($("#kar").hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight")$("#kNext").click();if(e.key==="ArrowLeft")$("#kPrev").click();if(e.key===" "){e.preventDefault();$("#kShow").click()}});
+
+/* ---------- Plan ---------- */
+const td=new Date();const TODAY=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,"0")}-${String(td.getDate()).padStart(2,"0")}`;
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const dtxt=s=>pd(s).toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"});
+const isOk=it=>it[4]?it[4]<=S.upto:!!(S.plan||{})[it[0]];
+function plan(){
+ const items=P.filter(x=>x[0]!=="h"&&x[0]!=="ex"),done=items.filter(isOk).length;
+ const left=Math.round((pd(EXAM)-pd(TODAY))/864e5);
+ $("#cd").innerHTML=left>0?`<b>${left} Tage</b><span>bis zur Prüfung am Fr, 8. Januar</span>`:left===0?`<b>Heute!</b><span>Prüfung – viel Erfolg</span>`:`<b>✓</b><span>Prüfung vorbei</span>`;
+ $("#pst").textContent=`${done} von ${items.length} Schritten geschafft`;$("#pbi").style.width=Math.round(done/items.length*100)+"%";
+ const open=items.filter(x=>!isOk(x));const late=open.filter(x=>x[1]<TODAY),now=P.filter(x=>x[1]===TODAY&&x[0]!=="h"),next=open.find(x=>x[1]>=TODAY);
+ let t=now.length?now:next?[next]:[];
+ $("#tdy").innerHTML=`<h2>${now.length?"Heute dran":"Als Nächstes"}</h2>`+(t.length?t.map(x=>`<p style="margin:6px 0 0"><b>${esc(x[2])}</b>${isOk(x)?" ✓ erledigt":""}<br><span style="color:var(--mute)">${esc(x[3])}</span></p>`).join(""):`<p>Alles geschafft! 🎉</p>`)+(late.length?`<p style="margin:10px 0 0;color:var(--red);font-weight:700">Nachholen: ${late.map(x=>esc(x[2])).join(", ")}</p>`:"");
+ $("#pl").innerHTML=P.map(x=>{if(x[0]==="h")return `<li class="ph">${esc(x[1])}</li>`;if(x[0]==="ex")return `<li class="ex"><span>🎓</span><span class="dd">${dtxt(x[1])}</span><span class="tt"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span></li>`;
+  const ok=isOk(x),cl=[ok?"ok":"",x[1]===TODAY?"now":"",!ok&&x[1]<TODAY?"late":""].join(" ");
+  return `<li class="${cl}"><input type="checkbox" data-pl="${x[0]}" ${ok?"checked":""} aria-label="${esc(x[2])} erledigt"><span class="dd">${dtxt(x[1])}</span><span class="tt"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span></li>`}).join("");
+}
+$("#pl").addEventListener("change",e=>{const c=e.target.closest("[data-pl]");if(!c)return;const it=P.find(x=>x[0]===c.dataset.pl);
+ if(it[4]){S.upto=c.checked?Math.max(S.upto,it[4]):it[4]-1;$("#upto").value=S.upto}else{S.plan=S.plan||{};S.plan[it[0]]=c.checked}
+ save();renderAll()});
+
+function tab(t){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["plan","kap","fig","kar"].forEach(id=>$("#"+id).hidden=id!==t)}
+document.querySelector("[role=tablist]").onclick=e=>{const b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)};
+
+$("#copy").onclick=async()=>{const txt=C.map((c,i)=>{const nt=S.n[i+1]||{};const lines=FIELDS.filter(([k])=>nt[k]&&nt[k].trim()).map(([k,l])=>`${l}:\n${nt[k].trim()}`);const el=S.e.filter(x=>x.c===i+1).sort(byPage);if(el.length)lines.unshift("Einträge beim Lesen:\n"+el.map(x=>`- ${x.p?"S. "+x.p+": ":""}${x.t}`).join("\n"));return lines.length?`KAPITEL ${i+1}\n${lines.join("\n\n")}`:""}).filter(Boolean).join("\n\n———\n\n");
+ try{await navigator.clipboard.writeText(txt||"(noch keine Notizen)");$("#cmsg").textContent="✓ Kopiert – jetzt irgendwo einfügen"}catch(e){$("#cmsg").textContent="Kopieren hat nicht geklappt."}};
+
+function renderAll(){road();chapters();figs();deck();plan();if(!editE)$("#qc").value=curCh()}
+renderAll();
+const cur=document.getElementById("c"+Math.min(Math.max(S.upto+1,1),12));if(cur)cur.open=true;
+}
+</script>
+</body>
+</html>
