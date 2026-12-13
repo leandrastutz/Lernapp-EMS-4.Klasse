@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biotische Faktoren</title>
+<meta name="claude:search" content="Interaktive Lernseite zur Ökologie: biotische Faktoren, Wechselbeziehungen, Konkurrenz und Einnischung, Populationswachstum mit r, K und N, Lotka-Volterra-Regeln, Parasitismus, Symbiose und Jarman-Bell-Prinzip. Mit Simulatoren zum Verschieben, kurzen animierten Filmen, einem Sortierspiel, Quiz mit Transferaufgaben und Karteikarten. Waldgrünes Design mit orangem Akzent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: ein Waldboden-Notizbuch – jede Beziehung lebt, man kann daran drehen. Waldgrün dominiert, Moos als Hintergrund, Fuchs-Orange als Akzent (Räuber, Warnung). */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcf8,#0c1711);--card:light-dark(#fff,#13221a);--ink:light-dark(#13241a,#e6efe8);--mute:light-dark(#4f6256,#a3b8aa);--g:light-dark(#1f6a42,#5fca8c);--gd:#174f31;--gbg:light-dark(#e6f2ea,#15281d);--o:light-dark(#d4542b,#ff8a62);--obg:light-dark(#fdeee7,#2d1b14);--y:#f0b429;--ybg:light-dark(#fff5d8,#2a2410);--b:light-dark(#2a6fb0,#7bb6ec);--line:light-dark(#d6e2d9,#253a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(36px,5.5vw,54px);font-weight:800}h2{font-size:clamp(27px,3.6vw,38px);font-weight:800;color:var(--g)}h3{font-size:21px;font-weight:600}
+p{margin:.4em 0 .8em;max-width:70ch}ul{padding-left:1.2em;margin:.3em 0 .8em}li{margin:.2em 0;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--gbg)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--g);background:transparent;color:var(--g);font-weight:700}.btn.p{background:var(--g);color:var(--bg)}.btn.o{border-color:var(--o);color:var(--o)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.merk{background:var(--ybg);border-left:6px solid var(--y);border-radius:10px;padding:10px 16px;font-weight:700;margin:14px 0}
+.ctl{display:grid;gap:4px;margin:10px 0;font-weight:700;font-size:15px}.ctl output{font-weight:400;color:var(--mute)}input[type=range]{width:100%;height:32px;accent-color:var(--g)}
+svg text{font-family:"Atkinson Hyperlegible",sans-serif}.chart{width:100%;display:block}
+.small{font-size:14px;color:var(--mute)}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:16px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--gbg)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gd);color:#eef7f0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,50px);align-items:center}
+.hero h1{color:#fff}.hero p{color:#cfe6d6}.back{color:#cfe6d6;font-weight:700;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.hero .k{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hero .k span{background:#ffffff1c;border-radius:99px;padding:4px 12px;font-size:15px}
+#web{width:100%;height:auto;display:block}#web .nd{cursor:pointer}#web .nd circle{transition:r .2s}#web .nd:hover circle,#web .nd.on circle{stroke:#f0b429;stroke-width:4}
+.webinfo{background:#ffffff14;border-radius:14px;padding:12px 16px;min-height:96px;margin-top:8px}.webinfo b{color:#f0b429}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="wrap">
+<div>
+<a class="back" href="index.html">← Lernapp</a>
+<h1>Biotische Faktoren</h1>
+<p style="font-size:19px">Wie Lebewesen aufeinander wirken: Konkurrenz, Fressen und Gefressenwerden, Parasiten, Partner. Tippe im Netz auf eine Beziehung, schieb an den Reglern und schau dir die kurzen Filme an.</p>
+<div class="k"><span>18 Lernziele</span><span>6 Simulatoren</span><span>4 Filme</span><span>Sortierspiel</span><span>Quiz + Karteikarten</span></div>
+</div>
+<div>
+<svg id="web" viewBox="0 0 560 380" role="img" aria-label="Beziehungsnetz im Wald"></svg>
+<div class="webinfo" id="webinfo" aria-live="polite">Tippe auf eine Linie oder ein Lebewesen.</div>
+</div>
+</div></header>
+
+<style>
+nav.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 12px;border-radius:99px;min-height:44px;display:flex;align-items:center}
+nav.top a:hover{background:var(--gbg)}html{scroll-padding-top:64px}
+</style>
+<nav class="top"><div class="scroll">
+<a href="#beziehungen">Beziehungen</a><a href="#innerartlich">Innerartlich</a><a href="#dichte">Dichte</a><a href="#einnischung">Einnischung</a><a href="#konkurrenz">Toleranzkurven</a><a href="#nahrung">Nahrungserwerb</a><a href="#schutz">Schutz &amp; Koevolution</a><a href="#wachstum">Wachstum</a><a href="#lotka">Räuber-Beute</a><a href="#parasiten">Parasiten</a><a href="#symbiose">Symbiose</a><a href="#jarman">Jarman-Bell</a><a href="#quiz">Quiz</a><a href="#karten">Karteikarten</a>
+</div></nav>
+
+<style>
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0}
+.rel div{border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.rel b{font-family:Outfit,sans-serif;font-size:19px;display:block}.rel .sg{font:800 26px Outfit,sans-serif;letter-spacing:2px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip.sel{border-color:var(--y);background:var(--ybg);font-weight:700}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:110px;background:var(--card);text-align:left}
+.bin h3{font-size:17px;margin:0 0 6px}.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{font-size:13px;border-radius:99px;padding:3px 10px}.ok{background:var(--gbg);color:var(--g)}.no{background:var(--obg);color:var(--o);text-decoration:line-through}
+.fb{min-height:28px;font-weight:700;margin:8px 0}
+</style>
+<section class="band" id="beziehungen"><div class="wrap">
+<h2>Fünf Wechselbeziehungen, ein Vorzeichen-Code</h2>
+<p>Biotische Faktoren sind Umweltbedingungen, die von Lebewesen ausgehen: Nahrung, Feinde, Konkurrenten, Parasiten, Partner und Destruenten. Zwischen zwei Arten A und B unterscheidet man fünf Beziehungen. Lerne den Code: <b>+</b> Nutzen, <b>−</b> Schaden, <b>0</b> keine Wirkung.</p>
+<div class="rel">
+<div><b>Konkurrenz</b><span class="sg" style="color:var(--o)">− / −</span><br>beide wollen dieselbe Ressource</div>
+<div><b>Räuber–Beute</b><span class="sg" style="color:var(--o)">+ / −</span><br>Räuber tötet und frisst</div>
+<div><b>Parabiose</b><span class="sg" style="color:var(--b)">+ / 0</span><br>einer profitiert, dem anderen egal</div>
+<div><b>Parasitismus</b><span class="sg" style="color:var(--o)">+ / −</span><br>lebt auf Kosten des Wirts, tötet meist nicht</div>
+<div><b>Symbiose</b><span class="sg" style="color:var(--g)">+ / +</span><br>beide haben Nutzen</div>
+</div>
+<div class="card">
+<h3>Sortierspiel: Welche Beziehung ist es?</h3>
+<p class="small" style="margin-top:0">Tippe ein Beispiel an, dann die passende Beziehung. Es gibt <span id="sortN"></span> Beispiele.</p>
+<div class="pool" id="pool"></div>
+<div class="fb" id="sortFb" aria-live="polite"></div>
+<div class="bins" id="bins"></div>
+<p><button class="btn" id="sortReset">Neu mischen</button> <span id="sortScore" class="small"></span></p>
+</div>
+<div class="merk">Parasit und Räuber haben beide +/−. Unterschied: Der Räuber tötet sofort, der Parasit braucht seinen Wirt noch.</div>
+</div></section>
+
+<style>
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.terms div{background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}.terms b{color:var(--g);font-family:Outfit,sans-serif;font-size:19px}
+#rev{width:100%;height:auto;display:block;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.stat{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.stat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.stat b{display:block;font:800 28px Outfit,sans-serif;color:var(--g)}
+</style>
+<section class="band alt" id="innerartlich"><div class="wrap">
+<h2>Innerartlich: Artgenossen helfen und konkurrieren</h2>
+<p>Lebewesen der gleichen Art haben dieselben Ansprüche, also stehen sie immer in Konkurrenz. Gleichzeitig kooperieren sie bei Fortpflanzung, Jagd, Verteidigung und Aufzucht. Gefährliche Kämpfe werden durch zwei angeborene Strategien vermieden: <b>Revier</b> und <b>Rangordnung</b>.</p>
+<div class="two">
+<div class="card">
+<h3>Simulator: Revier eines Fleischfressers</h3>
+<label class="ctl">Beutedichte im Ökosystem <output id="revO"></output><input type="range" id="revS" min="1" max="10" value="4"></label>
+<div class="stat"><div><b id="revA">–</b>Reviere</div><div><b id="revB">–</b>Fläche pro Revier</div><div><b id="revC">–</b>Tiere ohne Revier</div></div>
+<p id="revT" class="small"></p>
+</div>
+<svg id="rev" viewBox="0 0 400 260" role="img" aria-label="Fläche aufgeteilt in Reviere"></svg>
+</div>
+<div class="terms">
+<div><b>Revier</b><br>verteidigtes Gebiet. Ohne Revier keine Fortpflanzung. Rotkehlchen, Fuchs, Wolf.</div>
+<div><b>Rangordnung</b><br>Ranghohe haben Vortritt beim Futter. Weniger Kämpfe. Hühner (Hackordnung), Wölfe.</div>
+<div><b>Brutfürsorge</b><br><u>vor</u> Eiablage/Geburt: Nest wählen, Eier schützen, Vorrat anlegen. Kuckuck, Grabwespe.</div>
+<div><b>Brutpflege</b><br><u>nach</u> dem Schlüpfen: füttern, wärmen, anlernen. Amsel, Katze, Pinguin.</div>
+<div><b>Metamorphose</b><br>Larve lebt anders als das Erwachsene: keine Konkurrenz zwischen Jung und Alt. Kaulquappe ↔ Frosch.</div>
+<div><b>Kuckuck</b><br>Brutfürsorge (wählt Nest aus), danach keine Pflege. Er ist ein Brutparasit.</div>
+</div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin:6px 0}.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+<section class="band" id="dichte"><div class="wrap">
+<h2>Mehr Pflanzen pro m² heisst nicht mehr Ertrag</h2>
+<div class="two">
+<div>
+<p>Je dichter eine Population, desto stärker die innerartliche Konkurrenz. Beim Mais wächst die Gesamtmasse bis zu einer Grenze, aber die <b>Kolben</b> (Fortpflanzung, Ertrag) werden ab etwa 7–8 Pflanzen pro m² wieder weniger. Bei den <b>Napfschnecken</b> sinkt die Körpergrösse mit der Dichte, die Gesamt-Biomasse bleibt ab ca. 400 Tieren/m² gleich.</p>
+<label class="ctl">Pflanzen pro m² <output id="maisO"></output><input type="range" id="maisS" min="1" max="25" value="7"></label>
+<div class="stat"><div><b id="maisA">–</b>Kolben (t/ha)</div><div><b id="maisB">–</b>Kolben pro Pflanze</div></div>
+<p id="maisT"></p>
+<div class="merk">Hohe Dichte → mehr Konkurrenz → kleinere Individuen, weniger Nachkommen. Die Fortpflanzung leidet zuerst.</div>
+</div>
+<div class="card"><div class="legend"><span><i style="background:var(--g)"></i>ganze Pflanze</span><span><i style="background:var(--b)"></i>Spross ohne Kolben</span><span><i style="background:var(--o)"></i>Kolben</span></div>
+<svg id="mais" class="chart" role="img" aria-label="Ertrag Mais je nach Dichte"></svg><p class="small">Werte aus dem Diagramm im Unterricht, gerundet.</p></div>
+</div>
+<h3 style="margin-top:20px">Dichteabhängig oder dichteunabhängig?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>dichteabhängig</th><th>dichteunabhängig</th></tr></thead><tbody>
+<tr><td>wirkt stärker, je dichter die Population ist</td><td>wirkt gleich, egal wie dicht</td></tr>
+<tr><td>Nahrung, Konkurrenz, Feinde, Parasiten, Krankheiten, Stress</td><td>Frost, harter Winter, Dürre, Überschwemmung, Waldbrand</td></tr>
+<tr><td>regelt die Population ein (negative Rückkopplung)</td><td>kann eine Population plötzlich einbrechen lassen</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px"><b>Regelkreis:</b> Nahrungsangebot <b style="color:var(--g)">+</b> → Geburtenrate <b style="color:var(--g)">+</b> → Populationsgrösse <b style="color:var(--o)">−</b> → Nahrungsangebot. Feinde und Sterberate wirken <b style="color:var(--o)">−</b>, Zu- und Abwanderung verändern die Grösse zusätzlich.</p>
+</div></section>
+
+<style>
+.film{background:#0f2418;border-radius:16px;overflow:hidden;color:#eaf5ec}
+.film svg{width:100%;height:auto;display:block;background:#173525}
+.fbar{display:flex;gap:10px;align-items:center;padding:8px 12px}.fbar button{background:#f0b429;color:#13241a;border:0;border-radius:10px;min-width:44px;min-height:44px;font-weight:800}
+.fbar input{flex:1;accent-color:#f0b429}.fcap{padding:4px 16px 14px;min-height:76px;font-size:16px}
+.fcap b{color:#f0b429}
+</style>
+<section class="band alt" id="einnischung"><div class="wrap">
+<h2>Einnischung: anders sein statt kämpfen</h2>
+<div class="two">
+<div>
+<p>Zwischenartliche Konkurrenz hat im Lauf der Evolution zur <b>Einnischung</b> geführt: Jede Art nutzt die Ressourcen auf ihre eigene Art. Das <b>Konkurrenzausschluss-Prinzip (Gause)</b> sagt: Zwei Arten mit exakt gleicher Nische können nicht dauerhaft zusammenleben, die schwächere verliert.</p>
+<ul>
+<li><b>Ort:</b> Reiherente taucht am Grund, Löffelente gründelt an der Oberfläche.</li>
+<li><b>Zeit:</b> Löffelente brütet im Mai, Reiherente im Juni. Die Küken fressen beide Insekten, aber nicht gleichzeitig.</li>
+<li><b>Beute:</b> Wanderfalke jagt grössere Vögel als der Baumfalke.</li>
+<li><b>Boden:</b> bewimperte Alpenrose auf Kalk, rostblättrige auf saurem Boden.</li>
+<li><b>Baum:</b> Waldbaumläufer in Nadelwald, Gartenbaumläufer in Mischwald.</li>
+<li><b>Wirt:</b> Aussenparasiten auf demselben Wirt besiedeln verschiedene Körperteile.</li>
+</ul>
+<p>Innerartlich sorgt die andere Nahrung der Küken (Insekten statt Muscheln) dafür, dass Jung und Alt nicht konkurrieren.</p>
+</div>
+<div class="film" data-film="enten"><svg viewBox="0 0 520 300"></svg><div class="fbar"><button aria-label="Abspielen">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position im Film"></div><div class="fcap"></div></div>
+</div>
+<h3 style="margin-top:24px">Planstellen: gleiche Rolle, andere Art</h3>
+<p>In Ökosystemen mit ähnlichen Bedingungen gibt es <b>Planstellen</b> für Arten mit ähnlicher Nische. Weil sich die Arten auf den Kontinenten <b>geographisch isoliert</b> entwickelt haben, besetzen verschiedene Arten dieselbe Planstelle. Tippe auf ein Feld, um die Art aufzudecken.</p>
+<div class="scroll"><table id="plan"><thead><tr><th>Planstelle</th><th>Südamerika</th><th>Europa</th><th>Afrika</th><th>Australien</th></tr></thead><tbody></tbody></table></div>
+<div class="merk">Einnischung = jede Art hat ihre Nische. Planstelle = dieselbe Rolle, auf jedem Kontinent von einer anderen Art besetzt.</div>
+</div></section>
+
+<style>
+.tog{display:inline-flex;border:2px solid var(--g);border-radius:12px;overflow:hidden;margin:6px 0}.tog button{border:0;background:transparent;color:var(--g);min-height:42px;padding:6px 16px;font-weight:700}.tog button[aria-pressed=true]{background:var(--g);color:var(--bg)}
+</style>
+<section class="band" id="konkurrenz"><div class="wrap">
+<h2>Toleranzkurven mit Konkurrenz: das Optimum wandert</h2>
+<div class="two">
+<div>
+<p>Drei Wiesengräser wachsen <b>allein (Reinsaat)</b> alle am besten bei mittlerer Bodenfeuchtigkeit: gleiches <b>physiologisches Optimum</b>. <b>Zusammen (Mischsaat)</b> besetzt der konkurrenzstarke Glatthafer die Mitte. Trespe wird ins Trockene, Fuchsschwanz ins Feuchte gedrängt: ihr <b>ökologisches Optimum</b> liegt am Rand.</p>
+<div class="tog" role="group" aria-label="Ansicht"><button id="tR" aria-pressed="true">Reinsaat</button><button id="tM" aria-pressed="false">Mischsaat</button></div>
+<label class="ctl">Bodenfeuchtigkeit <output id="feO"></output><input type="range" id="feS" min="0" max="100" value="15"></label>
+<p id="feT" style="min-height:52px"></p>
+</div>
+<div class="card"><div class="legend"><span><i style="background:#c0392b"></i>Glatthafer</span><span><i style="background:var(--b)"></i>Fuchsschwanz</span><span><i style="background:var(--g)"></i>Trespe</span></div><svg id="gras" class="chart" role="img" aria-label="Toleranzkurven der Gräser"></svg></div>
+</div>
+<h3>Schlüsse, die du ziehen kannst</h3>
+<ul>
+<li>Wo eine Art lebt, ist nicht unbedingt ihr Optimum. Von der Verbreitung kann man nicht auf das Optimum schliessen.</li>
+<li>Konkurrenzschwache Arten leben dort, wo sie nicht bedrängt werden, meist am Rand ihres Toleranzbereichs.</li>
+<li><b>Weiden an Flussufern:</b> Nässe ertragen sie, dort haben sie keine Konkurrenz. Auf trockeneren Böden würden sie verdrängt. Gleich bei der Föhre auf schlechten Böden.</li>
+<li><b>Aussetzen einer Art</b> ist gefährlich: Heimische Arten werden verdrängt (Grauhörnchen gegen Eichhörnchen). Sinnvoll nur, wenn die Nische leer ist (Wiederansiedlung Luchs, Bartgeier).</li>
+</ul>
+</div></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.ways div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.ways b{font:600 19px Outfit,sans-serif;color:var(--g)}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.gs h3{margin-bottom:4px}.pl{color:var(--g);font-weight:700}.mi{color:var(--o);font-weight:700}
+</style>
+<section class="band alt" id="nahrung"><div class="wrap">
+<h2>Wie Tiere an ihre Nahrung kommen</h2>
+<div class="ways">
+<div><b>Jäger</b><br>verfolgen oder belauern: Luchs, Greifvögel, Hecht</div>
+<div><b>Fallensteller</b><br>bauen eine Falle: Spinne (Netz), Ameisenlöwe</div>
+<div><b>Filtrierer</b><br>sieben Nahrung aus dem Wasser: Bartwal, Löffelente, Flamingo</div>
+<div><b>Strudler</b><br>erzeugen einen Wasserstrom durch den Körper: Muschel, Schwamm</div>
+<div><b>Bodenbewohner</b><br>fressen sich durch Erde und verdauen organische Reste: Regenwurm</div>
+<div><b>Sammler</b><br>picken Fressbares auf: Körnerfresser, Eichhörnchen</div>
+<div><b>Weidegänger</b><br>beissen und reissen Pflanzenteile ab: Kuh, Pferd, Schnecke</div>
+<div><b>Säftesauger</b><br>saugen Saft oder Blut: Blattlaus, Mücke, Zecke</div>
+</div>
+<div class="gs">
+<div class="card"><h3>Generalisten</h3><p class="small" style="margin-top:0">Fuchs, Wildschwein, Ratte, Krähe</p>
+<p class="pl">+ finden fast überall Nahrung, können ausweichen</p><p class="pl">+ viele Lebensräume, anpassungsfähig, opportunistisch</p><p class="mi">− viel Konkurrenz</p><p class="mi">− an keine Nahrung optimal angepasst</p></div>
+<div class="card"><h3>Spezialisten (Monophagen)</h3><p class="small" style="margin-top:0">Koala (Eukalyptus), Pandabär (Bambus), Monarchfalter-Raupe (Schwalbenwurz)</p>
+<p class="pl">+ kaum Konkurrenz</p><p class="pl">+ optimal angepasst, bauen sogar Gifte ab</p><p class="mi">− ganz abhängig: verschwindet die Nahrung, droht Aussterben</p><p class="mi">− an das Verbreitungsgebiet der Nahrung gebunden</p></div>
+</div>
+</div></section>
+
+<style>
+.mim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.bar{height:22px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:10px 0}.pr div{background:var(--card);border-radius:12px;border:1px solid var(--line);padding:10px 12px;font-size:15px}.pr b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+</style>
+<section class="band" id="schutz"><div class="wrap">
+<h2>Nicht gefressen werden: Tricks und Wettrüsten</h2>
+<div class="pr">
+<div><b>Flucht</b>Gazelle, Hase</div><div><b>Tarnung</b>Wandelndes Blatt</div><div><b>schlechter Geschmack</b>manche Käfer</div><div><b>Stachel, Stich</b>Igel, Wespe</div><div><b>Gift</b>Pfeilgiftfrosch</div><div><b>Warntracht</b>Hornisse, Feuersalamander</div><div><b>Mimikry</b>Hornissen-Glasflügler</div><div><b>Panzer</b>Krebs, Schnecke</div><div><b>Schwarm</b>Fische, Stare</div>
+</div>
+<div class="two">
+<div class="card">
+<h3>Simulator: Funktioniert Mimikry?</h3>
+<p style="margin-top:0">Ein Vogel frisst gelb-schwarze Insekten. Erwischt er eine echte <b>Hornisse</b> (Warntracht), wird er gestochen und meidet gelb-schwarz. Erwischt er einen harmlosen <b>Glasflügler</b> (Mimikry), lernt er: «gelb-schwarz ist lecker».</p>
+<label class="ctl">Anteil Nachahmer <output id="mimO"></output><input type="range" id="mimS" min="5" max="95" value="20"></label>
+<button class="btn p" id="mimGo">500 Begegnungen simulieren</button>
+<div class="mim"><div>Glasflügler gefressen<div class="bar"><i id="mimA" style="width:0"></i></div><span id="mimAt" class="small"></span></div><div>Vogel meidet gelb-schwarz<div class="bar"><i id="mimB" style="width:0;background:var(--o)"></i></div><span id="mimBt" class="small"></span></div></div>
+<p id="mimT"></p>
+</div>
+<div>
+<p><b>Warntracht</b> = echt gefährlich und auffällig. <b>Mimikry</b> = harmlos, aber nachgemacht. Zuerst muss es die Warntracht geben: Nachahmen lohnt sich nur, wenn Feinde das Vorbild schon kennen.</p>
+<p><b>Erfolg interpretieren:</b> Warntracht wirkt erst, wenn der Feind gelernt hat; einige Tiere werden geopfert. Mimikry wirkt nur, solange die Nachahmer seltener sind als die Vorbilder. Teste es im Simulator!</p>
+<p><b>Schwarm:</b> Ein Räuber trifft seltener auf einen Schwarm als auf Einzeltiere, wird beim Angriff verwirrt und wechselt das Ziel, und viele Augen entdecken ihn früher.</p>
+</div>
+</div>
+<h3 style="margin-top:24px">Koevolution im Film: Akazie gegen Giraffe</h3>
+<div class="two">
+<div class="film" data-film="akazie"><svg viewBox="0 0 520 300"></svg><div class="fbar"><button aria-label="Abspielen">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position im Film"></div><div class="fcap"></div></div>
+<div>
+<p><b>Koevolution</b> = zwei Arten passen sich über viele Generationen gegenseitig an. Jede neue Abwehr der Beute führt zu einer Gegenstrategie des Feindes. Die Beute muss stets einen Schritt voraus sein.</p>
+<ul>
+<li><b>Tabak:</b> Nikotin → Tabakschwärmer-Raupe ist angepasst → angefressene Blätter locken mit Duft eine Schlupfwespe → deren Larven fressen die Raupe.</li>
+<li><b>Monarchfalter:</b> Raupe lagert das Gift der Schwalbenwurz ein und wird selbst giftig.</li>
+<li><b>Gepard und Gazelle:</b> beide werden über Generationen schneller.</li>
+<li><b>Parasit und Wirt:</b> auch ein Ergebnis der Koevolution.</li>
+</ul>
+<h3>Pflanzen wehren sich</h3>
+<p>Pflanzen können nicht fliehen: Gifte, Bitterstoffe (Tannine), Düfte, Stacheln (Rose), Dornen (umgewandelte Blätter, Kaktus), Brennhaare (Brennnessel), Ameisen oder Raubmilben als Leibwächter.</p>
+<p><b>Sukkulenten</b> sind saftreiche Pflanzen mit Wasserspeichern (Kaktus, Aloe). Viele haben Dornen, weil (1) Trockengebiete wenig Nahrung haben und der Frassdruck hoch ist, (2) sie Futter <i>und</i> Wasser bieten, (3) sie langsam wachsen und Verluste schlecht ersetzen und (4) angefressen leicht vertrocknen.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.sim{display:grid;gap:22px;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:start}@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.fx{font-family:Outfit,sans-serif;font-size:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.steps{font-size:14px}.steps td{padding:4px 8px}
+</style>
+<section class="band alt" id="wachstum"><div class="wrap">
+<h2>Wachstum: J-Kurve oder S-Kurve</h2>
+<div class="sim">
+<div>
+<div class="tog" role="group" aria-label="Modell"><button id="wE" aria-pressed="false">exponentiell</button><button id="wL" aria-pressed="true">logistisch</button></div>
+<div class="fx" id="wF"></div>
+<label class="ctl">N₀ Startgrösse <output id="nO"></output><input type="range" id="nS" min="2" max="60" value="15"></label>
+<label class="ctl">r Wachstumsrate <output id="rO"></output><input type="range" id="rS" min="5" max="280" value="50"></label>
+<label class="ctl">K Kapazitätsgrenze <output id="kO"></output><input type="range" id="kS" min="20" max="100" value="60"></label>
+<p id="wT"></p>
+</div>
+<div class="card"><svg id="wach" class="chart" role="img" aria-label="Wachstumskurve"></svg>
+<div class="scroll"><table class="steps" id="wSteps"></table></div></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>N, r, K</h3><p><b>N</b> = Populationsgrösse (wie viele). <b>r</b> = spezifische natürliche Wachstumsrate (wie schnell): r = dN/dt · 1/N, die Steigung von ln N gegen die Zeit. <b>K</b> = Kapazitätsgrenze (wie viele maximal, dauerhaft).</p></div>
+<div class="card"><h3>Zwei Arten in Konkurrenz</h3><p>Dann gibt es N₁, N₂, r₁, r₂, K₁, K₂. K lässt sich <b>nicht unter Konkurrenz</b> bestimmen: jede Art muss dafür allein wachsen, wie bei der Reinsaat.</p></div>
+<div class="card"><h3>So erhältst du eine Kurve</h3><p>Population regelmässig zählen, Tabelle (Zeit, N), Diagramm zeichnen. Für r: ln N auftragen, Steigung ablesen. K: Wert, um den die Kurve schwankt, oder Fläche × maximale Dichte.</p></div>
+</div>
+<h3 style="margin-top:24px">Film: Die Rentiere auf der Insel</h3>
+<div class="two">
+<div class="film" data-film="rentier"><svg viewBox="0 0 520 300"></svg><div class="fbar"><button aria-label="Abspielen">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position im Film"></div><div class="fcap"></div></div>
+<div>
+<p>1944: 29 Rentiere auf einer arktischen Insel mit 330 km². Maximal 6 Rentiere pro km² möglich.</p>
+<div class="fx">K = 330 km² × 6 /km² = 1980 Rentiere</div>
+<ul>
+<li><b>Keine Regulation von aussen:</b> keine Wölfe, Polarfuchs zu klein, keine Konkurrenz, keine Abwanderung.</li>
+<li><b>Exponentielles Wachstum:</b> Verdoppelung alle 2–3 Jahre.</li>
+<li><b>Dichteabhängig:</b> Flechten wachsen nur mm pro Jahr, von 10 cm auf 1 cm abgefressen. Tiere kleiner, weniger Junge.</li>
+<li><b>Dichteunabhängig:</b> harter Winter trifft geschwächte Tiere → Massensterben (1966: 42 Tiere).</li>
+</ul>
+<p><b>Mit Wölfen</b> (Fall C) entstünde ein Räuber-Beute-System, das die Rentiere unter K hält: dynamisches Gleichgewicht.</p>
+</div>
+</div>
+<h3>r- und K-Strategen (erweitert)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>r-Strategen</th><th>K-Strategen</th></tr></thead><tbody>
+<tr><td>Nachkommen</td><td>sehr viele, klein, keine Pflege</td><td>wenige, gross, intensive Brutpflege</td></tr>
+<tr><td>Lebensdauer</td><td>kurz, früh fortpflanzungsfähig</td><td>lang, spät fortpflanzungsfähig</td></tr>
+<tr><td>Population</td><td>schwankt stark</td><td>bleibt nahe bei K</td></tr>
+<tr><td>Beispiele</td><td>Bakterien, Blattläuse, Mäuse, Löwenzahn</td><td>Elefant, Wal, Mensch, Eiche</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+#field{width:100%;height:auto;display:block;background:light-dark(#eaf3e3,#16261b);border-radius:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.rules b{font:800 20px Outfit,sans-serif;color:var(--o);display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+</style>
+<section class="band" id="lotka"><div class="wrap">
+<h2>Räuber und Beute: Luchs und Schneeschuhhase live</h2>
+<div class="sim">
+<div>
+<svg id="field" viewBox="0 0 400 260" role="img" aria-label="Feld mit Hasen und Luchsen"></svg>
+<div class="btns"><button class="btn p" id="lvPlay">⏸ Pause</button><button class="btn o" id="lvCut">Beide um 50 % dezimieren</button><button class="btn" id="lvReset">Neustart</button></div>
+<label><input type="checkbox" id="lvMean" checked style="width:20px;height:20px;accent-color:var(--g)"> Mittelwerte zeigen</label>
+<p id="lvT" class="small" style="min-height:44px"></p>
+</div>
+<div class="card"><div class="legend"><span><i style="background:var(--g)"></i>Beute (Hase)</span><span><i style="background:var(--o)"></i>Räuber (Luchs)</span></div><svg id="lv" class="chart" role="img" aria-label="Populationskurven Räuber und Beute"></svg></div>
+</div>
+<div class="rules">
+<div><b>1. Periodische Schwankungen</b>Beide Populationen schwanken periodisch, die Räuber folgen <u>zeitlich verzögert</u>. Viel Beute → Räuber vermehren sich → Beute nimmt ab → verzögert nehmen auch die Räuber ab.</div>
+<div><b>2. Konstanz der Mittelwerte</b>Bei gleichen Umweltbedingungen schwanken beide langfristig um einen <u>konstanten Mittelwert</u>: dynamisches Gleichgewicht.</div>
+<div><b>3. Störung der Mittelwerte</b>Werden beide um denselben Prozentsatz dezimiert, <u>erholt sich die Beute schneller</u>. Sie profitiert vom geringeren Räuberdruck, die Räuber brauchen erst wieder genug Beute.</div>
+</div>
+<div class="merk">Anwendung: Ein Insektizid tötet Blattläuse <i>und</i> Marienkäfer. Nach Regel 3 sind die Blattläuse bald zahlreicher als vorher. Grenze des Modells: gilt nur für ein Räuber-Beute-Paar unter konstanten Bedingungen.</div>
+</div></section>
+
+<style>
+.ptab td:first-child{font-weight:700}
+</style>
+<section class="band alt" id="parasiten"><div class="wrap">
+<h2>Parasiten: auf Kosten anderer leben</h2>
+<div class="two">
+<div>
+<p>Ein Parasit lebt für eine gewisse Zeit in oder auf einem Wirt, ernährt sich auf dessen Kosten und schädigt ihn, tötet ihn aber normalerweise nicht. Viele wechseln über einen <b>Zwischenwirt</b> und verändern dessen Verhalten, damit sie weitergegeben werden.</p>
+<div class="scroll"><table class="stack ptab"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Ektoparasit</td><td>aussen (Haut, Fell, Kiemen)</td><td>Zecke, Floh, Fischegel</td></tr>
+<tr><td>Endoparasit</td><td>innen (Darm, Blut, Organe)</td><td>Bandwurm, Malaria-Erreger</td></tr>
+<tr><td>Mikro- / Makroparasit</td><td>nur unter Mikroskop / von blossem Auge sichtbar</td><td>Viren, Bakterien / Bandwurm, Laus</td></tr>
+<tr><td>temporär / permanent</td><td>nur zum Fressen / ständig (meist stenök, wirtsspezifisch)</td><td>Zecke / Bandwurm</td></tr>
+<tr><td>Halb- / Vollparasit</td><td>Pflanze mit Chlorophyll, holt nur Wasser + Mineralstoffe / ohne Chlorophyll</td><td>Mistel / Sommerwurz</td></tr>
+<tr><td>Parasitoid</td><td>Raubparasit, tötet den Wirt am Ende</td><td>Schlupfwespe in Raupe</td></tr>
+</tbody></table></div>
+</div>
+<div class="film" data-film="bandwurm"><svg viewBox="0 0 520 300"></svg><div class="fbar"><button aria-label="Abspielen">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position im Film"></div><div class="fcap"></div></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Parasit vs. Räuber</h3><p>Parasit: meist kleiner als der Wirt, schnelle Vermehrung, wirtsspezifisch, schwächt statt zu töten, lebt lange von wenigen Wirten. Räuber: ähnlich gross oder grösser, wenige Nachkommen, eher Generalist, tötet sofort, frisst viele Beutetiere.</p></div>
+<div class="card"><h3>Bandwurm ohne Sauerstoff</h3><p>Energie durch <b>Gärung</b> (anaerob): Zucker → Milchsäure. Nur ca. 2 statt ca. 30 ATP pro Zucker. Egal, denn er schwimmt in vorverdauter Nahrung, nimmt sie über die Haut auf und braucht kaum Energie.</p></div>
+<div class="card"><h3>Lebensraum Darm</h3><p><span class="pl">+</span> viel vorverdaute Nahrung, konstante Temperatur, keine Feinde. <span class="mi">−</span> kein Sauerstoff, Verdauungsenzyme, Immunsystem, Peristaltik (Haken, Saugnäpfe), schwieriger Wirtswechsel (sehr viele Eier).</p></div>
+<div class="card"><h3>Parabiose (+/0)</h3><p><b>Milbe und Mistkäfer:</b> Milben reisen auf dem Käfer zum nächsten Kothaufen (Phoresie). <b>Waldbaum und Kleinpflanze:</b> Schutz vor Wind, Sonne, Temperaturschwankungen; Epiphyten bekommen mehr Licht. Dem Baum ist es egal.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="symbiose"><div class="wrap">
+<h2>Symbiose: beide gewinnen</h2>
+<p>Zusammenleben mit gegenseitigem Nutzen. <b>Obligatorisch</b>: ein Partner ist allein nicht lebensfähig. <b>Nicht obligatorisch</b> (fakultativ, Mutualismus): verbessert das Leben, beide können auch allein überleben.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Partner</th><th>Nutzen A</th><th>Nutzen B</th><th>Art</th></tr></thead><tbody>
+<tr><td>Flechte: Pilz + Alge</td><td>Pilz bekommt Zucker aus der Fotosynthese</td><td>Alge: Schutz vor Austrocknen, Wasser, Mineralstoffe</td><td>obligatorisch</td></tr>
+<tr><td>Mykorrhiza: Pilz + Waldbaum</td><td>Pilz bekommt Zucker (Steinpilz fruchtet nur so)</td><td>Baum: grössere Wurzeloberfläche, mehr Wasser, N, P</td><td>obligatorisch (für viele Pilze)</td></tr>
+<tr><td>Knöllchenbakterien + Hülsenfrüchtler</td><td>Bakterien: Zucker, geschützter Raum</td><td>Pflanze: Ammonium aus Luftstickstoff</td><td>Grenze zum Parasitismus unscharf</td></tr>
+<tr><td>Ameise + Blattlaus</td><td>Ameise: Honigtau («melken»)</td><td>Blattlaus: Schutz vor Marienkäfern</td><td>nicht obligatorisch</td></tr>
+<tr><td>Ameise + Samenpflanze</td><td>Ameise: frisst das Elaiosom</td><td>Pflanze: Samen werden verbreitet</td><td>nicht obligatorisch</td></tr>
+<tr><td>Mensch + E. coli</td><td>Bakterium: Nahrung, Wärme</td><td>Mensch: Vitamin K, Schutz vor fremden Keimen (besetzte Nische)</td><td>nicht obligatorisch</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+.ani{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ani button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:6px 12px;font-size:15px}.ani button[aria-pressed=true]{border-color:var(--g);background:var(--gbg);font-weight:700}
+</style>
+<section class="band alt" id="jarman"><div class="wrap">
+<h2>Jarman-Bell: klein und wählerisch, gross und genügsam</h2>
+<div class="sim">
+<div>
+<p>Kleine Tiere haben im Verhältnis zum Volumen viel Oberfläche und verlieren mehr Wärme. Pro kg Körpermasse brauchen sie deshalb mehr Energie und müssen <b>hochwertige, leicht verdauliche</b> Nahrung wählen. Grosse Tiere gleichen schlechte Qualität durch <b>grosse Menge</b> und einen grossen Verdauungstrakt mit Mikroorganismen aus.</p>
+<div class="ani" id="aniB"></div>
+<label class="ctl">Körpermasse <output id="jbO"></output><input type="range" id="jbS" min="0" max="1000" value="300"></label>
+<p id="jbT" style="min-height:76px"></p>
+</div>
+<div class="card"><svg id="jb" class="chart" role="img" aria-label="Energiebedarf pro kg je nach Körpermasse"></svg></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Ausnahmen</h3><p>Nur eine Tendenz: Das <b>Faultier</b> ist klein, frisst aber nährstoffarme Blätter (extrem langsamer Stoffwechsel). Der <b>Koala</b> verdaut zähen Eukalyptus mit Mikroorganismen. Auch Nahrungsangebot und Konkurrenz zählen.</p></div>
+<div class="card"><h3>Warum weniger Konkurrenz?</h3><p>Dikdik, Zebra und Elefant nutzen unterschiedliche Teile des Pflanzenangebots und besetzen verschiedene Nischen. So leben sie im gleichen Lebensraum nebeneinander.</p></div>
+<div class="card"><h3>Ernährungstypen</h3><p><b>Konzentratselektierer</b> (Reh, Dikdik) suchen gezielt Knospen und Kräuter. <b>Mischäser</b> (Rothirsch). <b>Gras- und Raufutterfresser</b> (Rind, Zebra) fressen viel Faserreiches.</p></div>
+</div>
+<div class="merk">Je kleiner ein Pflanzenfresser, desto höher seine Ansprüche an die Qualität. Je grösser, desto eher gleicht er Qualität durch Menge aus.</div>
+</div></section>
+
+<style>
+.qz{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qq p{font-weight:700;margin-top:0}.qq .t{font-size:13px;color:var(--mute);font-weight:700}
+.opts{display:grid;gap:8px}.opt{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.opt.r{border-color:var(--g);background:var(--gbg);font-weight:700}.opt.w{border-color:var(--o);background:var(--obg)}
+.why{display:none;margin-top:8px;font-size:15.5px}.qq.done .why{display:block}
+.score{font:800 24px Outfit,sans-serif;color:var(--g)}
+.tr details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}.tr summary{cursor:pointer;font-weight:700;min-height:28px}
+</style>
+<section class="band" id="quiz"><div class="wrap">
+<h2>Quiz: bist du bereit?</h2>
+<p>Grundwissen und erweiterte Aufgaben gemischt. <span class="score" id="qScore"></span></p>
+<div class="qz" id="qz"></div>
+<p><button class="btn" id="qNew">Neu mischen</button></p>
+<h3 style="margin-top:24px">Transferaufgaben wie an der Prüfung</h3>
+<div class="tr" id="tr"></div>
+</div></section>
+
+<style>
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.fc{border:0;background:var(--card);border-radius:14px;min-height:130px;padding:14px;text-align:center;box-shadow:0 0 0 1px var(--line) inset;display:grid;place-items:center}
+.fc b{font:600 19px Outfit,sans-serif;color:var(--g)}.fc.f{background:var(--gbg)}.fc.f b{display:none}.fc span{display:none;font-size:15.5px}.fc.f span{display:block}
+</style>
+<section class="band alt" id="karten"><div class="wrap">
+<h2>Karteikarten: Begriffe</h2>
+<p>Tippe eine Karte an, um die Definition zu sehen.</p>
+<div class="cards" id="cards"></div>
+<p class="small" style="margin-top:24px">Nach den Unterlagen 3.1–3.5 «Biotische Faktoren». Zahlen in Diagrammen und Simulatoren sind vereinfacht und zeigen das Prinzip.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Netz im Hero ---------- */
+const N=[["Fuchs",90,70,"#d4542b"],["Hase",250,60,"#b98a52"],["Gras",400,90,"#4caf6a"],["Zecke",95,250,"#7b4a2a"],["Reh",250,200,"#c28b4f"],["Flechte",470,240,"#9bbf8a"],["Luchs",420,320,"#e07b39"],["Bandwurm",230,330,"#e8d7a0"]];
+const E=[[0,1,"+/−","Räuber–Beute","Der Fuchs frisst den Hasen: Fuchs profitiert (+), Hase stirbt (−)."],[1,2,"+/−","Pflanzenfresser","Der Hase frisst Gras. Er frisst meist nur Teile davon, die Pflanze überlebt."],[1,4,"−/−","Konkurrenz","Hase und Reh fressen beide Kräuter und Gras: zwischenartliche Konkurrenz schadet beiden."],[3,4,"+/−","Parasitismus","Die Zecke saugt Blut am Reh (Ektoparasit) und überträgt Krankheiten, tötet das Reh aber nicht."],[6,4,"+/−","Räuber–Beute","Der Luchs jagt Rehe. Nach Lotka-Volterra hinkt die Räuberpopulation der Beute hinterher."],[5,2,"0/0","keine direkte","Flechte selbst ist eine Symbiose (+/+) von Pilz und Alge: die Alge liefert Zucker, der Pilz Schutz und Wasser."],[7,0,"+/−","Parasitismus","Der Fuchsbandwurm lebt im Darm des Fuchses (Endwirt, Endoparasit). Zwischenwirt ist die Maus."],[0,6,"−/−","Konkurrenz","Fuchs und Luchs jagen teils dieselbe Beute: Konkurrenz. Einnischung: Luchs jagt grössere Beute (Rehe)."]];
+const web=$("#web");
+web.innerHTML=E.map((e,i)=>{const a=N[e[0]],b=N[e[1]];const mx=(a[1]+b[1])/2,my=(a[2]+b[2])/2;return `<g class="nd" data-e="${i}" tabindex="0"><line x1="${a[1]}" y1="${a[2]}" x2="${b[1]}" y2="${b[2]}" stroke="#ffffff55" stroke-width="10" stroke-linecap="round"/><rect x="${mx-26}" y="${my-14}" width="52" height="28" rx="14" fill="#0f3a24" stroke="#ffffff66"/><text x="${mx}" y="${my+6}" text-anchor="middle" fill="#f0b429" font-weight="700" font-size="16">${e[2]}</text></g>`}).join("")+N.map((n,i)=>`<g class="nd" data-n="${i}" tabindex="0"><circle cx="${n[1]}" cy="${n[2]}" r="32" fill="${n[3]}" stroke="#ffffffaa" stroke-width="2"/><text x="${n[1]}" y="${n[2]+5}" text-anchor="middle" fill="#13241a" font-weight="700" font-size="${n[0].length>6?13:15}">${n[0]}</text></g>`).join("");
+const NI={Fuchs:"Fuchs: Räuber (Hase, Mäuse), Generalist, Endwirt des Fuchsbandwurms, verteidigt ein Revier.",Hase:"Hase: Beute für Fuchs und Luchs, Pflanzenfresser, Konkurrent des Rehs.",Gras:"Gras: Nahrung. Pflanzen schützen sich mit Kieselsäure, Bitterstoffen, Dornen.",Zecke:"Zecke: temporärer Ektoparasit, findet den Wirt über Wärme, CO₂ und Schweiss.",Reh:"Reh: Konzentratselektierer (Jarman-Bell), Beute des Luchses, Wirt der Zecke.",Flechte:"Flechte: obligatorische Symbiose aus Pilz und Alge, besiedelt sogar nackten Fels.",Luchs:"Luchs: Jäger, Räuber des Rehs. Wurde in der Schweiz wieder angesiedelt (leere Nische).",Bandwurm:"Fuchsbandwurm: Endoparasit, Endwirt Fuchs, Zwischenwirt Maus, Mensch = Fehlwirt."};
+const webAct=g=>{web.querySelectorAll(".nd").forEach(x=>x.classList.remove("on"));g.classList.add("on");if(g.dataset.e){const e=E[+g.dataset.e];$("#webinfo").innerHTML=`<b>${e[3]} (${e[2]})</b><br>${e[4]}`}else $("#webinfo").innerHTML=`<b>${N[+g.dataset.n][0]}</b><br>${NI[N[+g.dataset.n][0]]}`};
+web.addEventListener("click",ev=>{const g=ev.target.closest(".nd");if(g)webAct(g)});
+web.addEventListener("keydown",ev=>{if(ev.key==="Enter"){const g=ev.target.closest(".nd");if(g)webAct(g)}});
+
+/* ---------- Sortierspiel ---------- */
+const CAT=["Konkurrenz","Räuber–Beute","Parabiose","Parasitismus","Symbiose"];
+const EX=[["Löwe und Hyäne jagen Zebras",0],["Fichte und Buche um Licht",0],["Reiherente und Tafelente um Muscheln",0],["Grauhörnchen und Eichhörnchen",0],["Luchs und Reh",1],["Marienkäfer und Blattlaus",1],["Hecht und Rotauge",1],["Spinne und Fliege",1],["Milbe auf Mistkäfer",2],["Moos auf Baumstamm (Epiphyt)",2],["Schakal frisst Reste vom Löwen",2],["Seepocken auf einem Wal",2],["Zecke und Reh",3],["Fuchsbandwurm und Maus",3],["Mistel auf Apfelbaum",3],["Fischegel und Fisch",3],["Kuckuck und Teichrohrsänger",3],["Grippevirus und Mensch",3],["Flechte (Pilz und Alge)",4],["Mykorrhiza und Fichte",4],["Ameise und Blattlaus",4],["Knöllchenbakterien und Klee",4],["Mensch und E. coli",4],["Ameise verbreitet Veilchensamen",4],["Biene und Apfelblüte",4]];
+let pool,sel=null,got=0,tries=0,placed;
+function sortInit(){pool=shuffle(EX.map((e,i)=>i));sel=null;got=0;tries=0;placed=CAT.map(()=>[]);sortDraw();$("#sortFb").textContent=""}
+function sortDraw(){$("#sortN").textContent=EX.length;
+ $("#pool").innerHTML=pool.map(i=>`<button class="chip${sel===i?" sel":""}" data-i="${i}">${esc(EX[i][0])}</button>`).join("")||"<b>Alles sortiert!</b>";
+ $("#bins").innerHTML=CAT.map((c,k)=>`<button class="bin" data-k="${k}"><h3>${c}</h3><div class="in">${placed[k].map(p=>`<span class="${p[1]?"ok":"no"}">${esc(EX[p[0]][0])}</span>`).join("")}</div></button>`).join("");
+ $("#sortScore").textContent=tries?`${got} von ${tries} richtig`:""}
+$("#pool").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;sel=+b.dataset.i;sortDraw()};
+$("#bins").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;if(sel===null){$("#sortFb").textContent="Tippe zuerst ein Beispiel an.";return}
+ const k=+b.dataset.k,ok=EX[sel][1]===k;tries++;if(ok)got++;placed[k].push([sel,ok]);
+ $("#sortFb").innerHTML=ok?`<span style="color:var(--g)">Richtig: ${esc(EX[sel][0])} = ${CAT[k]}.</span>`:`<span style="color:var(--o)">Nicht ganz: ${esc(EX[sel][0])} ist ${CAT[EX[sel][1]]}.</span>`;
+ if(!ok)placed[EX[sel][1]].push([sel,true]);
+ pool=pool.filter(i=>i!==sel);sel=null;sortDraw()};
+$("#sortReset").onclick=sortInit;sortInit();
+
+/* ---------- kleiner Linien-Chart ---------- */
+function chart(svg,o){const W=svg.clientWidth||600,H=o.h||300,L=46,R=12,T=14,B=40;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.height=H+"px";
+ const X=v=>L+(v-o.x0)/(o.x1-o.x0)*(W-L-R),Y=v=>H-B-(v-o.y0)/(o.y1-o.y0)*(H-T-B);
+ const ink=css("--mute"),line=css("--line");let s="";
+ for(const t of o.yt||[]){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${line}"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="${ink}">${t}</text>`}
+ for(const t of o.xt||[]){s+=`<text x="${X(t)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="${ink}">${o.xf?o.xf(t):t}</text>`}
+ s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="13" fill="${ink}">${o.xl||""}</text><text x="12" y="${T+(H-T-B)/2}" transform="rotate(-90 12 ${T+(H-T-B)/2})" text-anchor="middle" font-size="13" fill="${ink}">${o.yl||""}</text>`;
+ for(const h of o.hl||[])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.c}" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R-4}" y="${Y(h.v)-6}" text-anchor="end" font-size="13" font-weight="700" fill="${h.c}">${h.t}</text>`;
+ for(const sr of o.s)s+=`<polyline fill="none" stroke="${sr.c}" stroke-width="${sr.w||3}" stroke-linejoin="round" ${sr.d?`stroke-dasharray="${sr.d}"`:""} points="${sr.p.map(p=>X(p[0]).toFixed(1)+","+Y(Math.max(o.y0,Math.min(o.y1*1.05,p[1]))).toFixed(1)).join(" ")}"/>`;
+ for(const v of o.vl||[])s+=`<line x1="${X(v.v)}" x2="${X(v.v)}" y1="${T}" y2="${H-B}" stroke="${v.c}" stroke-width="2"/>`;
+ for(const d of o.dots||[])s+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="${d[3]||6}" fill="${d[2]}" stroke="${css("--card")}" stroke-width="2"/>${d[4]?`<text x="${X(d[0])}" y="${Y(d[1])+(d[5]||-12)}" text-anchor="middle" font-size="12" font-weight="700" fill="${d[2]}">${d[4]}</text>`:""}`;
+ svg.innerHTML=s}
+const ros=[];const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn());ro.observe(el);ros.push(ro)};
+
+/* ---------- Revier ---------- */
+const POP=24;
+function rev(){const d=+$("#revS").value,need=30,area=100,n=Math.min(POP,Math.floor(area*d/need)),sz=(area/Math.max(n,1)).toFixed(1);
+ $("#revO").textContent=d<4?"wenig Beute":d<7?"mittel":"viel Beute";$("#revA").textContent=n;$("#revB").textContent=sz+" ha";$("#revC").textContent=POP-n;
+ $("#revT").textContent=`Mehr Beute → jedes Revier kann kleiner sein → mehr Reviere → mehr Tiere pflanzen sich fort. Tiere ohne Revier (${POP-n}) pflanzen sich nicht fort.`;
+ const c=Math.ceil(Math.sqrt(n*400/260)),r=Math.ceil(n/c),W=400,H=260;let s="";let k=0;const fill=css("--gbg"),g=css("--g");
+ for(let j=0;j<r;j++){const inRow=Math.min(c,n-j*c);for(let i=0;i<inRow;i++){const w=W/inRow,h=H/r,x=i*w,y=j*h;s+=`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="8" fill="${fill}" stroke="${g}" stroke-width="2"/><circle cx="${x+w/2-5}" cy="${y+h/2}" r="6" fill="${css("--o")}"/><circle cx="${x+w/2+7}" cy="${y+h/2}" r="6" fill="${css("--o")}"/>`;k++}}
+ for(let i=0;i<POP-n;i++)s+=`<circle cx="${12+i*16}" cy="${H-12}" r="5" fill="${css("--mute")}"/>`;
+ $("#rev").innerHTML=s}
+$("#revS").oninput=rev;
+
+/* ---------- Mais ---------- */
+const MZ={d:[0,7,14,25],t:[0,10.8,11.5,12.2],s:[0,6.9,9.1,10.6],k:[0,3.9,2.7,1.7]};
+const ip=(arr,x)=>{const d=MZ.d;for(let i=1;i<d.length;i++)if(x<=d[i]){const f=(x-d[i-1])/(d[i]-d[i-1]);return arr[i-1]+f*(arr[i]-arr[i-1])}return arr[arr.length-1]};
+function mais(){const x=+$("#maisS").value,k=ip(MZ.k,x);$("#maisO").textContent=x;$("#maisA").textContent=k.toFixed(1);$("#maisB").textContent=(k*1000/(x*10000)*1000).toFixed(0)+" g";
+ $("#maisT").textContent=x<7?"Wenige Pflanzen: jede Pflanze hat viel Platz, aber die Fläche wird nicht voll genutzt.":x<=9?"Optimum: hier ist der Kolbenertrag am grössten.":"Zu dicht: Die Pflanzen wachsen zwar weiter (Spross), aber Reifung und Kolbenbildung leiden. Mehr Saatgut, weniger Ertrag.";
+ const pts=a=>Array.from({length:51},(_,i)=>[i/2,ip(a,i/2)]);
+ chart($("#mais"),{x0:0,x1:25,y0:0,y1:12.5,yt:[0,4,8,12],xt:[0,5,10,15,20,25],xl:"Individuendichte (Pflanzen pro m²)",yl:"Ertrag (t/ha)",s:[{p:pts(MZ.t),c:css("--g")},{p:pts(MZ.s),c:css("--b")},{p:pts(MZ.k),c:css("--o")}],vl:[{v:x,c:css("--y")}],dots:[[x,k,css("--o"),7]]})}
+$("#maisS").oninput=mais;
+
+/* ---------- Planstellen ---------- */
+const PL=[["grosser Laufvogel","Nandu","–","Strauss","Emu"],["Raubtier (hundeartig)","Mähnenwolf","Wolf","–","Beutelwolf"],["unterirdischer Gräber","Tukotuko","Maulwurf","Goldmull","Beutelmull"]];
+$("#plan tbody").innerHTML=PL.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td><button class="chip" data-a="${esc(c)}">?</button></td>`).join("")}</tr>`).join("");
+$("#plan").onclick=e=>{const b=e.target.closest("[data-a]");if(b){b.textContent=b.dataset.a;b.classList.add("sel")}};
+
+/* ---------- Gräser ---------- */
+let mix=false;const gauss=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const G=[{n:"Glatthafer",c:"#c0392b",r:x=>gauss(x,50,20),m:x=>gauss(x,50,17)},{n:"Fuchsschwanz",c:"var(--b)",r:x=>gauss(x,50,20)*.97,m:x=>.95*gauss(x,90,7)+.12*gauss(x,75,8)},{n:"Trespe",c:"var(--g)",r:x=>gauss(x,50,20)*.94,m:x=>.62*gauss(x,8,8)+.1*gauss(x,22,8)}];
+function gras(){const x=+$("#feS").value;$("#feO").textContent=x<25?"trocken":x<70?"mittel":"feucht";
+ const f=g=>mix?g.m:g.r,vals=G.map(g=>f(g)(x)),best=vals.indexOf(Math.max(...vals));
+ $("#feT").innerHTML=mix?`Hier wächst vor allem <b>${G[best].n}</b>. ${best===0?"Er ist konkurrenzstark und besetzt die Mitte.":"Hier ist der Glatthafer schwach, deshalb kann sich diese Art halten (ökologisches Optimum am Rand)."}`:`Allein wachsen alle drei hier ${vals[0]>.6?"gut":"eher schlecht"}. Alle haben dasselbe physiologische Optimum bei mittlerer Feuchtigkeit.`;
+ chart($("#gras"),{h:260,x0:0,x1:100,y0:0,y1:1.05,yt:[],xt:[0,50,100],xf:t=>t?t===50?"mittel":"feucht":"trocken",xl:"Bodenfeuchtigkeit",yl:"Wachstum",s:G.map(g=>({p:Array.from({length:101},(_,i)=>[i,f(g)(i)]),c:g.c.startsWith("var")?css(g.c.slice(4,-1)):g.c,w:mix?3:3,d:mix?"":""})),vl:[{v:x,c:css("--y")}]})}
+$("#tR").onclick=()=>{mix=false;$("#tR").setAttribute("aria-pressed","true");$("#tM").setAttribute("aria-pressed","false");gras()};
+$("#tM").onclick=()=>{mix=true;$("#tM").setAttribute("aria-pressed","true");$("#tR").setAttribute("aria-pressed","false");gras()};
+$("#feS").oninput=gras;
+
+/* ---------- Mimikry ---------- */
+$("#mimS").oninput=()=>$("#mimO").textContent=$("#mimS").value+" %";$("#mimO").textContent="20 %";
+$("#mimGo").onclick=()=>{const q=+$("#mimS").value/100;let avoid=.1,eaten=0,met=0,avSum=0;
+ for(let i=0;i<500;i++){const mimic=Math.random()<q;if(Math.random()<avoid){avSum+=avoid;continue}
+  if(mimic){met++;eaten++;avoid=Math.max(0,avoid-.12)}else{avoid=Math.min(.95,avoid+.35)}avSum+=avoid}
+ const pm=Math.round(eaten/Math.max(1,500*q)*100),pa=Math.round(avSum/500*100);
+ $("#mimA").style.width=pm+"%";$("#mimAt").textContent=pm+" % der Glasflügler gefressen";$("#mimB").style.width=pa+"%";$("#mimBt").textContent="im Schnitt "+pa+" % Meideverhalten";
+ $("#mimT").innerHTML=q<.4?"<b>Mimikry funktioniert:</b> Weil die echten Hornissen häufiger sind, lernt der Vogel immer wieder, gelb-schwarz zu meiden. Davon profitieren die Nachahmer.":q<.6?"<b>Grenzfall:</b> Nachahmer und Vorbilder sind etwa gleich häufig, der Vogel lernt mal so, mal so.":"<b>Mimikry versagt:</b> Zu viele Nachahmer. Der Vogel macht meist gute Erfahrungen mit gelb-schwarz und frisst weiter, auch die Hornissen."};
+
+/* ---------- Wachstum ---------- */
+let wMode="L";
+function wach(){const N0=+$("#nS").value,r=+$("#rS").value/100,K=+$("#kS").value;$("#nO").textContent=N0;$("#rO").textContent=r.toFixed(2);$("#kO").textContent=K;
+ $("#kS").disabled=wMode==="E";$("#kS").parentElement.style.opacity=wMode==="E"?.45:1;
+ $("#wF").innerHTML=wMode==="E"?"N<sub>t+1</sub> = r · N<sub>t</sub> + N<sub>t</sub>":"N<sub>t+1</sub> = r · N<sub>t</sub> · (K − N<sub>t</sub>)/K + N<sub>t</sub>";
+ const ex=[[0,N0]],lo=[[0,N0]];for(let t=1;t<=20;t++){const e=ex[t-1][1],l=lo[t-1][1];ex.push([t,e+r*e]);lo.push([t,Math.max(0,l+r*l*(K-l)/K)])}
+ const cur=wMode==="E"?ex:lo;
+ chart($("#wach"),{x0:0,x1:20,y0:0,y1:120,yt:[0,20,40,60,80,100,120],xt:[0,5,10,15,20],xl:"Generation t",yl:"Populationsgrösse N",hl:wMode==="L"?[{v:K,c:css("--o"),t:"K = "+K}]:[],s:[{p:wMode==="E"?lo:ex,c:css("--line"),w:2,d:"5 5"},{p:cur,c:css("--g"),w:3}],dots:cur.filter(p=>p[1]<=126).map(p=>[p[0],p[1],css("--g"),3.5])});
+ $("#wSteps").innerHTML="<tr><th>t</th>"+[0,1,2,3,4].map(t=>`<td>${t}</td>`).join("")+"</tr><tr><th>N</th>"+cur.slice(0,5).map(p=>`<td>${p[1].toFixed(1)}</td>`).join("")+"</tr>";
+ const last=lo.slice(10).map(p=>p[1]);const spread=Math.max(...last)-Math.min(...last);
+ $("#wT").textContent=wMode==="E"?`Ohne Grenze wächst N immer schneller (J-Kurve). Nach 10 Generationen: ${Math.round(ex[10][1])} Tiere. In der Natur nur kurz möglich.`:r>2?"Sehr hohes r: Die Population schiesst über K hinaus und stürzt ab, sie schwankt chaotisch wie bei den Rentieren.":spread>K*.05?"Hohes r: Die Population schiesst über K und schwankt dann um K (wie im Diagramm aus dem Unterricht).":"S-Kurve: Anlaufphase, exponentielle Phase, Verlangsamung, stationäre Phase bei K."}
+for(const id of ["#nS","#rS","#kS"])$(id).oninput=wach;
+$("#wE").onclick=()=>{wMode="E";$("#wE").setAttribute("aria-pressed","true");$("#wL").setAttribute("aria-pressed","false");wach()};
+$("#wL").onclick=()=>{wMode="L";$("#wL").setAttribute("aria-pressed","true");$("#wE").setAttribute("aria-pressed","false");wach()};
+
+/* ---------- Lotka-Volterra ---------- */
+const P={a:.6,b:.025,c:.4,d:.5};let H=40,Lx=9,tt=0,hist=[],run=true,cutAt=null;const field=$("#field");
+const agents={h:[],l:[]};const mk=()=>({x:Math.random()*400,y:Math.random()*260,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4});
+function lvStep(){for(let i=0;i<20;i++){const dH=P.a*H-P.b*H*Lx,dL=P.c*P.b*H*Lx-P.d*Lx;H+=dH*.005;Lx+=dL*.005;tt+=.005}hist.push([tt,H,Lx]);if(hist.length>1400)hist.shift()}
+function lvReset(){H=40;Lx=9;tt=0;hist=[];cutAt=null;for(let i=0;i<300;i++)lvStep();hist=[];$("#lvT").textContent="Beobachte: Der Höhepunkt der Luchse kommt immer nach dem der Hasen (Regel 1)."}
+function lvDraw(){const h=hist;if(h.length<2)return;const x0=h[0][0],x1=Math.max(x0+40,h[h.length-1][0]);
+ const mean=(k)=>h.reduce((s,p)=>s+p[k],0)/h.length;
+ chart($("#lv"),{x0,x1,y0:0,y1:130,yt:[0,40,80,120],xt:[],xl:"Zeit",yl:"Populationsgrösse",s:[{p:h.map(p=>[p[0],p[1]]),c:css("--g")},{p:h.map(p=>[p[0],p[2]*2.2]),c:css("--o")}],hl:$("#lvMean").checked&&h.length>400?[{v:mean(1),c:css("--g"),t:"Mittel Beute"},{v:mean(2)*2.2,c:css("--o"),t:"Mittel Räuber"}]:[],vl:cutAt?[{v:cutAt,c:css("--y")}]:[]});
+ const nh=Math.round(H*.9),nl=Math.round(Lx*.9);while(agents.h.length<nh)agents.h.push(mk());agents.h.length=nh;while(agents.l.length<nl)agents.l.push(mk());agents.l.length=nl;
+ const mv=a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<6||a.x>394)a.vx*=-1;if(a.y<6||a.y>254)a.vy*=-1};agents.h.forEach(mv);agents.l.forEach(a=>{mv(a);mv(a)});
+ field.innerHTML=agents.h.map(a=>`<ellipse cx="${a.x.toFixed(0)}" cy="${a.y.toFixed(0)}" rx="5" ry="4" fill="#9a7b56"/><circle cx="${(a.x+4).toFixed(0)}" cy="${(a.y-3).toFixed(0)}" r="2.5" fill="#9a7b56"/>`).join("")+agents.l.map(a=>`<circle cx="${a.x.toFixed(0)}" cy="${a.y.toFixed(0)}" r="7" fill="#d4542b" stroke="#fff" stroke-width="1.5"/>`).join("")+`<rect x="6" y="6" width="170" height="26" rx="8" fill="#ffffffcc"/><text x="14" y="24" font-size="14" font-weight="700" fill="#13241a">Hasen ${Math.round(H)} · Luchse ${Math.round(Lx)}</text>`}
+let lvLast=0;function lvLoop(ts){if(run&&ts-lvLast>40&&lvVisible){lvLast=ts;lvStep();lvDraw()}requestAnimationFrame(lvLoop)}
+let lvVisible=false;new IntersectionObserver(es=>{lvVisible=es[0].isIntersecting}).observe($("#lotka"));
+$("#lvPlay").onclick=()=>{run=!run;$("#lvPlay").textContent=run?"⏸ Pause":"▶ Weiter"};
+$("#lvCut").onclick=()=>{H*=.5;Lx*=.5;cutAt=tt;$("#lvT").textContent="Beide halbiert! Beobachte: Die Hasen (grün) erholen sich zuerst, die Luchse folgen erst später (Regel 3).";if(!run){lvStep();lvDraw()}};
+$("#lvReset").onclick=()=>{lvReset();lvDraw()};$("#lvMean").onchange=lvDraw;
+lvReset();for(let i=0;i<60;i++)lvStep();lvDraw();requestAnimationFrame(lvLoop);
+
+/* ---------- Jarman-Bell ---------- */
+const AN=[["Maus",.02],["Dikdik",5],["Reh",22],["Rothirsch",150],["Zebra",300],["Elefant",2500]];
+const mFrom=v=>10**(-1.7+v/1000*5.3);const vFrom=m=>(Math.log10(m)+1.7)/5.3*1000;const ePk=m=>100*m**-.25;
+$("#aniB").innerHTML=AN.map(a=>`<button data-m="${a[1]}" aria-pressed="false">${a[0]}</button>`).join("");
+$("#aniB").onclick=e=>{const b=e.target.closest("[data-m]");if(b){$("#jbS").value=vFrom(+b.dataset.m);jb()}};
+function jb(){const m=mFrom(+$("#jbS").value);$("#jbO").textContent=m<1?Math.round(m*1000)+" g":m<10?m.toFixed(1)+" kg":Math.round(m)+" kg";
+ $("#aniB").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",Math.abs(Math.log10(+b.dataset.m)-Math.log10(m))<.05));
+ const q=m<15?["sehr hoch","Knospen, junge Blätter, Früchte, Samen; sehr wählerisch (Konzentratselektierer)"]:m<120?["hoch","Kräuter, Knospen, junge Triebe; selektiv"]:m<600?["mittel bis tief","auch Gräser, Sträucher, Rinde; grosser Verdauungstrakt"]:["tief","grosse Mengen Gras, Zweige, Rinde; Menge statt Qualität"];
+ $("#jbT").innerHTML=`Energiebedarf pro kg: <b>${(ePk(m)/ePk(1)*100).toFixed(0)} %</b> eines 1-kg-Tieres.<br>Nötige Nahrungsqualität: <b>${q[0]}</b>, also ${q[1]}.`;
+ const pts=Array.from({length:120},(_,i)=>{const v=i/119*1000;return[v,ePk(mFrom(v))]});
+ chart($("#jb"),{x0:0,x1:1000,y0:0,y1:280,yt:[0,100,200],xt:AN.map(a=>vFrom(a[1])).filter((v,i)=>i%2===0),xf:v=>{const mm=mFrom(v);return mm<1?Math.round(mm*1000)+" g":Math.round(mm)+" kg"},xl:"Körpermasse (logarithmisch)",yl:"Energiebedarf pro kg",s:[{p:pts,c:css("--g")}],dots:[...AN.map((a,i)=>[vFrom(a[1]),ePk(a[1]),css("--mute"),4,a[0],i%2?22:-12]),[+$("#jbS").value,ePk(m),css("--o"),8]]})}
+$("#jbS").oninput=jb;
+
+/* ---------- Filme ---------- */
+const lerp=(a,b,f)=>a+(b-a)*Math.max(0,Math.min(1,f));
+const seg=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const T=(x,y,s,c="#eaf5ec",sz=15,w=700,a="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="${a}">${s}</text>`;
+const FILMS={
+enten:{dur:16,caps:[[0,"Zwei Entenarten auf demselben See. Fressen sie dasselbe?"],[.2,"<b>Ort:</b> Die Reiherente taucht bis zum Grund und frisst vor allem Schnecken und Muscheln."],[.42,"<b>Ort:</b> Die Löffelente bleibt an der Oberfläche und frisst halb Pflanzen, halb Schnecken."],[.62,"<b>Zeit:</b> Die Löffelente brütet im Mai, die Reiherente erst im Juni."],[.8,"Die Küken fressen beide Insekten, aber zu verschiedenen Zeiten: <b>zeitliche Differenzierung</b>. Keine Konkurrenz!"]],
+draw(t){const w=520;let s=`<rect x="0" y="0" width="520" height="110" fill="#1d4d36"/><rect x="0" y="110" width="520" height="150" fill="#1b5f78"/><path d="M0 260 Q130 235 260 252 T520 245 V300 H0Z" fill="#6b5a3a"/>`;
+ const dive=seg(t,.2,.32)-seg(t,.36,.42);const rx=150,ry=lerp(104,232,dive);
+ s+=`<g><ellipse cx="${rx}" cy="${ry}" rx="30" ry="15" fill="#1b1b1b"/><circle cx="${rx+24}" cy="${ry-14}" r="11" fill="#1b1b1b"/><circle cx="${rx+27}" cy="${ry-16}" r="2.5" fill="#f0b429"/><rect x="${rx-22}" y="${ry-2}" width="22" height="9" fill="#eee"/></g>`+T(rx,ry+(dive>.5?40:-28),"Reiherente",dive>.5?"#fff":"#eaf5ec",14);
+ const lx=360,ly=104+Math.sin(t*60)*2*seg(t,.42,.6);
+ s+=`<ellipse cx="${lx}" cy="${ly}" rx="30" ry="14" fill="#b07a4a"/><circle cx="${lx+24}" cy="${ly-13}" r="10" fill="#1f6a42"/><path d="M${lx+32} ${ly-12} l20 5 l-20 4z" fill="#556"/>`+T(lx,ly-28,"Löffelente",undefined,14);
+ for(let i=0;i<6;i++)s+=`<circle cx="${60+i*80}" cy="${250+(i%2)*6}" r="6" fill="#e8d7a0"/>`;
+ s+=`<g opacity="${seg(t,.62,.68)}"><rect x="20" y="16" width="480" height="70" rx="10" fill="#0f2418cc"/>${["Apr","Mai","Jun","Jul","Aug"].map((m,i)=>T(110+i*88,34,m,"#cfe6d6",13,400)).join("")}
+ <rect x="152" y="42" width="88" height="16" rx="4" fill="#d9a441"/>${T(196,55,"Brut L",'#13241a',12)}<rect x="240" y="42" width="88" height="16" rx="4" fill="#7bb6ec"/>${T(284,55,"Küken L",'#13241a',12)}
+ <rect x="240" y="62" width="88" height="16" rx="4" fill="#d9a441"/>${T(284,75,"Brut R",'#13241a',12)}<rect x="328" y="62" width="150" height="16" rx="4" fill="#7bb6ec"/>${T(403,75,"Küken R",'#13241a',12)}
+ <rect x="${lerp(110,470,seg(t,.66,.98))}" y="40" width="3" height="42" fill="#f0b429"/></g>`;
+ return s}},
+akazie:{dur:18,caps:[[0,"Eine Giraffe frisst an einer Akazie."],[.2,"Die angefressenen Blätter geben das Gas <b>Ethen</b> ab."],[.38,"Ethen regt den Baum und die Nachbarbäume an, bittere <b>Tannine</b> zu bilden."],[.58,"Die Blätter schmecken bitter: Die Giraffe hört auf zu fressen."],[.75,"Gegenstrategie: Giraffen gehen <b>gegen den Wind</b> zu Bäumen, die das Ethen noch nicht erreicht hat. Das ist <b>Koevolution</b>."]],
+draw(t){let s=`<rect width="520" height="300" fill="#e8c98a"/><rect y="230" width="520" height="70" fill="#c9a25e"/>`;
+ const tan=[seg(t,.38,.5),seg(t,.42,.58),seg(t,.48,.66)];const tx=[120,280,440];
+ tx.forEach((x,i)=>{const col=`rgb(${Math.round(lerp(70,150,tan[i]))},${Math.round(lerp(140,95,tan[i]))},${Math.round(lerp(60,50,tan[i]))})`;s+=`<rect x="${x-6}" y="140" width="12" height="95" fill="#6b4a2a"/><ellipse cx="${x}" cy="125" rx="62" ry="28" fill="${col}"/>${T(x,95,tan[i]>.6?"bitter":"",'#5a2a10',14)}`});
+ s+=`<g opacity="${seg(t,.2,.26)*(1-seg(t,.66,.75))}">${[0,1,2,3,4,5].map(i=>`<circle cx="${120+((t*600+i*60)%320)}" cy="${115+Math.sin(i+t*20)*10}" r="${6+i%3*2}" fill="#ffffff" opacity=".55"/>`).join("")}${T(220,80,"Ethen →","#5a2a10",14)}</g>`;
+ s+=`<g opacity="${seg(t,.75,.8)}"><path d="M470 40 h-60" stroke="#13241a" stroke-width="4" marker-end="url(#ah)"/>${T(440,30,"Wind","#13241a",14)}</g><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#13241a"/></marker></defs>`;
+ const gx=t<.58?lerp(30,70,seg(t,0,.15)):t<.75?lerp(70,20,seg(t,.58,.7)):lerp(20,-80,seg(t,.75,.95));
+ s+=`<g transform="translate(${gx},0)"><ellipse cx="30" cy="200" rx="34" ry="18" fill="#d9a441"/><rect x="40" y="105" width="12" height="90" fill="#d9a441" transform="rotate(15 46 195)"/><ellipse cx="72" cy="108" rx="14" ry="9" fill="#d9a441"/>${[8,22,40,52].map(x=>`<rect x="${x}" y="212" width="6" height="30" fill="#c58a2e"/>`).join("")}<circle cx="20" cy="195" r="5" fill="#8a5a1e"/><circle cx="40" cy="203" r="4" fill="#8a5a1e"/></g>`;
+ return s}},
+rentier:{dur:20,caps:[[0,"1944: 29 Rentiere auf einer Insel. Viel Flechte, keine Feinde."],[.2,"Exponentielles Wachstum: 1952 schon 300, 1957 1350 Tiere."],[.45,"Die Population schiesst weit über <b>K = 1980</b> hinaus. 1963: 6000 Tiere, die Flechte ist nur noch 1 cm dick."],[.68,"Ein harter Winter trifft die geschwächten Tiere: Massensterben. 1966 leben noch 42."],[.86,"Die Flechte wächst nur mm pro Jahr nach: K ist gesunken. Ohne Räuber kein Gleichgewicht."]],
+draw(t){const D=[[1944,29],[1952,300],[1957,1350],[1963,6000],[1966,42]];const yr=lerp(1944,1966,seg(t,.02,.8));
+ const X=y=>50+(y-1944)/22*300,Y=n=>250-n/6500*220;let s=`<rect width="520" height="300" fill="#173525"/>`;
+ s+=`<line x1="50" y1="250" x2="360" y2="250" stroke="#7a9a86"/><line x1="50" y1="30" x2="50" y2="250" stroke="#7a9a86"/>`+[1944,1955,1966].map(y=>T(X(y),270,y,"#cfe6d6",12,400)).join("")+[0,2000,4000,6000].map(n=>T(44,Y(n)+4,n,"#cfe6d6",11,400,"end")).join("");
+ s+=`<line x1="50" x2="360" y1="${Y(1980)}" y2="${Y(1980)}" stroke="#f0b429" stroke-dasharray="6 4" stroke-width="2"/>`+T(300,Y(1980)-6,"K = 1980","#f0b429",13);
+ const pts=[];for(let y=1944;y<=yr;y+=.25){let n;for(let i=1;i<D.length;i++)if(y<=D[i][0]){const f=(y-D[i-1][0])/(D[i][0]-D[i-1][0]);n=i===4?D[3][1]+(D[4][1]-D[3][1])*f:Math.exp(Math.log(D[i-1][1])+f*(Math.log(D[i][1])-Math.log(D[i-1][1])));break}pts.push([X(y),Y(n)])}
+ s+=`<polyline fill="none" stroke="#ff8a62" stroke-width="3" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;const last=pts[pts.length-1]||[50,250];s+=`<circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#ff8a62"/>`;
+ let n=Math.round(((250-last[1])/220)*6500);s+=T(440,50,Math.round(yr),"#f0b429",28,800)+T(440,80,Math.max(29,n)+" Tiere","#eaf5ec",16);
+ const lich=yr<1957?10:yr<1963?lerp(10,1,(yr-1957)/6):lerp(1,.6,(yr-1963)/3);
+ s+=`<rect x="400" y="${230-lich*12}" width="80" height="${lich*12}" fill="#cfe0b4"/><rect x="400" y="230" width="80" height="6" fill="#6b5a3a"/>`+T(440,255,"Flechte "+lich.toFixed(1)+" cm","#cfe6d6",13,400);
+ if(t>.66&&t<.8)for(let i=0;i<30;i++)s+=`<circle cx="${(i*67+t*900)%520}" cy="${(i*41+t*1600)%300}" r="2" fill="#fff"/>`;
+ return s}},
+bandwurm:{dur:20,caps:[[0,"Der kleine Fuchsbandwurm lebt im Darm des Fuchses: <b>Endwirt</b>. Er schadet ihm kaum."],[.18,"Seine Eier gelangen mit dem Kot in die Umwelt."],[.35,"Eine Maus frisst die Eier: <b>Zwischenwirt</b>. In ihrer Leber wachsen die Larven wie ein Tumor."],[.55,"Die geschwächte Maus ist langsam und wird leichter vom Fuchs gefangen: Der Parasit verändert seinen Zwischenwirt."],[.72,"Der Kreislauf ist geschlossen."],[.82,"Der Mensch kann Eier über Waldbeeren aufnehmen: <b>Fehlwirt</b>. Die Larven wachsen in der Leber. Für den Wurm eine Sackgasse."]],
+draw(t){let s=`<rect width="520" height="300" fill="#2a4a2f"/><rect y="230" width="520" height="70" fill="#3b5d36"/>`;
+ const node=(x,y,l,c,sub)=>`<circle cx="${x}" cy="${y}" r="42" fill="${c}"/>`+T(x,y+4,l,"#13241a",15)+T(x,y+62,sub,"#f0b429",13);
+ const mouseX=t<.55?400:lerp(400,175,seg(t,.55,.7));
+ s+=node(110,110,"Fuchs","#d4542b","Endwirt");
+ s+=`<g opacity="${t<.7?1:1-seg(t,.7,.74)}"><ellipse cx="${mouseX}" cy="120" rx="30" ry="18" fill="#a9a9a9"/><circle cx="${mouseX+26}" cy="110" r="11" fill="#a9a9a9"/><path d="M${mouseX-30} 125 q-25 10 -30 -8" stroke="#a9a9a9" stroke-width="3" fill="none"/>${T(mouseX,160,"Maus","#eaf5ec",15)}${T(mouseX,178,"Zwischenwirt","#f0b429",13)}<circle cx="${mouseX+5}" cy="122" r="${lerp(0,9,seg(t,.4,.55))}" fill="#e8d7a0" stroke="#7b4a2a"/></g>`;
+ s+=`<g opacity="${seg(t,.82,.86)}">${node(440,240,"Mensch","#f2c9a0","Fehlwirt")}<path d="M410 200 l60 60 M470 200 l-60 60" stroke="#ff3b30" stroke-width="5" opacity="${seg(t,.9,.94)}"/></g>`;
+ const eggs=seg(t,.18,.35);for(let i=0;i<6;i++){const ex=lerp(120,240+i*14,eggs),ey=lerp(140,240-(i%2)*8,eggs);if(t>.17&&t<.45)s+=`<circle cx="${ex}" cy="${ey}" r="4.5" fill="#e8d7a0"/>`}
+ if(t>.3&&t<.4)s+=`<path d="M260 235 Q330 200 ${mouseX-20} 135" stroke="#f0b429" stroke-dasharray="5 5" stroke-width="2" fill="none"/>`;
+ if(t>.72)s+=`<path d="M110 160 Q100 230 240 245 M300 240 Q400 200 395 140 M380 100 Q250 40 150 85" stroke="#f0b42999" stroke-width="2" fill="none" stroke-dasharray="6 5"/>`;
+ s+=`<rect x="96" y="124" width="${lerp(8,28,seg(t,0,.15))}" height="5" rx="2" fill="#e8d7a0"/>`;
+ return s}}};
+document.querySelectorAll(".film").forEach(el=>{const F=FILMS[el.dataset.film],svg=el.querySelector("svg"),btn=el.querySelector("button"),rg=el.querySelector("input"),cap=el.querySelector(".fcap");let t=0,play=false,last=0;
+ const show=()=>{svg.innerHTML=F.draw(t);let c=F.caps[0][1];for(const k of F.caps)if(t>=k[0])c=k[1];cap.innerHTML=c;rg.value=Math.round(t*1000)};
+ const loop=ts=>{if(!play)return;const dt=last?(ts-last)/1000:0;last=ts;t+=dt/F.dur;if(t>=1){t=1;play=false;btn.textContent="↺"}show();if(play)requestAnimationFrame(loop)};
+ btn.onclick=()=>{if(t>=1)t=0;play=!play;btn.textContent=play?"⏸":"▶";last=0;if(play)requestAnimationFrame(loop)};
+ rg.oninput=()=>{t=+rg.value/1000;show()};show()});
+
+/* ---------- Quiz ---------- */
+const QZ=[
+["Grund","Welche Beziehung hat das Vorzeichen +/0?",["Parabiose","Parasitismus","Symbiose","Konkurrenz"],0,"Parabiose (Kommensalismus): einer profitiert, der andere hat weder Nutzen noch Schaden, z.B. Milbe auf Mistkäfer."],
+["Grund","Der Kuckuck legt seine Eier in fremde Nester. Das ist …",["Brutfürsorge","Brutpflege","Symbiose","Rangordnung"],0,"Er handelt nur vor der Eiablage (Nest auswählen), danach pflegt er nicht. Er ist ein Brutparasit."],
+["Erweitert","Die Beutedichte steigt im ganzen Ökosystem. Was passiert mit den Revieren der Räuber?",["kleiner, mehr Reviere, mehr Tiere pflanzen sich fort","grösser, weniger Reviere","gleich gross, aber mehr Kämpfe","Reviere werden aufgegeben"],0,"Mehr Ressourcen → kleinere Reviere reichen → mehr Reviere → mehr Tiere kommen zur Fortpflanzung."],
+["Erweitert","Beim Mais steigt die Dichte von 8 auf 20 Pflanzen pro m². Was stimmt?",["Gesamtmasse steigt leicht, Kolbenertrag sinkt","Kolbenertrag verdoppelt sich","alles sinkt","nichts ändert sich"],0,"Wachstum (Spross) geht weiter, aber Reifung und Kolbenbildung leiden: die Fortpflanzung ist zuerst betroffen."],
+["Grund","Was besagt das Konkurrenzausschluss-Prinzip?",["Zwei Arten mit gleicher Nische können nicht dauerhaft zusammenleben","Jede Art hat ein Revier","Räuber und Beute schwanken periodisch","Kleine Tiere brauchen bessere Nahrung"],0,"Gause: Auf lange Sicht ist eine Art erfolgreicher, die schwächere wird verdrängt."],
+["Erweitert","Reiher- und Löffelentenküken fressen beide Insekten. Warum gibt es trotzdem kaum Konkurrenz?",["Brut und Aufzucht sind zeitlich verschoben","Sie tauchen verschieden tief","Sie fressen verschiedene Insekten","Die Küken haben Reviere"],0,"Löffelente brütet im Mai, Reiherente im Juni: zeitliche Differenzierung."],
+["Grund","Strauss, Emu und Nandu besetzen dieselbe …",["Planstelle","Population","Biozönose","Revier"],0,"Gleiche Rolle (grosser Laufvogel) auf verschiedenen Kontinenten, entstanden durch geographische Isolation."],
+["Erweitert","Eine Grasart wächst allein am besten bei mittlerer Feuchte, in der Natur aber nur auf trockenen Böden. Warum?",["Sie wird von einer konkurrenzstärkeren Art verdrängt","Trockene Böden sind ihr physiologisches Optimum","Sie ist stenök","Sie ist ein r-Stratege"],0,"Physiologisches Optimum (ohne Konkurrenz) ≠ ökologisches Optimum (mit Konkurrenz), wie die Trespe."],
+["Grund","Eine Muschel, die einen Wasserstrom durch ihren Körper erzeugt und Nahrung herausfiltert, ist ein …",["Strudler","Fallensteller","Weidegänger","Sammler"],0,"Strudler erzeugen den Strom selbst; Filtrierer (Bartwal) sieben Nahrung aus dem Wasser."],
+["Grund","Der Hornissen-Glasflügler ist harmlos, sieht aber aus wie eine Hornisse. Das ist …",["Mimikry","Warntracht","Tarnung","Koevolution"],0,"Mimikry = Vortäuschen der Giftigkeit durch Nachahmen einer Warntracht."],
+["Erweitert","Wann funktioniert Mimikry schlecht?",["wenn es mehr Nachahmer als Vorbilder gibt","wenn die Vorbilder sehr giftig sind","wenn Feinde schnell lernen","wenn die Nachahmer selten sind"],0,"Dann machen Feinde meist gute Erfahrungen mit dem Muster und lernen nicht, es zu meiden."],
+["Grund","Was ist Koevolution?",["gegenseitige Anpassung zweier Arten über viele Generationen","Zusammenleben mit gegenseitigem Nutzen","Anpassung an abiotische Faktoren","Wachstum einer Population"],0,"Wettrüsten, z.B. Akazie (Tannine) und Giraffe (frisst gegen den Wind)."],
+["Erweitert","Warum haben besonders viele Sukkulenten Dornen?",["Sie sind Futter- und Wasserquelle in nahrungsarmen Gebieten und ersetzen Verluste nur langsam","Dornen helfen bei der Fotosynthese","Sie werden nie gefressen","Sie wachsen sehr schnell"],0,"Hoher Frassdruck, wertvolles Wasser, langsames Wachstum, angefressen trocknen sie leicht aus."],
+["Grund","Wofür steht K?",["Kapazitätsgrenze","Konkurrenzrate","Körpermasse","Konstante Geburtenrate"],0,"K = maximale Anzahl Individuen, die ein Lebensraum dauerhaft ernähren kann."],
+["Erweitert","Eine Insel ist 250 km² gross, maximal 4 Tiere/km². Wie gross ist K?",["1000","254","62.5","4000"],0,"K = Fläche × maximale Dichte = 250 × 4 = 1000."],
+["Erweitert","N₁ = 20, r = 0.5. Wie gross ist N₂ bei exponentiellem Wachstum?",["30","10","40","20.5"],0,"N₂ = r · N₁ + N₁ = 0.5 · 20 + 20 = 30."],
+["Erweitert","N₁ = 40, r = 0.5, K = 80. Wie gross ist N₂ bei logistischem Wachstum?",["50","60","40","80"],0,"N₂ = 0.5 · 40 · (80 − 40)/80 + 40 = 10 + 40 = 50."],
+["Grund","Lotka-Volterra Regel 1 sagt:",["Räuber- und Beutepopulation schwanken periodisch, die Räuber zeitlich verzögert","Die Mittelwerte bleiben konstant","Die Beute erholt sich schneller","Räuber rotten ihre Beute aus"],0,"Regel 1 = periodische Schwankungen, Räuber hinken hinterher."],
+["Erweitert","Ein Bauer spritzt ein Gift, das Blattläuse und Marienkäfer gleich stark tötet. Was passiert nach Lotka-Volterra?",["Blattläuse erholen sich schneller und werden bald zahlreicher","Beide sterben aus","Marienkäfer erholen sich schneller","Nichts ändert sich"],0,"Regel 3: Die Beute profitiert vom fehlenden Räuberdruck, die Räuber brauchen erst wieder Beute."],
+["Grund","Die Zecke ist ein …",["temporärer Ektoparasit","permanenter Endoparasit","Parasitoid","Halbparasit"],0,"Sie lebt aussen und nur zeitweise am Wirt (Blutmahlzeit)."],
+["Grund","Welche Rolle hat der Mensch beim Fuchsbandwurm?",["Fehlwirt","Endwirt","Zwischenwirt","Symbiosepartner"],0,"Die Larven wachsen in der Leber, aber der Mensch wird nicht vom Fuchs gefressen: Sackgasse."],
+["Erweitert","Die Mistel betreibt Fotosynthese, holt aber Wasser und Mineralstoffe vom Baum. Sie ist …",["Halbparasit","Vollparasit","Epiphyt (Parabiose)","Symbiosepartner"],0,"Halbparasiten sind autotroph und haben Chlorophyll; Vollparasiten (Sommerwurz) nicht."],
+["Erweitert","Warum kann der Bandwurm ohne Sauerstoff leben?",["Er gewinnt Energie durch Gärung","Er macht Fotosynthese","Er atmet über die Haut Sauerstoff","Er braucht keine Energie"],0,"Anaerober Stoffwechsel: weniger ATP, aber er ist von Nahrung umgeben und braucht wenig Energie."],
+["Grund","Eine Flechte ist eine …",["obligatorische Symbiose","nicht obligatorische Symbiose","Parabiose","Konkurrenz"],0,"Pilz und Alge sind so eng verbunden, dass sie wie ein Lebewesen wirken."],
+["Grund","Ameisen und Blattläuse leben in …",["nicht obligatorischer Symbiose","obligatorischer Symbiose","Parasitismus","Räuber-Beute"],0,"Beide können auch allein überleben: fakultativ (Mutualismus)."],
+["Grund","Ein Koala frisst nur Eukalyptus. Er ist ein …",["Spezialist (Monophag)","Generalist","Allesfresser","Filtrierer"],0,"Vorteil: keine Konkurrenz. Nachteil: völlig abhängig von einer Nahrung."],
+["Erweitert","Nach Jarman-Bell: Welches Tier braucht die hochwertigste Nahrung pro kg?",["Dikdik","Rothirsch","Zebra","Elefant"],0,"Das kleinste Tier hat den grössten Energiebedarf pro kg Körpermasse."],
+["Erweitert","Warum ist das Faultier eine Ausnahme vom Jarman-Bell-Prinzip?",["Es ist klein, frisst aber nährstoffarme Blätter dank sehr langsamem Stoffwechsel","Es ist sehr gross","Es frisst Fleisch","Es lebt in der Kälte"],0,"Der Lebensstil senkt den Energiebedarf. Jarman-Bell ist eine Tendenz, keine Regel."],
+["Erweitert","Welcher Faktor wirkt dichteunabhängig?",["ein strenger Frost","Nahrungsmangel","Parasiten","Revierkämpfe"],0,"Frost trifft jede Population gleich, egal wie dicht sie ist."],
+["Erweitert","Hase und Reh fressen die gleichen Kräuter. Welches Vorzeichen hat die Beziehung?",["− / −","+ / −","+ / 0","+ / +"],0,"Zwischenartliche Konkurrenz schadet beiden."]];
+let qa=0,qr=0;
+function quiz(){qa=0;qr=0;const qs=shuffle(QZ);$("#qScore").textContent="";
+ $("#qz").innerHTML=qs.map((q,i)=>{const o=shuffle(q[2].map((t,k)=>[t,k===q[3]]));return `<div class="qq"><span class="t">${q[0]}</span><p>${i+1}. ${esc(q[1])}</p><div class="opts">${o.map(x=>`<button class="opt" data-r="${x[1]?1:0}">${esc(x[0])}</button>`).join("")}</div><div class="why">${esc(q[4])}</div></div>`}).join("")}
+$("#qz").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const q=b.closest(".qq");if(q.classList.contains("done"))return;q.classList.add("done");qa++;
+ if(b.dataset.r==="1"){b.classList.add("r");qr++}else{b.classList.add("w");q.querySelector('[data-r="1"]').classList.add("r")}
+ $("#qScore").textContent=`${qr} von ${qa} richtig`};
+$("#qNew").onclick=quiz;quiz();
+
+const TR=[["Ein Zoo will Kaninchen auf einer Insel ohne Feinde aussetzen. Beurteile das mit Hilfe von K und der Rentier-Geschichte.","Ohne Räuber und Abwanderung wächst die Population exponentiell über K hinaus. Die Pflanzen werden übernutzt, K sinkt, die Population bricht zusammen (Overshoot). Ausserdem können heimische Arten verdrängt werden. Besser: gar nicht aussetzen oder Räuber/Regulation einplanen."],
+["Zeichne und erkläre die Kurven von Räuber und Beute, wenn ein Jäger 50 % beider Populationen schiesst.","Beide Kurven fallen zum selben Zeitpunkt. Danach steigt die Beute zuerst (weniger Räuberdruck), die Räuber folgen verzögert. Langfristig pendeln beide wieder um ihre alten Mittelwerte (Regel 2 und 3)."],
+["Zwei Meisenarten suchen im selben Wald Insekten. Nenne drei Möglichkeiten, wie sie Konkurrenz vermeiden könnten.","Räumlich (eine sucht am Stamm, die andere in der Baumkrone), Nahrung (verschieden grosse Insekten, andere Schnabelform), zeitlich (versetzte Brutzeit). Das ist Einnischung."],
+["Erkläre mit Jarman-Bell, warum in der Savanne Dikdik, Zebra und Elefant nebeneinander leben können.","Sie haben unterschiedliche Körpergrössen und damit verschiedene Ansprüche an die Nahrungsqualität: Dikdik selektiv Knospen, Zebra viel Gras, Elefant grosse Mengen Zweige und Rinde. Sie nutzen verschiedene Nischen, die Konkurrenz ist klein."],
+["Ordne zu und begründe: Mistel, Bandwurm, Schlupfwespe, Zecke.","Mistel = Halbparasit (Pflanze mit Chlorophyll). Bandwurm = permanenter Endoparasit. Schlupfwespe = Parasitoid (tötet den Wirt am Ende). Zecke = temporärer Ektoparasit."],
+["Ein Diagramm zeigt: Bei Napfschnecken steigt die Biomasse bis 400 Tiere/m², danach bleibt sie gleich, die Schalenlänge sinkt stetig. Interpretiere.","Die Nahrung ist begrenzt. Bis 400/m² wird sie besser genutzt, danach verteilt sie sich auf mehr Tiere. Innerartliche Konkurrenz: mehr Tiere, aber jedes kleiner. Die Gesamtbiomasse entspricht dem, was der Lebensraum hergibt."]];
+$("#tr").innerHTML=TR.map(t=>`<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join("");
+
+/* ---------- Karteikarten ---------- */
+const FC=[["Biotische Faktoren","Umweltfaktoren, die von Lebewesen ausgehen"],["Population","alle Individuen einer Art in einem Gebiet"],["Populationsdichte","Individuen pro Fläche oder Volumen"],["innerartlich","zwischen Individuen der gleichen Art"],["zwischenartlich","zwischen verschiedenen Arten"],["Revier","verteidigtes Gebiet; ohne Revier keine Fortpflanzung"],["Rangordnung","Hierarchie, Ranghohe haben Vortritt"],["Brutfürsorge","Sorge vor Eiablage/Geburt"],["Brutpflege","Versorgen der Jungen nach dem Schlüpfen"],["Ökologische Nische","alle Ansprüche einer Art an die Umwelt (wie sie lebt)"],["Einnischung","Ausweichen in verschiedene Nischen durch Spezialisierung"],["Konkurrenzausschluss","gleiche Nische → eine Art verdrängt die andere (Gause)"],["Planstelle","gleiche Rolle, auf verschiedenen Kontinenten verschiedene Arten"],["physiologisches Optimum","Optimum ohne Konkurrenz"],["ökologisches Optimum","Optimum mit Konkurrenz in der Natur"],["Generalist","breites Nahrungsspektrum, flexibel"],["Monophag","frisst nur eine einzige Art"],["Warntracht","auffällige Farben eines gefährlichen Tieres"],["Mimikry","harmloses Tier ahmt Warntracht nach"],["Koevolution","gegenseitige Anpassung zweier Arten (Wettrüsten)"],["Sukkulente","Pflanze mit Wasserspeichergewebe"],["N","Populationsgrösse"],["r","spezifische natürliche Wachstumsrate"],["K","Kapazitätsgrenze"],["exponentiell","unbegrenztes Wachstum, J-Kurve"],["logistisch","begrenztes Wachstum, S-Kurve um K"],["dichteabhängig","Wirkung steigt mit der Dichte (Nahrung, Parasiten)"],["Lotka-Volterra 3","gleiche Dezimierung → Beute erholt sich schneller"],["Parabiose","+/0, z.B. Milbe auf Mistkäfer"],["Phoresie","Transportbeziehung"],["Parasitoid","Raubparasit, tötet den Wirt am Ende"],["Endwirt / Zwischenwirt","Wirt des erwachsenen Parasiten / der Larve"],["Fehlwirt","Sackgasse für den Parasiten (Mensch beim Fuchsbandwurm)"],["Halbparasit","hat Chlorophyll, holt Wasser + Mineralstoffe (Mistel)"],["obligatorische Symbiose","ein Partner allein nicht lebensfähig (Flechte)"],["Mykorrhiza","Symbiose Pilz + Wurzel"],["Jarman-Bell","je kleiner der Pflanzenfresser, desto hochwertiger die Nahrung"],["Konzentratselektierer","frisst gezielt nährstoffreiche Teile (Reh)"]];
+$("#cards").innerHTML=shuffle(FC).map(c=>`<button class="fc"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></button>`).join("");
+$("#cards").onclick=e=>{const b=e.target.closest(".fc");if(b)b.classList.toggle("f")};
+
+/* ---------- Start ---------- */
+rev();
+watch($("#mais"),mais);watch($("#gras"),gras);watch($("#wach"),wach);watch($("#lv"),lvDraw);watch($("#jb"),jb);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{rev();mais();gras();wach();jb()});
+new MutationObserver(()=>{rev();mais();gras();wach();jb()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}
+</script>
+</body>
+</html>
